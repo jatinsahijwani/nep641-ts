@@ -10,6 +10,13 @@
 /** Version of the NEP-641 standard this package implements. */
 export const NEP641_VERSION = "1.0.0";
 
+export type {
+  AccountId,
+  JsonPayload,
+  OffchainMessage,
+} from "./message.js";
+export { depth, isTopLevel, topLevelId } from "./message.js";
+
 export {
   Nep641Error,
   TimestampFormatError,
