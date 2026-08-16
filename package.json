@@ -1,0 +1,60 @@
+{
+  "name": "nep641",
+  "version": "0.1.0",
+  "description": "TypeScript implementation of NEP-641, offchain authorizations for NEAR smart contracts",
+  "keywords": [
+    "near",
+    "nep641",
+    "nep-641",
+    "nep413",
+    "offchain",
+    "authorization",
+    "wallet"
+  ],
+  "license": "MIT",
+  "author": "Jatin Sahijwani <jatinsahijwani2151@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jatinsahijwani/nep641-ts.git"
+  },
+  "homepage": "https://github.com/jatinsahijwani/nep641-ts#readme",
+  "bugs": {
+    "url": "https://github.com/jatinsahijwani/nep641-ts/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "borsh": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.0.6"
+  }
+}

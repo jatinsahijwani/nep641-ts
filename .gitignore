@@ -1,0 +1,11 @@
+reference/
+node_modules/
+dist/
+.claude/
+CLAUDE.md
+*.log
+.DS_Store
+
+# Rust build artefacts from the fixture generator
+tools/vectors/target/
+tools/vectors/Cargo.lock
