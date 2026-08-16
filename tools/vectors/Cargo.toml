@@ -1,0 +1,23 @@
+# Detached from any surrounding workspace so this can sit next to a clone of
+# near/intents without being pulled into it.
+[workspace]
+
+[package]
+name = "nep641-vectors"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+defuse-nep641 = { path = "../../reference/intents/crates/signatures/nep641", features = [
+  "borsh",
+  "digest",
+  "json",
+  "nep413",
+  "serde",
+] }
+
+borsh = "1.8"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

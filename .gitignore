@@ -6,6 +6,6 @@ CLAUDE.md
 *.log
 .DS_Store
 
-# Rust build artefacts from the fixture generator
+# Rust build artefacts from the fixture generator. Cargo.lock is committed:
+# the generator produces committed fixtures, so its dependencies are pinned.
 tools/vectors/target/
-tools/vectors/Cargo.lock
