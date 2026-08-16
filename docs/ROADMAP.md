@@ -6,11 +6,9 @@ a layer already verified against the Rust reference. See
 [SPEC-NOTES](./SPEC-NOTES.md) for the porting decisions behind them. The
 [README](../README.md) is the hub.
 
-**Legend:** ✅ complete · 🚧 in progress · ⬜ planned
+## Stage 1 — `OffchainMessage` and the canonical hash
 
----
-
-## Stage 1 — `OffchainMessage` and the canonical hash ✅
+**Complete.**
 
 The signable envelope and the hash every signature scheme ultimately commits
 to:
@@ -19,36 +17,38 @@ to:
 SHA3-256(b"NEAR_NEP641_OFFCHAIN_MESSAGE/V1" || borsh(msg))
 ```
 
-- ✅ `OffchainMessage` type, bottom-up `path`, `bigint` nanosecond `timestamp`
-- ✅ `isTopLevel`, `depth`, `topLevelId`
-- ✅ RFC-3339 ⇄ nanosecond conversion, including the subsecond trailing-zero
+- [x] `OffchainMessage` type, bottom-up `path`, `bigint` nanosecond `timestamp`
+- [x] `isTopLevel`, `depth`, `topLevelId`
+- [x] RFC-3339 ⇄ nanosecond conversion, including the subsecond trailing-zero
       rule and rejection of pre-epoch timestamps
-- ✅ Borsh serialization, quarantined behind `codec/`
-- ✅ `offchainMessageHash`, asserted against reference vectors
+- [x] Borsh serialization, quarantined behind `codec/`
+- [x] `offchainMessageHash`, asserted against reference vectors
 
 **Why first:** every later stage depends on these bytes being right. Stage 2's
 NEP-413 `nonce` *is* this hash.
 
 ---
 
-## Stage 2 — `AccessKeyAuthorization` and the NEP-413 mapping ⬜
+## Stage 2 — `AccessKeyAuthorization` and the NEP-413 mapping
+
+**Planned.**
 
 The standardized blob for accounts governed by full-access keys, and the
 deterministic mapping onto a [NEP-413][nep413] payload that existing wallets
 can already sign without modification.
 
-- ⬜ `AccessKeyAuthorization`, `AccessKeySchema` internally-tagged wire form
-- ⬜ `PublicKey` / `Signature` as `"<curve>:<base58>"`, exact-length checked
-- ⬜ JSON boundary: camelCase domain types ⇄ snake_case wire
-- ⬜ NEP-413 payload mapping:
+- [ ] `AccessKeyAuthorization`, `AccessKeySchema` internally-tagged wire form
+- [ ] `PublicKey` / `Signature` as `"<curve>:<base58>"`, exact-length checked
+- [ ] JSON boundary: camelCase domain types ⇄ snake_case wire
+- [ ] NEP-413 payload mapping:
   - `message` ← `msg.payload`
   - `nonce` ← the canonical hash from stage 1
   - `recipient` ← `"<chain_id>: <signer_id>[ -> id]... @ <timestamp>"`,
     timestamp truncated to whole seconds
   - `callback_url` ← `via.extra.callback_url`
-- ⬜ NEP-413 prehash: `SHA-256(borsh((u32 tag, payload)))`, tag `2^31 + 413`
-- ⬜ ed25519 and secp256k1 verification, curves required to match
-- ⬜ Implicit account derivation: hex for ed25519, `0x` + Keccak-256[12..32]
+- [ ] NEP-413 prehash: `SHA-256(borsh((u32 tag, payload)))`, tag `2^31 + 413`
+- [ ] ed25519 and secp256k1 verification, curves required to match
+- [ ] Implicit account derivation: hex for ed25519, `0x` + Keccak-256[12..32]
       for secp256k1
 
 **Deliverable:** a wallet can construct a NEP-641 authorization and a verifier
@@ -57,34 +57,38 @@ lookup.
 
 ---
 
-## Stage 3 — `RpcResolver` ⬜
+## Stage 3 — `RpcResolver`
+
+**Planned.**
 
 Resolution of a *single* authorization against chain state.
 
-- ⬜ Block pinning: one block hash fetched once and used for every call, so the
+- [ ] Block pinning: one block hash fetched once and used for every call, so the
       walk is atomic against a single chain state
-- ⬜ Concurrent access-key and contract resolution per node
-- ⬜ Full-access-key precedence over contract resolution
-- ⬜ Access-key verification against `view_access_key`: `FullAccess` (including
+- [ ] Concurrent access-key and contract resolution per node
+- [ ] Full-access-key precedence over contract resolution
+- [ ] Access-key verification against `view_access_key`: `FullAccess` (including
       gas-key full access) only; function-call keys rejected; existing account
       with the key absent rejected; non-existent account accepted only for its
       own implicit-deriving key
-- ⬜ Error precedence when both interpretations fail
-- ⬜ Verification that each RPC response refers to the block that was requested
+- [ ] Error precedence when both interpretations fail
+- [ ] Verification that each RPC response refers to the block that was requested
 
 ---
 
-## Stage 4 — Recursive resolution ⬜
+## Stage 4 — Recursive resolution
+
+**Planned.**
 
 The full graph walk.
 
-- ⬜ Recursive descent through `pending`, path extended bottom-up
-- ⬜ Per-edge `expect` equality, failing the whole resolution immediately on
+- [ ] Recursive descent through `pending`, path extended bottom-up
+- [ ] Per-edge `expect` equality, failing the whole resolution immediately on
       mismatch
-- ⬜ Depth and total sub-authorization caps, both defaulting to zero
+- [ ] Depth and total sub-authorization caps, both defaulting to zero
       (top-level only) as the reference resolver does
-- ⬜ Concurrent sibling resolution
-- ⬜ Cycle safety via the depth cap
+- [ ] Concurrent sibling resolution
+- [ ] Cycle safety via the depth cap
 
 **Deliverable:** `resolveAuth(accountId, authorization)` end to end, covering
 multisigs and extension wallets.

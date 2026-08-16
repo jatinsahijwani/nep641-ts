@@ -14,15 +14,21 @@ the prose alone.
 
 ## Citations
 
-Two reference trees, both at the commit checked out when these notes were
-written:
+Two reference trees, pinned at the commits these notes were written against:
 
-- `intents/` — [`near/intents`](https://github.com/near/intents), the Rust
-  reference implementation. Paths below are relative to the repository root.
-- `nep-0641.md` — [the NEP itself](https://github.com/near/NEPs/blob/master/neps/nep-0641.md).
+| Tree | Repository | Commit |
+| ---- | ---------- | ------ |
+| `intents/` | [`near/intents`](https://github.com/near/intents) | `ec1e75adb964a6688d5b93777521340224fd19ce` (2026-08-13) |
+| `nep-0641.md` | [`near/NEPs`](https://github.com/near/NEPs) | `e5be32dd19fa08775088e7647d7b332b5535ddc5` (2026-08-12) |
 
-Line numbers are cited as `path:line`. Both trees are gitignored; see the
-[generator README](../tools/vectors/README.md) for how to obtain them.
+Line numbers are cited as `path:line` and are only meaningful at those commits.
+Both trees are gitignored; see the [generator README](../tools/vectors/README.md)
+for how to obtain them.
+
+Findings marked **verified against reference vectors** are checked on every
+`npm test` run by `test/vectors.test.ts`, against output from a binary that
+links the reference crate directly. Findings marked **read from source** are
+not yet exercised by code here.
 
 ---
 
@@ -34,6 +40,7 @@ Line numbers are cited as `path:line`. Both trees are gitignored; see the
 - [Pre-epoch timestamps are unrepresentable](#pre-epoch-timestamps-are-unrepresentable)
 - [RFC-3339 subsecond formatting](#rfc-3339-subsecond-formatting)
 - [Path orientation: the `rev_path` trap](#path-orientation-the-rev_path-trap)
+- [A JavaScript-specific hazard: `u64` and `number`](#a-javascript-specific-hazard-u64-and-number)
 - [Findings recorded for later stages](#findings-recorded-for-later-stages)
 - [Summary of disagreements](#summary-of-disagreements)
 
@@ -75,7 +82,8 @@ reference doctests exactly — see `test/hash.test.ts`.
 
 ## `path` is always Borsh-encoded
 
-**Status:** verified. Answers a question the spec leaves genuinely open.
+**Status:** verified against reference vectors. Answers a question the spec
+leaves genuinely open.
 
 `path` carries `skip_serializing_if = "Vec::is_empty"`, which makes it easy to
 assume it vanishes from the canonical hash when empty. It does not.
@@ -91,8 +99,24 @@ little-endian count of zero to the hash preimage. The spec reproduces the
 (`nep-0641.md:235`) without saying which encoding it governs, so a reader
 working from the prose alone has no way to tell.
 
-Confirmed empirically: the reference vector with a one-element path only
-reproduces when the count prefix is present.
+The generated vectors confirm both halves of this at once. For the `path_empty`
+case the reference emits
+
+```json
+{"chain_id":"mainnet","signer_id":"wallet.near","timestamp":"...","payload":"..."}
+```
+
+with no `path` key at all, while its Borsh encoding of the same message is
+
+```text
+07000000 6d61696e6e6574                    chain_id  "mainnet"
+0b000000 77616c6c65742e6e656172            signer_id "wallet.near"
+00000000                                   path      present, empty
+15cdd70c1fd8c818                           timestamp
+0c000000 48656c6c6f2c204e65617221          payload   "Hello, Near!"
+```
+
+Absent from JSON, present in Borsh, in the same message.
 
 ## Timestamp has three representations
 
@@ -152,7 +176,8 @@ minus about 60 seconds" (`nep-0641.md:255`).
 
 ## RFC-3339 subsecond formatting
 
-**Status:** verified by reading the formatter implementation.
+**Status:** read from the formatter implementation, then verified against
+reference vectors.
 
 The JSON representation goes through `Display`, which uses the `time` crate's
 well-known `Rfc3339` format (`defuse-time/src/lib.rs:213-218`). The subsecond
@@ -178,7 +203,16 @@ So:
 The reference's own tests show only the first and third cases
 (`defuse-time/src/lib.rs:292-301`), which is exactly the pair that leaves the
 trailing-zero rule ambiguous — both are consistent with "always nine digits or
-none". The 1-to-8 digit cases had to be read out of the formatter.
+none". The 1-to-8 digit cases had to be read out of the formatter, and are now
+pinned by generated vectors (`ts_one_digit`, `ts_two_digits`,
+`ts_milliseconds`) that put the reference's actual output in the fixture file.
+
+This is worth dwelling on as a porting hazard. An implementation that always
+emits nine digits passes every test the reference ships, and still produces a
+JSON envelope that differs from the reference's for any timestamp whose
+nanosecond component ends in a zero — which is *every* timestamp a JavaScript
+client produces, since `Date.now()` is millisecond-precision and leaves the low
+six digits zero.
 
 Because `recipient` is always truncated to whole seconds, it always takes case
 1 and never carries a fractional part.
@@ -247,11 +281,40 @@ irrelevant in practice. The Rust reference's choice makes sense in Rust, where
 `Vec::push` avoids a reallocation on a hot path; that trade-off does not carry
 over.
 
+## A JavaScript-specific hazard: `u64` and `number`
+
+**Status:** verified. Not a spec issue at all — a porting trap specific to
+JavaScript, recorded here because anyone else porting NEP-641 to JavaScript
+will hit it.
+
+The `borsh` npm package accepts a plain `number` wherever the schema says
+`u64`, and converts it without complaint:
+
+```js
+serialize("u64", 1785914880123456789n)  // 15cdd70c1fd8c818  — correct
+serialize("u64",  1785914880123456789)  // 00cdd70c1fd8c818  — silently wrong
+```
+
+The two differ in the first byte. The `number` literal has already been rounded
+to the nearest double before the encoder ever sees it, so what gets encoded is
+a different instant, and the result is a perfectly well-formed message with a
+plausible-looking canonical hash that no contract will ever accept.
+
+Every realistic nanosecond timestamp is past `Number.MAX_SAFE_INTEGER`
+(9007199254740991, about 1970-04-15 in nanoseconds), so this is not an edge
+case — it is what happens to any implementation that reaches for `number`
+first.
+
+This package types `timestamp` as `bigint`, which stops it at compile time for
+TypeScript callers, and additionally checks the runtime type when serializing,
+since JavaScript callers get no such protection. The check lives in
+`src/codec/schema.ts`.
+
 ## Findings recorded for later stages
 
-Verified by reading source, but not yet exercised by code in this package.
-Recorded now so they are not rediscovered later. Each will be confirmed against
-generated vectors when its stage lands.
+**Status:** read from source, not yet exercised by code here. Recorded now so
+they are not rediscovered later; each will be confirmed against generated
+vectors when its stage lands.
 
 ### NEP-413 prehash and prefix tag
 
@@ -324,18 +387,25 @@ message.
 
 ## Summary of disagreements
 
-| # | Topic | Spec | Rust | Taken |
-| - | ----- | ---- | ---- | ----- |
-| 1 | Internal `path` orientation | bottom-up, prepend (`:410`) | top-level-first, reverse on serialize (`client.rs:22-24`) | **Spec.** Wire bytes identical; no reversal to misplace. |
-| 2 | Pre-epoch timestamps | unmentioned | unrepresentable (`u64`) | **Rust.** Reject with a typed error. |
-| 3 | `extra` with no callback URL | populated form only (`:320`) | always emitted | **Rust.** To confirm in stage 2. |
-| 4 | `max_depth` / `max_sub_auths` | independent (`:375`) | order-dependent assertion (`resolver/mod.rs:109-113`) | **Rust's constraint**, expressed as a validated options object. |
-| 5 | `nonce` JSON encoding | unstated (`:330`) | base64 (`nep413/src/lib.rs:74`) | **Rust.** |
-| 6 | `path` in Borsh | ambiguous (`:235`) | always encoded | **Rust.** Verified by vector. |
+| # | Topic | Spec | Rust | Taken | Verified |
+| - | ----- | ---- | ---- | ----- | -------- |
+| 1 | Internal `path` orientation | bottom-up, prepend (`:410`) | top-level-first, reverse on serialize (`client.rs:22-24`) | **Spec.** Wire bytes identical; no reversal to misplace. | by vector |
+| 2 | Pre-epoch timestamps | unmentioned | unrepresentable (`u64`) | **Rust.** Reject with a typed error. | by source |
+| 3 | `extra` with no callback URL | populated form only (`:320`) | always emitted | **Rust.** | stage 2 |
+| 4 | `max_depth` / `max_sub_auths` | independent (`:375`) | order-dependent assertion (`resolver/mod.rs:109-113`) | **Rust's constraint**, expressed as a validated options object. | stage 3 |
+| 5 | `nonce` JSON encoding | unstated (`:330`) | base64 (`nep413/src/lib.rs:74`) | **Rust.** | stage 2 |
+| 6 | `path` in Borsh | ambiguous (`:235`) | always encoded | **Rust.** | by vector |
+| 7 | Subsecond rendering | unmentioned | trailing zeros stripped | **Rust.** | by vector |
 
 None of these are errors in the NEP. Items 1 and 4 are implementation freedoms
-the spec grants or does not constrain; items 2, 3, 5 and 6 are details that
-only become visible at the byte level, which is precisely what a reference
-implementation is for.
+the spec grants or does not constrain; the rest are details that only become
+visible at the byte level, which is precisely what a reference implementation
+is for.
+
+If the NEP were to be revised, the three worth a sentence each are 6, 7 and 2 —
+whether `path` is encoded when empty, how subsecond digits are rendered, and
+what range a timestamp may take. All three are decisions an implementer must
+get exactly right, and all three are currently discoverable only by reading
+Rust.
 
 [nep641]: https://github.com/near/NEPs/blob/master/neps/nep-0641.md
