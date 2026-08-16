@@ -10,6 +10,12 @@
 /** Version of the NEP-641 standard this package implements. */
 export const NEP641_VERSION = "1.0.0";
 
+export {
+  MessageEncodingError,
+  OFFCHAIN_MESSAGE_SCHEMA,
+  serializeOffchainMessage,
+} from "./codec/schema.js";
+
 export type {
   AccountId,
   JsonPayload,
