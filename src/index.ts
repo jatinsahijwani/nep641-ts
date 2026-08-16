@@ -9,3 +9,20 @@
 
 /** Version of the NEP-641 standard this package implements. */
 export const NEP641_VERSION = "1.0.0";
+
+export {
+  Nep641Error,
+  TimestampFormatError,
+  TimestampRangeError,
+} from "./errors.js";
+
+export {
+  MAX_TIMESTAMP_NANOS,
+  MIN_TIMESTAMP_NANOS,
+  NANOS_PER_SECOND,
+  assertSerializableTimestamp,
+  nanosToRfc3339,
+  nowNanos,
+  rfc3339ToNanos,
+  truncateSubseconds,
+} from "./timestamp.js";
