@@ -10,6 +10,8 @@
 /** Version of the NEP-641 standard this package implements. */
 export const NEP641_VERSION = "1.0.0";
 
+export { DOMAIN_SEPARATOR, offchainMessageHash } from "./hash.js";
+
 export {
   MessageEncodingError,
   OFFCHAIN_MESSAGE_SCHEMA,
