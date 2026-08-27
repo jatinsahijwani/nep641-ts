@@ -619,12 +619,12 @@ message.
 | 3 | `extra` with no callback URL | populated form only (`:320`) | always emitted, and *required* on read | **Rust.** | by vector |
 | 4 | `max_depth` / `max_sub_auths` | independent (`:375`) | order-dependent assertion (`resolver/mod.rs:109-113`) | **Rust's constraint**, expressed as a validated options object. | stage 3 |
 | 5 | `nonce` JSON encoding | unstated (`:330`) | base64 (`nep413/src/lib.rs:74`) | **Rust.** | by vector |
+| 6 | `path` in Borsh | ambiguous (`:235`) | always encoded | **Rust.** | by vector |
+| 7 | Subsecond rendering | unmentioned | trailing zeros stripped | **Rust.** | by vector |
 | 8 | Unknown fields below the top level | "reduce collisions" (`:291`) | ignored in `msg`, `via` and `extra` | **Rust.** Collision avoidance is one level deep. | by vector |
 | 9 | ed25519 strictness | "curves MUST match" and no more (`:342`) | cofactorless, plus an explicit weak-key check | **Rust.** Ported by hand rather than delegated. | by vector |
 | 10 | secp256k1 recovery byte | unmentioned | range-checked though never used | **Rust.** | by vector |
 | 11 | Curve prefix case | unmentioned (`:300-303`) | case-sensitive here, case-insensitive one crate away | **Rust's strict parser.** | by vector |
-| 6 | `path` in Borsh | ambiguous (`:235`) | always encoded | **Rust.** | by vector |
-| 7 | Subsecond rendering | unmentioned | trailing zeros stripped | **Rust.** | by vector |
 
 None of these are errors in the NEP. Items 1 and 4 are implementation freedoms
 the spec grants or does not constrain; the rest are details that only become
