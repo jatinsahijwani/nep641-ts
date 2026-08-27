@@ -48,7 +48,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
+    "@noble/curves": "^2.3.0",
     "@noble/hashes": "^1.8.0",
+    "@scure/base": "^2.3.0",
     "borsh": "^2.0.0"
   },
   "devDependencies": {
