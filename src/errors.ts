@@ -30,3 +30,17 @@ export class TimestampFormatError extends Nep641Error {}
  * See `docs/SPEC-NOTES.md` for why this bound exists.
  */
 export class TimestampRangeError extends Nep641Error {}
+
+/**
+ * A `"<curve>:<base58>"` public key or signature could not be decoded.
+ *
+ * Named after the reference's own error (`crypto/src/fmt.rs:33`), which covers
+ * the same three failures: an unrecognised curve prefix, invalid base58, and a
+ * decoded length that does not match the curve.
+ *
+ * The parser used inside an `AccessKeyAuthorization` is the strict one — the
+ * curve prefix is required and matched case-sensitively. See
+ * {@link ../keys.ts} for why the reference has two parsers with different
+ * rules for the same string shape.
+ */
+export class ParseCurveError extends Nep641Error {}

@@ -27,9 +27,20 @@ export { depth, isTopLevel, topLevelId } from "./message.js";
 
 export {
   Nep641Error,
+  ParseCurveError,
   TimestampFormatError,
   TimestampRangeError,
 } from "./errors.js";
+
+export type { Curve, PublicKey, Signature } from "./keys.js";
+export {
+  PUBLIC_KEY_LENGTHS,
+  SIGNATURE_LENGTHS,
+  formatPublicKey,
+  formatSignature,
+  parsePublicKey,
+  parseSignature,
+} from "./keys.js";
 
 export {
   MAX_TIMESTAMP_NANOS,
