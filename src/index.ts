@@ -43,6 +43,8 @@ export {
   toImplicitAccountId,
 } from "./keys.js";
 
+export { verifySignature } from "./verify.js";
+
 export {
   MAX_TIMESTAMP_NANOS,
   MIN_TIMESTAMP_NANOS,
