@@ -12,6 +12,12 @@
  * [nep413]: https://github.com/near/NEPs/blob/master/neps/nep-0413.md
  */
 
+import { sha256 } from "@noble/hashes/sha2.js";
+
+import {
+  NEP413_PREFIX_TAG,
+  serializeNep413PrehashPreimage,
+} from "./codec/schema.js";
 import { offchainMessageHash } from "./hash.js";
 import type { OffchainMessage } from "./message.js";
 import { nanosToRfc3339, truncateSubseconds } from "./timestamp.js";
@@ -120,4 +126,55 @@ export function toNep413Payload(
   }
 
   return payload;
+}
+
+export { NEP413_PREFIX_TAG };
+
+/**
+ * Compute the 32-byte prehash a NEP-413 signature actually covers.
+ *
+ * ```text
+ * SHA-256( borsh( (u32 2147484061, payload) ) )
+ * ```
+ *
+ * Ported from `Nep413::prehash` (`nep413/src/lib.rs:30-39`), and specified at
+ * `nep-0413.md:115-121`.
+ *
+ * ## This is not the canonical message hash
+ *
+ * Two hash functions meet in this code path and they are easy to confuse,
+ * because both produce 32 bytes and neither will ever complain:
+ *
+ * | | Function | Algorithm | Preimage |
+ * | - | -------- | --------- | -------- |
+ * | stage 1 | {@link offchainMessageHash} | **SHA3-256** | `DOMAIN_SEPARATOR ‖ borsh(msg)` |
+ * | here | `nep413Prehash` | **SHA-256** | `borsh((tag, payload))` |
+ *
+ * They are chained, not alternatives: the canonical hash becomes the payload's
+ * `nonce`, and this function then hashes the payload containing it. Swapping
+ * one for the other produces a plausible 32-byte value and a signature no
+ * wallet or contract will accept. The generated vectors carry both for every
+ * case so the tests can assert they differ.
+ *
+ * (A third, Keccak-256, appears in `keys.ts` for secp256k1 implicit accounts.
+ * It differs from SHA3-256 only in a padding byte.)
+ *
+ * @throws {MessageEncodingError} if `nonce` is not exactly 32 bytes.
+ */
+export function nep413Prehash(payload: Nep413Payload): Uint8Array {
+  return sha256(serializeNep413PrehashPreimage(payload));
+}
+
+/**
+ * Compute the prehash for an offchain message directly.
+ *
+ * A convenience for the common path — {@link toNep413Payload} followed by
+ * {@link nep413Prehash} — which is what a wallet signs and a verifier
+ * recomputes.
+ */
+export function offchainMessagePrehash(
+  msg: OffchainMessage,
+  callbackUrl?: string,
+): Uint8Array {
+  return nep413Prehash(toNep413Payload(msg, callbackUrl));
 }

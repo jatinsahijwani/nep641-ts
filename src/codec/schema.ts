@@ -8,11 +8,16 @@
 
 import { Nep641Error } from "../errors.js";
 import type { OffchainMessage } from "../message.js";
+import type { Nep413Payload } from "../nep413.js";
 import { assertSerializableTimestamp } from "../timestamp.js";
 import {
   type BorshStructSchema,
   STRING,
+  U8,
+  U32,
   U64,
+  fixedArray,
+  option,
   serialize,
   struct,
   vec,
@@ -105,5 +110,93 @@ export function serializeOffchainMessage(msg: OffchainMessage): Uint8Array {
     path: msg.path,
     timestamp: msg.timestamp,
     payload: msg.payload,
+  });
+}
+
+/**
+ * [NEP-461][nep461] offchain prefix tag for NEP-413: `2^31 + 413`.
+ *
+ * Derived as `(1u32 << 31) + NEP_NUMBER` (`nep461/src/lib.rs:7`) with
+ * `NEP_NUMBER = 413` (`nep413/src/lib.rs:54`), and asserted equal to
+ * `2147484061` by the reference's own doctest at `nep413/src/lib.rs:52`.
+ *
+ * It lives here, next to the schema, because that is all it is: the first four
+ * bytes of the preimage. Its purpose is to make the signed bytes an invalid
+ * NEAR transaction — a transaction begins with a `u32` length prefix for
+ * `signer_id`, and a length of two billion is not a valid account ID
+ * (`nep-0413.md:37`). That is what stops a signed offchain message from also
+ * being a submittable transaction.
+ *
+ * [nep461]: https://github.com/near/NEPs/pull/461
+ */
+export const NEP413_PREFIX_TAG = 2_147_484_061;
+
+/**
+ * Borsh schema for a NEP-413 payload.
+ *
+ * `Nep413Payload` derives `BorshSerialize` with no field-level overrides
+ * (`nep413/src/lib.rs:68`), so the fields encode in declaration order:
+ *
+ * 1. `message: String` — u32 LE byte length, then UTF-8.
+ * 2. `nonce: [u8; 32]` — **32 raw bytes, no length prefix.** The length is
+ *    part of the type (`nep413/src/lib.rs:73`). Encoding it as a `Vec<u8>`
+ *    instead inserts four bytes into the middle of the preimage.
+ * 3. `recipient: String` — u32 LE byte length, then UTF-8.
+ * 4. `callback_url: Option<String>` — `0x00`, or `0x01` then the string. The
+ *    `skip_serializing_if` next to it (`nep413/src/lib.rs:77-81`) governs JSON
+ *    only; Borsh always writes the presence byte.
+ *
+ * Field names here are the Rust ones because this is the serialization
+ * boundary, the one place snake_case belongs.
+ */
+export const NEP413_PAYLOAD_SCHEMA: BorshStructSchema = struct({
+  message: STRING,
+  nonce: fixedArray(U8, 32),
+  recipient: STRING,
+  callback_url: option(STRING),
+});
+
+/**
+ * Borsh schema for the prehash preimage, `(u32, Nep413Payload)`.
+ *
+ * The reference serializes a **tuple** (`nep413/src/lib.rs:35`). A Borsh tuple
+ * is the plain concatenation of its elements with no framing of its own, so a
+ * two-field struct emits identical bytes and reads better here.
+ */
+export const NEP413_PREHASH_SCHEMA: BorshStructSchema = struct({
+  prefix_tag: U32,
+  payload: NEP413_PAYLOAD_SCHEMA,
+});
+
+/**
+ * Borsh-encode the preimage the NEP-413 prehash is taken over.
+ *
+ * Exported for the same reason {@link serializeOffchainMessage} is: when a
+ * signature will not verify against another implementation, the preimage is
+ * the thing worth diffing.
+ *
+ * @throws {MessageEncodingError} if `nonce` is not exactly 32 bytes.
+ */
+export function serializeNep413PrehashPreimage(
+  payload: Nep413Payload,
+): Uint8Array {
+  // A short nonce would be zero-padded by the encoder into a well-formed
+  // preimage for a message nobody wrote.
+  if (payload.nonce.length !== 32) {
+    throw new MessageEncodingError(
+      `nonce must be exactly 32 bytes, received ${payload.nonce.length}. ` +
+        `It is the canonical hash of the offchain message.`,
+    );
+  }
+
+  return serialize(NEP413_PREHASH_SCHEMA, {
+    prefix_tag: NEP413_PREFIX_TAG,
+    payload: {
+      message: payload.message,
+      nonce: payload.nonce,
+      recipient: payload.recipient,
+      // Borsh has no `undefined`; absence is `null` to the encoder.
+      callback_url: payload.callbackUrl ?? null,
+    },
   });
 }

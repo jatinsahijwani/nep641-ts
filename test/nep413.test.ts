@@ -3,7 +3,16 @@ import { describe, expect, it } from "vitest";
 
 import { offchainMessageHash } from "../src/hash.js";
 import type { OffchainMessage } from "../src/message.js";
-import { nep413Recipient, toNep413Payload } from "../src/nep413.js";
+import {
+  NEP413_PREFIX_TAG,
+  nep413Prehash,
+  nep413Recipient,
+  offchainMessagePrehash,
+  toNep413Payload,
+} from "../src/nep413.js";
+import { serializeNep413PrehashPreimage } from "../src/codec/schema.js";
+import { MessageEncodingError } from "../src/codec/schema.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 
 import vectors from "./fixtures/access-key-vectors.json" with { type: "json" };
 
@@ -139,5 +148,117 @@ describe("the callback URL", () => {
 
     expect(withUrl.nonce).toEqual(plain.nonce);
     expect(withUrl.recipient).toBe(plain.recipient);
+  });
+});
+
+describe("the prefix tag", () => {
+  /**
+   * `2^31 + 413`, derived at `nep461/src/lib.rs:7` and asserted by the
+   * reference's own doctest at `nep413/src/lib.rs:52`. The fixture carries the
+   * reference's value so this is a comparison, not a restatement.
+   */
+  it("is the value the reference computes", () => {
+    expect(NEP413_PREFIX_TAG).toBe(2_147_484_061);
+    expect(NEP413_PREFIX_TAG).toBe(2 ** 31 + 413);
+    expect(NEP413_PREFIX_TAG).toBe(vectors.nep413_prefix_tag);
+  });
+
+  /**
+   * Its purpose: a NEAR transaction starts with a u32 byte length for
+   * signer_id, so a leading length of two billion makes the signed bytes an
+   * unusable transaction (`nep-0413.md:37`). This checks the four bytes really
+   * do lead the preimage, little-endian.
+   */
+  it("leads the preimage as a little-endian u32", () => {
+    const vector = vectors.nep413_payloads[0]!;
+    const preimage = hexToBytes(vector.prehash_preimage_hex);
+
+    // 2147484061 == 0x8000019d, little-endian.
+    expect(bytesToHex(preimage.subarray(0, 4))).toBe("9d010080");
+    expect(NEP413_PREFIX_TAG.toString(16)).toBe("8000019d");
+  });
+});
+
+describe("the prehash", () => {
+  it.each(vectors.nep413_payloads)("hashes $name", (vector) => {
+    const payload = toNep413Payload(
+      message(vector.msg),
+      vector.callback_url ?? undefined,
+    );
+
+    expect(bytesToHex(serializeNep413PrehashPreimage(payload))).toBe(
+      vector.prehash_preimage_hex,
+    );
+    expect(bytesToHex(nep413Prehash(payload))).toBe(vector.prehash_hex);
+  });
+
+  it("matches the prehash the signed vectors were signed over", () => {
+    for (const vector of vectors.signed) {
+      expect(
+        bytesToHex(
+          offchainMessagePrehash(
+            message(vector.msg),
+            vector.callback_url ?? undefined,
+          ),
+        ),
+      ).toBe(vector.prehash_hex);
+    }
+  });
+
+  /**
+   * The failure this module is arranged to prevent. SHA-256 and SHA3-256 both
+   * return 32 bytes and neither complains, so conflating them is silent — the
+   * only symptom is a signature nobody accepts.
+   */
+  it("is never the canonical message hash", () => {
+    for (const vector of vectors.nep413_payloads) {
+      expect(vector.prehash_hex).not.toBe(vector.offchain_message_hash_hex);
+
+      const msg = message(vector.msg);
+      expect(offchainMessagePrehash(msg)).not.toEqual(offchainMessageHash(msg));
+    }
+  });
+
+  it("rejects a nonce that is not 32 bytes", () => {
+    const payload = toNep413Payload(message(vectors.nep413_payloads[0]!.msg));
+
+    expect(() =>
+      nep413Prehash({ ...payload, nonce: new Uint8Array(31) }),
+    ).toThrow(MessageEncodingError);
+  });
+});
+
+describe("the borsh preimage", () => {
+  const base = () =>
+    toNep413Payload(
+      message(vectors.nep413_payloads.find((v) => v.name === "path_empty")!.msg),
+    );
+
+  /** `nonce` is `[u8; 32]`, so it contributes no count prefix. */
+  it("writes the nonce as 32 raw bytes", () => {
+    const payload = base();
+    const preimage = serializeNep413PrehashPreimage(payload);
+
+    // 4 tag + 4 message length + message bytes, then the nonce.
+    const start = 4 + 4 + payload.message.length;
+    expect(bytesToHex(preimage.subarray(start, start + 32))).toBe(
+      bytesToHex(payload.nonce),
+    );
+  });
+
+  it("writes an absent callback URL as one byte and an empty one as five", () => {
+    const payload = base();
+    const absent = serializeNep413PrehashPreimage(payload);
+    const empty = serializeNep413PrehashPreimage({
+      ...payload,
+      callbackUrl: "",
+    });
+
+    expect(empty.length - absent.length).toBe(4);
+    expect(bytesToHex(absent.subarray(-1))).toBe("00");
+    expect(bytesToHex(empty.subarray(-5))).toBe("0100000000");
+    expect(nep413Prehash(payload)).not.toEqual(
+      nep413Prehash({ ...payload, callbackUrl: "" }),
+    );
   });
 });

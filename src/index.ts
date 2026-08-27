@@ -14,7 +14,10 @@ export { DOMAIN_SEPARATOR, offchainMessageHash } from "./hash.js";
 
 export {
   MessageEncodingError,
+  NEP413_PAYLOAD_SCHEMA,
+  NEP413_PREHASH_SCHEMA,
   OFFCHAIN_MESSAGE_SCHEMA,
+  serializeNep413PrehashPreimage,
   serializeOffchainMessage,
 } from "./codec/schema.js";
 
@@ -44,7 +47,13 @@ export {
 } from "./keys.js";
 
 export type { Nep413Payload } from "./nep413.js";
-export { nep413Recipient, toNep413Payload } from "./nep413.js";
+export {
+  NEP413_PREFIX_TAG,
+  nep413Prehash,
+  nep413Recipient,
+  offchainMessagePrehash,
+  toNep413Payload,
+} from "./nep413.js";
 
 export { verifySignature } from "./verify.js";
 
