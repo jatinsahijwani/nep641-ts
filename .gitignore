@@ -2,7 +2,6 @@ reference/
 node_modules/
 dist/
 .claude/
-CLAUDE.md
 *.log
 .DS_Store
 
