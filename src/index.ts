@@ -40,6 +40,7 @@ export {
   formatSignature,
   parsePublicKey,
   parseSignature,
+  toImplicitAccountId,
 } from "./keys.js";
 
 export {

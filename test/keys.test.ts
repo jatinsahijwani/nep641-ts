@@ -8,6 +8,7 @@ import {
   formatSignature,
   parsePublicKey,
   parseSignature,
+  toImplicitAccountId,
 } from "../src/keys.js";
 
 import vectors from "./fixtures/access-key-vectors.json" with { type: "json" };
@@ -160,5 +161,57 @@ describe("formatting", () => {
     bytes[31] = 1;
     const formatted = formatPublicKey({ curve: "ed25519", bytes });
     expect(parsePublicKey(formatted).bytes).toEqual(bytes);
+  });
+});
+
+describe("implicit account derivation", () => {
+  it.each(vectors.implicit_accounts)("derives $name", (vector) => {
+    expect(toImplicitAccountId(parsePublicKey(vector.public_key))).toBe(
+      vector.implicit_account_id,
+    );
+  });
+
+  it("derives a signed vector's own implicit account", () => {
+    for (const vector of vectors.signed) {
+      expect(toImplicitAccountId(parsePublicKey(vector.access_key))).toBe(
+        vector.implicit_account_id,
+      );
+    }
+  });
+
+  it("produces a well-formed account ID on each curve", () => {
+    for (const vector of vectors.implicit_accounts) {
+      const id = vector.implicit_account_id;
+      if (vector.curve === "ed25519") {
+        expect(id).toMatch(/^[0-9a-f]{64}$/);
+      } else {
+        expect(id).toMatch(/^0x[0-9a-f]{40}$/);
+      }
+    }
+  });
+
+  /**
+   * Keccak-256 and SHA3-256 differ only in a padding byte. Swapping one for
+   * the other produces a plausible 20-byte address that belongs to nobody, and
+   * nothing anywhere would report an error. This asserts the derivation is not
+   * the SHA3 one already used for the canonical message hash.
+   */
+  it("uses Keccak-256, not the SHA3-256 of the canonical hash", async () => {
+    const { sha3_256 } = await import("@noble/hashes/sha3.js");
+    const { bytesToHex } = await import("@noble/hashes/utils.js");
+
+    const key = parsePublicKey(
+      vectors.implicit_accounts.find((a) => a.curve === "secp256k1")!
+        .public_key,
+    );
+    const sha3Derived = `0x${bytesToHex(sha3_256(key.bytes).subarray(12, 32))}`;
+
+    expect(toImplicitAccountId(key)).not.toBe(sha3Derived);
+  });
+
+  it("rejects a key of the wrong length", () => {
+    expect(() =>
+      toImplicitAccountId({ curve: "secp256k1", bytes: new Uint8Array(65) }),
+    ).toThrow(ParseCurveError);
   });
 });

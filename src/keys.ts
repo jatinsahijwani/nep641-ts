@@ -5,9 +5,12 @@
  * `crypto/src/fmt.rs`. Spec section: `Access-key authorization`.
  */
 
+import { keccak_256 } from "@noble/hashes/sha3.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import { base58 } from "@scure/base";
 
 import { ParseCurveError } from "./errors.js";
+import type { AccountId } from "./message.js";
 
 /**
  * The signature curves NEP-641 recognises inside an access-key authorization.
@@ -140,6 +143,20 @@ function parseCurvePrefixed(
   return { curve, bytes };
 }
 
+function assertLength(
+  value: PublicKey | Signature,
+  lengths: Readonly<Record<Curve, number>>,
+  what: string,
+): void {
+  const expected = lengths[value.curve];
+  if (value.bytes.length !== expected) {
+    throw new ParseCurveError(
+      `${what} for ${value.curve} must be ${expected} bytes, ` +
+        `received ${value.bytes.length}`,
+    );
+  }
+}
+
 function formatCurvePrefixed(
   value: PublicKey | Signature,
   lengths: Readonly<Record<Curve, number>>,
@@ -150,13 +167,7 @@ function formatCurvePrefixed(
   // (`crypto/src/fmt.rs:7-14`). A `Uint8Array` has no such guarantee, and a
   // truncated key silently formatted into an authorization blob would fail
   // verification somewhere far from the mistake.
-  const expected = lengths[value.curve];
-  if (value.bytes.length !== expected) {
-    throw new ParseCurveError(
-      `${what} for ${value.curve} must be ${expected} bytes, ` +
-        `received ${value.bytes.length}`,
-    );
-  }
+  assertLength(value, lengths, what);
 
   return `${value.curve}:${base58.encode(value.bytes)}`;
 }
@@ -200,4 +211,57 @@ export function formatPublicKey(key: PublicKey): string {
  */
 export function formatSignature(signature: Signature): string {
   return formatCurvePrefixed(signature, SIGNATURE_LENGTHS, "signature");
+}
+
+/**
+ * Derive the implicit account ID this public key can claim.
+ *
+ * Ported from `access_keys.rs:156-169`. Two different derivations:
+ *
+ * | Curve | Account ID | Length |
+ * | ----- | ---------- | -----: |
+ * | `ed25519` | lowercase hex of the 32 key bytes | 64 |
+ * | `secp256k1` | `"0x"` + hex of `Keccak-256(key)[12..32]` | 42 |
+ *
+ * The ed25519 form is NEAR's own implicit address; the secp256k1 form is an
+ * Ethereum address, derived the Ethereum way from the same 64 tag-stripped
+ * bytes.
+ *
+ * ## This is Keccak-256, not SHA3-256
+ *
+ * `defuse_digest::sha3::Keccak256` (`access_keys.rs:13`, used at `:164`) is
+ * **legacy Keccak**, which differs from SHA3-256 only in its padding byte.
+ * They produce entirely different digests and neither will complain. This is
+ * now the third hash function in this package, and the three are used for
+ * three unrelated purposes:
+ *
+ * | Hash | Where | Function |
+ * | ---- | ----- | -------- |
+ * | SHA3-256 | canonical message hash | `offchainMessageHash` |
+ * | SHA-256 | NEP-413 prehash | `nep413Prehash` |
+ * | Keccak-256 | secp256k1 implicit account | here |
+ *
+ * See `docs/SPEC-NOTES.md#three-hash-functions-live-in-this-code-path`.
+ *
+ * ## What this is *not*
+ *
+ * Deriving an account ID does not authorize anything. A resolver accepts an
+ * implicit-derived ID only when the account does not exist on-chain yet, and
+ * rejects it outright once the account exists without this key — the owner may
+ * have removed it deliberately (`nep-0641.md:355-356`,
+ * `resolver/access_keys.rs:93-101`). That check needs chain state and lands
+ * with the resolver in stage 3.
+ *
+ * @throws {ParseCurveError} if `bytes` is the wrong length for the curve.
+ */
+export function toImplicitAccountId(key: PublicKey): AccountId {
+  assertLength(key, PUBLIC_KEY_LENGTHS, "public key");
+
+  if (key.curve === "ed25519") {
+    // https://docs.near.org/concepts/protocol/account-id#implicit-address
+    return bytesToHex(key.bytes);
+  }
+
+  // https://ethereum.org/en/developers/docs/accounts/#account-creation
+  return `0x${bytesToHex(keccak_256(key.bytes).subarray(12, 32))}`;
 }
