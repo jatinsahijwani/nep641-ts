@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   STRING,
+  U8,
   U32,
   U64,
   deserialize,
+  fixedArray,
+  option,
   serialize,
   struct,
   vec,
@@ -14,7 +17,7 @@ const hex = (bytes: Uint8Array): string =>
   Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 
 /**
- * These pin the five Borsh primitives the canonical hash depends on. They are
+ * These pin the Borsh primitives this package depends on. They are
  * the properties that would have to hold for any replacement of this module,
  * so they are asserted as raw bytes rather than by round-tripping.
  */
@@ -111,10 +114,80 @@ describe("type checking", () => {
   });
 });
 
+/**
+ * Added for the NEP-413 payload. Both of these are places where reaching for
+ * the nearest-looking primitive produces a plausible encoding of the wrong
+ * bytes, which surfaces only as a signature that will not verify.
+ */
+describe("fixed-length arrays", () => {
+  const nonce = fixedArray(U8, 32);
+
+  it("encodes a fixed array with no length prefix at all", () => {
+    const value = new Uint8Array(32).fill(0xab);
+    expect(hex(serialize(nonce, value))).toBe("ab".repeat(32));
+  });
+
+  /**
+   * The distinction the NEP-413 `nonce` turns on. `nonce` is `[u8; 32]` in
+   * Rust (`nep413/src/lib.rs:73`), so its length is part of its type and is
+   * not encoded. A `Vec<u8>` of the same 32 bytes is four bytes longer, and
+   * those four bytes land in the middle of the prehash preimage.
+   */
+  it("differs from a vec of the same bytes by exactly the count prefix", () => {
+    const value = new Uint8Array(32).fill(0xab);
+    const fixed = serialize(nonce, value);
+    const dynamic = serialize(vec(U8), Array.from(value));
+
+    expect(dynamic.length - fixed.length).toBe(4);
+    expect(hex(dynamic.slice(0, 4))).toBe("20000000");
+    expect(hex(dynamic.slice(4))).toBe(hex(fixed));
+  });
+});
+
+describe("options", () => {
+  it("encodes absence as a single zero byte", () => {
+    expect(hex(serialize(option(STRING), null))).toBe("00");
+  });
+
+  it("encodes presence as a one byte then the value", () => {
+    expect(hex(serialize(option(STRING), "a"))).toBe("010100000061");
+  });
+
+  /**
+   * Absent and present-but-empty are different encodings. A callback URL that
+   * was omitted and one that was supplied as `""` produce different prehashes,
+   * so they are different signatures over what looks like the same intent.
+   */
+  it("distinguishes absent from present-but-empty", () => {
+    expect(hex(serialize(option(STRING), null))).toBe("00");
+    expect(hex(serialize(option(STRING), ""))).toBe("0100000000");
+  });
+});
+
 describe("round trips", () => {
   it("recovers a nested structure", () => {
     const schema = struct({ name: STRING, path: vec(STRING), at: U64 });
     const value = { name: "wallet.near", path: ["a.near", "b.near"], at: 7n };
     expect(deserialize(schema, serialize(schema, value))).toEqual(value);
+  });
+
+  /**
+   * Note the asymmetry: a fixed `u8` array serializes from a `Uint8Array` but
+   * deserializes to a plain `number[]`. Harmless here, because nothing in this
+   * package Borsh-decodes a NEP-413 payload — verification recomputes the
+   * prehash from a payload it built itself — but it is asserted rather than
+   * left as a surprise for anyone who reaches for `deserialize`.
+   */
+  it("recovers a fixed array and an option", () => {
+    const schema = struct({
+      nonce: fixedArray(U8, 4),
+      url: option(STRING),
+    });
+    const value = { nonce: new Uint8Array([1, 2, 3, 4]), url: "https://x" };
+
+    expect(deserialize(schema, serialize(schema, value))).toEqual({
+      nonce: [1, 2, 3, 4],
+      url: "https://x",
+    });
   });
 });
