@@ -38,7 +38,9 @@ import {
   type OffchainMessage,
   isValidAccountId,
 } from "./message.js";
+import { nep413Prehash, toNep413Payload } from "./nep413.js";
 import { nanosToRfc3339, rfc3339ToNanos } from "./timestamp.js";
+import { verifySignature } from "./verify.js";
 
 /**
  * The signing schema, and whatever metadata that schema needs.
@@ -314,4 +316,54 @@ export function formatAccessKeyAuthorization(
     access_key: formatPublicKey(auth.accessKey),
     signature: formatSignature(auth.signature),
   });
+}
+
+/**
+ * The NEP-413 prehash this authorization's signature must cover.
+ *
+ * Exposed because it is the one value worth printing when a signature will not
+ * verify and the reason is not obvious.
+ */
+export function accessKeyAuthorizationPrehash(
+  auth: AccessKeyAuthorization,
+): Uint8Array {
+  return nep413Prehash(toNep413Payload(auth.msg, auth.via.callbackUrl));
+}
+
+/**
+ * Verify an authorization's signature.
+ *
+ * Ported from `AccessKeySchema::verify` (`access_keys.rs:95-130`): rebuild the
+ * NEP-413 payload from the message and the schema metadata, take its prehash,
+ * and check the signature against `access_key`. Curves must match.
+ *
+ * ## What this does *not* check
+ *
+ * A true result means the signature is genuine and covers every field of the
+ * message. It does **not** mean the authorization is valid. Still outstanding,
+ * all of it needing chain state and all of it stage 3
+ * (`resolver/access_keys.rs:28-109`, `nep-0641.md:346-357`):
+ *
+ * - `msg.chain_id` matching the resolver's chain;
+ * - `msg.signer_id` matching the account being resolved;
+ * - `msg.path` matching the current resolution path;
+ * - `msg.timestamp` not being later than the pinned block's timestamp;
+ * - `access_key` actually being a `FullAccess` key on that account at that
+ *   block — or, for an account that does not exist yet, the account ID being
+ *   the one this key implicitly derives.
+ *
+ * @returns whether the signature is valid. Never throws for a cryptographic
+ * failure; a malformed key, a malformed signature and a good signature over
+ * the wrong bytes are all `false`.
+ * @throws {TimestampRangeError} if the timestamp cannot be encoded, since the
+ * prehash cannot then be computed at all.
+ */
+export function verifyAccessKeyAuthorization(
+  auth: AccessKeyAuthorization,
+): boolean {
+  return verifySignature(
+    auth.accessKey,
+    accessKeyAuthorizationPrehash(auth),
+    auth.signature,
+  );
 }

@@ -41,8 +41,10 @@ export type {
 } from "./access-keys.js";
 export {
   AuthorizationParseError,
+  accessKeyAuthorizationPrehash,
   formatAccessKeyAuthorization,
   parseAccessKeyAuthorization,
+  verifyAccessKeyAuthorization,
 } from "./access-keys.js";
 
 export {

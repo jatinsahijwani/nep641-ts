@@ -1,12 +1,17 @@
+import { bytesToHex } from "@noble/hashes/utils.js";
 import { describe, expect, it } from "vitest";
 
+import type { AccessKeyAuthorization } from "../src/access-keys.js";
 import {
   AuthorizationParseError,
+  accessKeyAuthorizationPrehash,
   formatAccessKeyAuthorization,
   parseAccessKeyAuthorization,
+  verifyAccessKeyAuthorization,
 } from "../src/access-keys.js";
 import { Nep641Error } from "../src/errors.js";
 import { formatPublicKey, formatSignature } from "../src/keys.js";
+import { nep413Recipient } from "../src/nep413.js";
 
 import vectors from "./fixtures/access-key-vectors.json" with { type: "json" };
 
@@ -226,5 +231,85 @@ describe("the wire mapping", () => {
     const vector = vectors.parse_cases.find((c) => c.name === "path_absent")!;
     expect(vector.parses).toBe(true);
     expect(parseAccessKeyAuthorization(vector.blob).msg.path).toEqual([]);
+  });
+});
+
+/**
+ * End to end: parse the blob the reference emitted, rebuild the NEP-413
+ * payload from it, take the prehash, and check the signature — with nothing
+ * passed in from outside the blob.
+ */
+describe("verifying authorizations", () => {
+  it.each(vectors.signed)("accepts $name", (vector) => {
+    const auth = parseAccessKeyAuthorization(vector.authorization);
+
+    expect(vector.verifies).toBe(true);
+    expect(verifyAccessKeyAuthorization(auth)).toBe(true);
+  });
+
+  it.each(vectors.signed)(
+    "recomputes the prehash for $name from the blob alone",
+    (vector) => {
+      const auth = parseAccessKeyAuthorization(vector.authorization);
+
+      expect(bytesToHex(accessKeyAuthorizationPrehash(auth))).toBe(
+        vector.prehash_hex,
+      );
+    },
+  );
+
+  /**
+   * The negative sweep. Every one of these parses cleanly and must still fail
+   * verification: curve mismatch in both directions, every tampered envelope
+   * field, the two secp256k1 rules, and the four ed25519 strictness cases.
+   */
+  it.each(vectors.verify_cases)("rejects $name", (vector) => {
+    const auth = parseAccessKeyAuthorization(vector.authorization);
+
+    expect(vector.verifies).toBe(false);
+    expect(verifyAccessKeyAuthorization(auth)).toBe(false);
+  });
+
+  /**
+   * Tampering with any envelope field must break the signature, including the
+   * ones NEP-413 has no place for. Those reach the signature only through the
+   * nonce, which is the whole reason the nonce is the canonical hash.
+   */
+  it("rejects a change to any field of a valid authorization", () => {
+    const vector = vectors.signed[0]!;
+    const auth = parseAccessKeyAuthorization(vector.authorization);
+    expect(verifyAccessKeyAuthorization(auth)).toBe(true);
+
+    const mutations: AccessKeyAuthorization[] = [
+      { ...auth, msg: { ...auth.msg, chainId: "testnet" } },
+      { ...auth, msg: { ...auth.msg, signerId: "other.near" } },
+      { ...auth, msg: { ...auth.msg, path: ["v1.signer"] } },
+      { ...auth, msg: { ...auth.msg, timestamp: auth.msg.timestamp + 1n } },
+      { ...auth, msg: { ...auth.msg, payload: "Goodbye, Near!" } },
+      {
+        ...auth,
+        via: { schema: "nep413", callbackUrl: "https://evil.example/cb" },
+      },
+    ];
+
+    for (const mutated of mutations) {
+      expect(verifyAccessKeyAuthorization(mutated)).toBe(false);
+    }
+  });
+
+  /**
+   * A one-nanosecond change is invisible in the recipient string, which is
+   * truncated to seconds, so it can only be caught through the nonce. This is
+   * the case a port that built the recipient but forgot the nonce would pass.
+   */
+  it("catches a sub-second timestamp change the recipient cannot show", () => {
+    const auth = parseAccessKeyAuthorization(vectors.signed[0]!.authorization);
+    const shifted = {
+      ...auth,
+      msg: { ...auth.msg, timestamp: auth.msg.timestamp + 1n },
+    };
+
+    expect(nep413Recipient(auth.msg)).toBe(nep413Recipient(shifted.msg));
+    expect(verifyAccessKeyAuthorization(shifted)).toBe(false);
   });
 });
