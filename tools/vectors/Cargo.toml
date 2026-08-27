@@ -8,16 +8,44 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+# Declared explicitly rather than auto-discovered, so both binaries get names
+# that say which fixture they write.
+[[bin]]
+name = "nep641-vectors"
+path = "src/main.rs"
+
+[[bin]]
+name = "nep641-access-key-vectors"
+path = "src/bin/access_keys.rs"
+
 [dependencies]
 defuse-nep641 = { path = "../../reference/intents/crates/signatures/nep641", features = [
+  "access-keys",
   "borsh",
   "digest",
   "json",
   "nep413",
   "serde",
 ] }
+defuse-nep413 = { path = "../../reference/intents/crates/signatures/nep413", features = [
+  "serde",
+] }
+defuse-nep461 = { path = "../../reference/intents/crates/signatures/nep461" }
+defuse-crypto = { path = "../../reference/intents/crates/crypto", features = [
+  "ed25519",
+  "fmt",
+  "secp256k1",
+] }
 
 borsh = "1.8"
 hex = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+# Signing, for the access-key fixtures. Pinned to the same versions the
+# reference workspace resolves, so these are the very crates `defuse-crypto`
+# verifies against rather than a second copy.
+curve25519-dalek = "5.0"
+ed25519-dalek = "3.0"
+k256 = { version = "0.14", features = ["ecdsa"] }
+sha2 = "0.11"

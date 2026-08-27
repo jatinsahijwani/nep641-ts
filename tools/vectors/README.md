@@ -1,17 +1,22 @@
 # Test vector generator
 
-Generates `test/fixtures/offchain-message-vectors.json`, the cross-implementation
-test vectors this package is checked against.
+Generates the cross-implementation test vectors this package is checked
+against:
 
-This is a Rust binary that **links the reference implementation directly**
-(`defuse-nep641`) rather than reimplementing anything. Every value it emits —
-Borsh encoding, canonical hash, RFC-3339 rendering, NEP-413 recipient and nonce
-— is produced by the same code a deployed contract is verified against. That is
-the whole point: a test suite that only checks a port against itself proves
-nothing.
+| Binary | Fixture | Stage |
+| ------ | ------- | ----- |
+| `nep641-vectors` | `test/fixtures/offchain-message-vectors.json` | 1 |
+| `nep641-access-key-vectors` | `test/fixtures/access-key-vectors.json` | 2 |
 
-It is committed so that anyone can regenerate the fixtures and confirm they are
-genuine.
+Both **link the reference implementation directly** (`defuse-nep641`) rather
+than reimplementing anything. Every value they emit — Borsh encodings, the
+canonical hash, RFC-3339 rendering, NEP-413 recipients, prehashes, signature
+verdicts, JSON parse verdicts — is produced by the same code a deployed
+contract is verified against. That is the whole point: a test suite that only
+checks a port against itself proves nothing.
+
+They are committed so that anyone can regenerate the fixtures and confirm they
+are genuine.
 
 ## Regenerating
 
@@ -27,19 +32,21 @@ Then build and run:
 
 ```sh
 cargo build --release --manifest-path tools/vectors/Cargo.toml
-./tools/vectors/target/release/nep641-vectors > test/fixtures/offchain-message-vectors.json
+./tools/vectors/target/release/nep641-vectors \
+  > test/fixtures/offchain-message-vectors.json
+./tools/vectors/target/release/nep641-access-key-vectors \
+  > test/fixtures/access-key-vectors.json
 npm test
 ```
 
-`npm test` should pass unchanged. If the fixture file changes, either the
-reference implementation changed or this package has drifted from it — in
-either case the diff is the interesting part, so commit it separately from any
-source change.
+`npm test` should pass unchanged. If a fixture changes, either the reference
+implementation changed or this package has drifted from it — in either case the
+diff is the interesting part, so commit it separately from any source change.
 
 Requires a Rust toolchain matching the reference workspace's `rust-version`,
 1.95.0 or newer at the time of writing.
 
-## What is covered
+## Stage 1 — `offchain-message-vectors.json`
 
 Twenty-one vectors, chosen for the cases where a port diverges silently rather
 than loudly:
@@ -54,8 +61,6 @@ than loudly:
 | Implicit, maximum- and minimum-length account IDs | Account IDs are encoded exactly as strings, with no validation on the write path |
 | Empty and alternative `chain_id` | Chain binding |
 
-## Fields
-
 Each vector carries the input message, then everything the reference derives
 from it:
 
@@ -69,8 +74,61 @@ from it:
 | `nep413_recipient` | Timestamp truncated to whole seconds |
 | `nep413_nonce_hex` | Equal to `hash_hex`; emitted so the assertion is checked rather than assumed |
 
-Fields are used by `test/vectors.test.ts`. Adding a vector requires no change
-there — the tests iterate the file.
+## Stage 2 — `access-key-vectors.json`
+
+Sixty vectors in five groups, plus `nep413_prefix_tag` at the top level so the
+`2^31 + 413` constant is asserted rather than written down twice.
+
+| Group | Count | Why |
+| ----- | ----: | --- |
+| `nep413_payloads` | 11 | The NEP-413 mapping and prehash. Includes the reference's own doctest and the `recipient` example printed in the NEP. `offchain_message_hash_hex` is emitted alongside `prehash_hex` so the two hash functions can be asserted *different* — they are SHA3-256 and SHA-256 over different preimages, and conflating them fails silently |
+| `signed` | 7 | Complete authorization blobs signed with ed25519 and secp256k1, each asserted to verify inside the generator before being emitted |
+| `verify_cases` | 13 | Blobs that parse but must **not** verify: curve mismatch both ways, every tampered envelope field, the secp256k1 recovery byte and malleability rules, and the four ed25519 strictness cases |
+| `parse_cases` | 24 | The JSON accept/reject boundary, measured by `serde_json::from_str::<AccessKeyAuthorization>` |
+| `implicit_accounts` | 5 | Implicit account derivation on both curves |
+
+### Signing
+
+Signatures are produced with `ed25519-dalek` and `k256` from fixed seeds. Those
+are the very crates `defuse-crypto` verifies against, not a second
+implementation, and the seeds make every run byte-identical. The ed25519 key is
+RFC 8032 test vector 1.
+
+### The `verify_cases` worth knowing about
+
+Three of these encode rules that are invisible in the spec prose:
+
+- **`secp256k1_recovery_byte_out_of_range`** — the 65th byte is validated even
+  though verification never recovers a key
+  (`access_keys.rs:120-122` → `secp256k1.rs:322-333`). A port that slices off
+  the first 64 bytes accepts blobs the reference rejects.
+- **`ed25519_small_order_key`** — `defuse-crypto` adds an explicit `is_weak()`
+  check that dalek's own non-strict `verify()` does not perform
+  (`ed25519.rs:18-22`).
+- **`ed25519_torsion_public_key`** — a public key carrying an order-8 torsion
+  component, signed honestly. The reference's verification equation is
+  *cofactorless*, so it rejects; any verifier using the *cofactored* equation —
+  including `@noble/curves`' high-level `verify` — accepts. The generator
+  asserts **both** halves of that claim before emitting the vector, so it
+  cannot silently stop testing what it is for. This is the vector that fails if
+  the ed25519 port is ever simplified to a library call.
+
+That last case is constructed with `curve25519-dalek` rather than signed by a
+wallet, because no wallet produces it. The verdict recorded in the fixture is
+still the reference's own `AccessKeyAuthorization::verify()`.
+
+### `parse_cases`
+
+Blobs are round-tripped through `serde_json::Value` before being recorded, so
+their keys are sorted; JSON object order does not affect parsing. The `error`
+field carries the reference's own message for diagnosis and is not asserted on
+— only `parses` is.
+
+Two of the recorded verdicts are worth reading before assuming you know them:
+unknown fields inside `msg` and inside `via` are both **accepted**, because
+`deny_unknown_fields` sits on `AccessKeyAuthorization` alone. See
+[SPEC-NOTES](../../docs/SPEC-NOTES.md) for what that means for a resolver
+trying both interpretations of a blob.
 
 ## See also
 

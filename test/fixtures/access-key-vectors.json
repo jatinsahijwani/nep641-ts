@@ -1,0 +1,677 @@
+{
+  "nep413_prefix_tag": 2147484061,
+  "nep413_payloads": [
+    {
+      "name": "doctest_nep413",
+      "note": "the into_nep413_payload() doctest, message.rs:238-258",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "extension.near",
+        "path": [
+          "wallet.near",
+          "v1.signer"
+        ],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": "https://wallet.com/callback",
+      "message": "Hello, Near!",
+      "nonce_hex": "039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c",
+      "recipient": "mainnet: extension.near -> wallet.near -> v1.signer @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"A5+K+07y12xiHTlS8hS9KggM6XfvNR1S/2WgkO679yw=\",\"recipient\":\"mainnet: extension.near -> wallet.near -> v1.signer @ 2026-08-05T07:28:00Z\",\"callbackUrl\":\"https://wallet.com/callback\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e65617221039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c4a0000006d61696e6e65743a20657874656e73696f6e2e6e656172202d3e2077616c6c65742e6e656172202d3e2076312e7369676e6572204020323032362d30382d30355430373a32383a30305a011b00000068747470733a2f2f77616c6c65742e636f6d2f63616c6c6261636b",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e65617221039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c4a0000006d61696e6e65743a20657874656e73696f6e2e6e656172202d3e2077616c6c65742e6e656172202d3e2076312e7369676e6572204020323032362d30382d30355430373a32383a30305a011b00000068747470733a2f2f77616c6c65742e636f6d2f63616c6c6261636b",
+      "prehash_hex": "f89c1ec593c12c7caf9f22f980f60be38e16e68d627831eea9314913d292ed90",
+      "offchain_message_hash_hex": "039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c"
+    },
+    {
+      "name": "spec_example",
+      "note": "the recipient example printed in nep-0641.md:337",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "extension.near",
+        "path": [
+          "wallet.near",
+          "v1.signer"
+        ],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "message": "Hello, Near!",
+      "nonce_hex": "039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c",
+      "recipient": "mainnet: extension.near -> wallet.near -> v1.signer @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"A5+K+07y12xiHTlS8hS9KggM6XfvNR1S/2WgkO679yw=\",\"recipient\":\"mainnet: extension.near -> wallet.near -> v1.signer @ 2026-08-05T07:28:00Z\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e65617221039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c4a0000006d61696e6e65743a20657874656e73696f6e2e6e656172202d3e2077616c6c65742e6e656172202d3e2076312e7369676e6572204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e65617221039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c4a0000006d61696e6e65743a20657874656e73696f6e2e6e656172202d3e2077616c6c65742e6e656172202d3e2076312e7369676e6572204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_hex": "37a55af1b0e1e2dd73f861214bbab5aa26805aac5da8fe723ac7c68554cc5f9d",
+      "offchain_message_hash_hex": "039f8afb4ef2d76c621d3952f214bd2a080ce977ef351d52ff65a090eebbf72c"
+    },
+    {
+      "name": "no_callback_url",
+      "note": "callback_url absent; Option is a bare 0x00 in borsh",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "message": "Hello, Near!",
+      "nonce_hex": "d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a280",
+      "recipient": "mainnet: wallet.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"2Y6zJuYmrTJb/E/31OSH0sjL2CClopaDvmuTGj3VooA=\",\"recipient\":\"mainnet: wallet.near @ 2026-08-05T07:28:00Z\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e65617221d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a2802b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e65617221d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a2802b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_hex": "c505f178a00129e3c08cfc31dcd355e281579b620cfa70cb7878f2805417e95a",
+      "offchain_message_hash_hex": "d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a280"
+    },
+    {
+      "name": "empty_callback_url",
+      "note": "present but empty; 0x01 then a zero length prefix, not 0x00",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": "",
+      "message": "Hello, Near!",
+      "nonce_hex": "d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a280",
+      "recipient": "mainnet: wallet.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"2Y6zJuYmrTJb/E/31OSH0sjL2CClopaDvmuTGj3VooA=\",\"recipient\":\"mainnet: wallet.near @ 2026-08-05T07:28:00Z\",\"callbackUrl\":\"\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e65617221d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a2802b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a0100000000",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e65617221d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a2802b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a0100000000",
+      "prehash_hex": "6b2af09cf8e422312e53a88f1751143abb5b3343dab164dcf2e20fb2e01ffb2b",
+      "offchain_message_hash_hex": "d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a280"
+    },
+    {
+      "name": "path_empty",
+      "note": "top-level; recipient names the signer alone, with no arrow",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "message": "Hello, Near!",
+      "nonce_hex": "d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a280",
+      "recipient": "mainnet: wallet.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"2Y6zJuYmrTJb/E/31OSH0sjL2CClopaDvmuTGj3VooA=\",\"recipient\":\"mainnet: wallet.near @ 2026-08-05T07:28:00Z\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e65617221d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a2802b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e65617221d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a2802b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_hex": "c505f178a00129e3c08cfc31dcd355e281579b620cfa70cb7878f2805417e95a",
+      "offchain_message_hash_hex": "d98eb326e626ad325bfc4ff7d4e487d2c8cbd820a5a29683be6b931a3dd5a280"
+    },
+    {
+      "name": "path_deep",
+      "note": "four hops; recipient joins them bottom-up after the signer",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "leaf.near",
+        "path": [
+          "a.near",
+          "b.near",
+          "c.near",
+          "top.near"
+        ],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "message": "Hello, Near!",
+      "nonce_hex": "09dda31c24d6821641d18c2131c18cad88b56fc2852f8cd76dbfae7a2423590c",
+      "recipient": "mainnet: leaf.near -> a.near -> b.near -> c.near -> top.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"Cd2jHCTWghZB0YwhMcGMrYi1b8KFL4zXbb+ueiQjWQw=\",\"recipient\":\"mainnet: leaf.near -> a.near -> b.near -> c.near -> top.near @ 2026-08-05T07:28:00Z\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e6561722109dda31c24d6821641d18c2131c18cad88b56fc2852f8cd76dbfae7a2423590c530000006d61696e6e65743a206c6561662e6e656172202d3e20612e6e656172202d3e20622e6e656172202d3e20632e6e656172202d3e20746f702e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e6561722109dda31c24d6821641d18c2131c18cad88b56fc2852f8cd76dbfae7a2423590c530000006d61696e6e65743a206c6561662e6e656172202d3e20612e6e656172202d3e20622e6e656172202d3e20632e6e656172202d3e20746f702e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_hex": "34848b00b991d8f15aebc65ba8a45974d2e81f6c3e9f09e3178362dd9d68cef8",
+      "offchain_message_hash_hex": "09dda31c24d6821641d18c2131c18cad88b56fc2852f8cd76dbfae7a2423590c"
+    },
+    {
+      "name": "timestamp_whole_second",
+      "note": "already whole; truncation must not add or remove anything",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880000000000",
+        "timestamp_rfc3339": "2026-08-05T07:28:00Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "message": "Hello, Near!",
+      "nonce_hex": "d74f6c10967f3458aecc8ae11e5feef032ddf73df20c465a3ed4690ddf62dafa",
+      "recipient": "mainnet: wallet.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"109sEJZ/NFiuzIrhHl/u8DLd9z3yDEZaPtRpDd9i2vo=\",\"recipient\":\"mainnet: wallet.near @ 2026-08-05T07:28:00Z\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e65617221d74f6c10967f3458aecc8ae11e5feef032ddf73df20c465a3ed4690ddf62dafa2b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e65617221d74f6c10967f3458aecc8ae11e5feef032ddf73df20c465a3ed4690ddf62dafa2b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_hex": "57f019c4f332cc9852d765e127e8fdbd347f67f36606e0de9c963e87a62d3f45",
+      "offchain_message_hash_hex": "d74f6c10967f3458aecc8ae11e5feef032ddf73df20c465a3ed4690ddf62dafa"
+    },
+    {
+      "name": "timestamp_epoch",
+      "note": "timestamp zero truncates to the bare epoch",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "999999999",
+        "timestamp_rfc3339": "1970-01-01T00:00:00.999999999Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "message": "Hello, Near!",
+      "nonce_hex": "648ac6f9779d2d96f79d5add5c9043a181b223c11c0923301f92fd827238ef44",
+      "recipient": "mainnet: wallet.near @ 1970-01-01T00:00:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"ZIrG+XedLZb3nVrdXJBDoYGyI8EcCSMwH5L9gnI470Q=\",\"recipient\":\"mainnet: wallet.near @ 1970-01-01T00:00:00Z\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e65617221648ac6f9779d2d96f79d5add5c9043a181b223c11c0923301f92fd827238ef442b0000006d61696e6e65743a2077616c6c65742e6e656172204020313937302d30312d30315430303a30303a30305a00",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e65617221648ac6f9779d2d96f79d5add5c9043a181b223c11c0923301f92fd827238ef442b0000006d61696e6e65743a2077616c6c65742e6e656172204020313937302d30312d30315430303a30303a30305a00",
+      "prehash_hex": "9ce515cb772f00ee9a6c0dfd9f2112e1c9d3bcf08ddc4a8720e37b2a66cd6322",
+      "offchain_message_hash_hex": "648ac6f9779d2d96f79d5add5c9043a181b223c11c0923301f92fd827238ef44"
+    },
+    {
+      "name": "message_empty",
+      "note": "empty payload becomes an empty NEP-413 message",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": ""
+      },
+      "callback_url": null,
+      "message": "",
+      "nonce_hex": "a889e3085eb7727f50c3e7ff45959b2812f00a62d3291c64eba0e511f67b3cc2",
+      "recipient": "mainnet: wallet.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"\",\"nonce\":\"qInjCF63cn9Qw+f/RZWbKBLwCmLTKRxk66DlEfZ7PMI=\",\"recipient\":\"mainnet: wallet.near @ 2026-08-05T07:28:00Z\"}",
+      "payload_borsh_hex": "00000000a889e3085eb7727f50c3e7ff45959b2812f00a62d3291c64eba0e511f67b3cc22b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_preimage_hex": "9d01008000000000a889e3085eb7727f50c3e7ff45959b2812f00a62d3291c64eba0e511f67b3cc22b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_hex": "05fab140d7c4ad9f2ac667a5233472d22984dc92e15b0d21edf63a7308a0e534",
+      "offchain_message_hash_hex": "a889e3085eb7727f50c3e7ff45959b2812f00a62d3291c64eba0e511f67b3cc2"
+    },
+    {
+      "name": "message_unicode",
+      "note": "multi-byte message and callback URL; borsh lengths are byte counts",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "こんにちは, Near! 🌐"
+      },
+      "callback_url": "https://wallet.example/コールバック",
+      "message": "こんにちは, Near! 🌐",
+      "nonce_hex": "5093a9d4d21705620cad6808927860aba363e51801854489b8bf15429d41a94a",
+      "recipient": "mainnet: wallet.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"こんにちは, Near! 🌐\",\"nonce\":\"UJOp1NIXBWIMrWgIknhgq6Nj5RgBhUSJuL8VQp1BqUo=\",\"recipient\":\"mainnet: wallet.near @ 2026-08-05T07:28:00Z\",\"callbackUrl\":\"https://wallet.example/コールバック\"}",
+      "payload_borsh_hex": "1b000000e38193e38293e381abe381a1e381af2c204e6561722120f09f8c905093a9d4d21705620cad6808927860aba363e51801854489b8bf15429d41a94a2b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a012900000068747470733a2f2f77616c6c65742e6578616d706c652fe382b3e383bce383abe38390e38383e382af",
+      "prehash_preimage_hex": "9d0100801b000000e38193e38293e381abe381a1e381af2c204e6561722120f09f8c905093a9d4d21705620cad6808927860aba363e51801854489b8bf15429d41a94a2b0000006d61696e6e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a012900000068747470733a2f2f77616c6c65742e6578616d706c652fe382b3e383bce383abe38390e38383e382af",
+      "prehash_hex": "81136a6615f522b928354944d7530939fbe93f0189e578b3368343fe7fd82b05",
+      "offchain_message_hash_hex": "5093a9d4d21705620cad6808927860aba363e51801854489b8bf15429d41a94a"
+    },
+    {
+      "name": "chain_testnet",
+      "note": "chain_id leads the recipient string",
+      "msg": {
+        "chain_id": "testnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "message": "Hello, Near!",
+      "nonce_hex": "00bf85ed3d6d93d86984e6b8eb4a80503a3e9def3fb444d82c72f7385acfd6c9",
+      "recipient": "testnet: wallet.near @ 2026-08-05T07:28:00Z",
+      "payload_json": "{\"message\":\"Hello, Near!\",\"nonce\":\"AL+F7T1tk9hphOa460qAUDo+ne8/tETYLHL3OFrP1sk=\",\"recipient\":\"testnet: wallet.near @ 2026-08-05T07:28:00Z\"}",
+      "payload_borsh_hex": "0c00000048656c6c6f2c204e6561722100bf85ed3d6d93d86984e6b8eb4a80503a3e9def3fb444d82c72f7385acfd6c92b000000746573746e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_preimage_hex": "9d0100800c00000048656c6c6f2c204e6561722100bf85ed3d6d93d86984e6b8eb4a80503a3e9def3fb444d82c72f7385acfd6c92b000000746573746e65743a2077616c6c65742e6e656172204020323032362d30382d30355430373a32383a30305a00",
+      "prehash_hex": "32ac151134332a0a01a5ba56e984f49cbc632856a06a2484cc5506c69d077f8a",
+      "offchain_message_hash_hex": "00bf85ed3d6d93d86984e6b8eb4a80503a3e9def3fb444d82c72f7385acfd6c9"
+    }
+  ],
+  "signed": [
+    {
+      "name": "ed25519_top_level",
+      "note": "top-level authorization signed with a full-access ed25519 key",
+      "curve": "ed25519",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "access_key": "ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z",
+      "signature": "ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5",
+      "prehash_hex": "c505f178a00129e3c08cfc31dcd355e281579b620cfa70cb7878f2805417e95a",
+      "implicit_account_id": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": true
+    },
+    {
+      "name": "ed25519_callback_url",
+      "note": "same, with a browser wallet callback URL in via.extra",
+      "curve": "ed25519",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": "https://wallet.example/cb",
+      "access_key": "ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z",
+      "signature": "ed25519:5c9aBjwx7wUuSFjubyLb9SEtKHoqSZdXGj5eG1N6Y6V9XP1RRfz9QcwauyrtovPDYWDQR5erStMvbQTSkLKdhFA3",
+      "prehash_hex": "44e744c4db26e47789765d2a733ffe44fda993dff2b0b31a27a5142a5d1377f1",
+      "implicit_account_id": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"callback_url\":\"https://wallet.example/cb\"}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:5c9aBjwx7wUuSFjubyLb9SEtKHoqSZdXGj5eG1N6Y6V9XP1RRfz9QcwauyrtovPDYWDQR5erStMvbQTSkLKdhFA3\"}",
+      "verifies": true
+    },
+    {
+      "name": "ed25519_deep_path",
+      "note": "delegated authorization two hops below the top-level resolver",
+      "curve": "ed25519",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "extension.near",
+        "path": [
+          "wallet.near",
+          "v1.signer"
+        ],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "access_key": "ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z",
+      "signature": "ed25519:1MJCwLvXhtjmNV18kzH7JuqG63r7Y6o13FZYALYk8ib74biwBbtnk1ZNLEh8aqr9PwgG9B64vZ7U8rtddUFMyUe",
+      "prehash_hex": "37a55af1b0e1e2dd73f861214bbab5aa26805aac5da8fe723ac7c68554cc5f9d",
+      "implicit_account_id": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"extension.near\",\"path\":[\"wallet.near\",\"v1.signer\"],\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:1MJCwLvXhtjmNV18kzH7JuqG63r7Y6o13FZYALYk8ib74biwBbtnk1ZNLEh8aqr9PwgG9B64vZ7U8rtddUFMyUe\"}",
+      "verifies": true
+    },
+    {
+      "name": "ed25519_json_payload",
+      "note": "a pretty-printed JsonPayload, the recommended payload shape",
+      "curve": "ed25519",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "{\n  \"domain\": \"example.app\",\n  \"action\": \"Login\",\n  \"msg\": \"{\\\"nonce\\\":\\\"d9f3\\\"}\"\n}"
+      },
+      "callback_url": null,
+      "access_key": "ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z",
+      "signature": "ed25519:3HwXNBDZTy2DFWxiAhq2caiLdqbgj1q2XXcaKk7T43WPVu1d5p9meu4tnf5AiW7f5Gpx1bY9jDCiRX2vqjtVugZ9",
+      "prehash_hex": "86891a394db32a68de2083bf1dba46f73ad61d069991ea40614c0a1fc7fcea09",
+      "implicit_account_id": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"{\\n  \\\"domain\\\": \\\"example.app\\\",\\n  \\\"action\\\": \\\"Login\\\",\\n  \\\"msg\\\": \\\"{\\\\\\\"nonce\\\\\\\":\\\\\\\"d9f3\\\\\\\"}\\\"\\n}\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:3HwXNBDZTy2DFWxiAhq2caiLdqbgj1q2XXcaKk7T43WPVu1d5p9meu4tnf5AiW7f5Gpx1bY9jDCiRX2vqjtVugZ9\"}",
+      "verifies": true
+    },
+    {
+      "name": "secp256k1_top_level",
+      "note": "top-level authorization signed with a full-access secp256k1 key",
+      "curve": "secp256k1",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "access_key": "secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv",
+      "signature": "secp256k1:HcQ9hJfoes1twaNjS52iG1XQDFJ5pzQvbv5FbmqghnjxTFzuvGd7PbKq8rcmjJ2iXCSaD3o7HekYmiQruiY3noQFR",
+      "prehash_hex": "c505f178a00129e3c08cfc31dcd355e281579b620cfa70cb7878f2805417e95a",
+      "implicit_account_id": "0xe471a8d4e306eefa74ba35df7500a4512aeb542c",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv\",\"signature\":\"secp256k1:HcQ9hJfoes1twaNjS52iG1XQDFJ5pzQvbv5FbmqghnjxTFzuvGd7PbKq8rcmjJ2iXCSaD3o7HekYmiQruiY3noQFR\"}",
+      "verifies": true
+    },
+    {
+      "name": "secp256k1_callback_url",
+      "note": "same, with a callback URL",
+      "curve": "secp256k1",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "wallet.near",
+        "path": [],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": "https://wallet.example/cb",
+      "access_key": "secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv",
+      "signature": "secp256k1:DaipC8oM8zBXNckfAnesEafgYvjEqqzMVUGpF5H1AVZiW79fgFnGcEXtw49ZMfx1DyaX3XLb9UGj2ofPYuSxowDwd",
+      "prehash_hex": "44e744c4db26e47789765d2a733ffe44fda993dff2b0b31a27a5142a5d1377f1",
+      "implicit_account_id": "0xe471a8d4e306eefa74ba35df7500a4512aeb542c",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"callback_url\":\"https://wallet.example/cb\"}},\"access_key\":\"secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv\",\"signature\":\"secp256k1:DaipC8oM8zBXNckfAnesEafgYvjEqqzMVUGpF5H1AVZiW79fgFnGcEXtw49ZMfx1DyaX3XLb9UGj2ofPYuSxowDwd\"}",
+      "verifies": true
+    },
+    {
+      "name": "secp256k1_deep_path",
+      "note": "delegated secp256k1 authorization",
+      "curve": "secp256k1",
+      "msg": {
+        "chain_id": "mainnet",
+        "signer_id": "extension.near",
+        "path": [
+          "wallet.near",
+          "v1.signer"
+        ],
+        "timestamp_nanos": "1785914880123456789",
+        "timestamp_rfc3339": "2026-08-05T07:28:00.123456789Z",
+        "payload": "Hello, Near!"
+      },
+      "callback_url": null,
+      "access_key": "secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv",
+      "signature": "secp256k1:A7J9JwLQNqJCUMAqU5hFCSdLK5GPzPdu1CfooLm1Chboqq7wLxhYPnoprE7xjqPv5DTmDUjRQwdmMwYjREd2NYX3D",
+      "prehash_hex": "37a55af1b0e1e2dd73f861214bbab5aa26805aac5da8fe723ac7c68554cc5f9d",
+      "implicit_account_id": "0xe471a8d4e306eefa74ba35df7500a4512aeb542c",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"extension.near\",\"path\":[\"wallet.near\",\"v1.signer\"],\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv\",\"signature\":\"secp256k1:A7J9JwLQNqJCUMAqU5hFCSdLK5GPzPdu1CfooLm1Chboqq7wLxhYPnoprE7xjqPv5DTmDUjRQwdmMwYjREd2NYX3D\"}",
+      "verifies": true
+    }
+  ],
+  "verify_cases": [
+    {
+      "name": "curve_mismatch_key_ed25519",
+      "note": "curves must match; access_keys.rs:126-127 falls through to false",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"secp256k1:HcQ9hJfoes1twaNjS52iG1XQDFJ5pzQvbv5FbmqghnjxTFzuvGd7PbKq8rcmjJ2iXCSaD3o7HekYmiQruiY3noQFR\"}",
+      "verifies": false
+    },
+    {
+      "name": "curve_mismatch_key_secp256k1",
+      "note": "the mirror case",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": false
+    },
+    {
+      "name": "tampered_payload",
+      "note": "payload is the NEP-413 message and is also inside the nonce",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Goodbye, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": false
+    },
+    {
+      "name": "tampered_timestamp",
+      "note": "timestamp reaches the signature through both nonce and recipient",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:29:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": false
+    },
+    {
+      "name": "tampered_chain_id",
+      "note": "chain_id leads the recipient string",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": false
+    },
+    {
+      "name": "tampered_path",
+      "note": "path is bound through both nonce and recipient",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"path\":[\"v1.signer\"],\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": false
+    },
+    {
+      "name": "tampered_callback_url",
+      "note": "via.extra.callback_url is part of the signed NEP-413 payload",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"callback_url\":\"https://evil.example/cb\"}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": false
+    },
+    {
+      "name": "secp256k1_recovery_byte_out_of_range",
+      "note": "byte 64 must be 0..=3 even though verification never recovers",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv\",\"signature\":\"secp256k1:HcQ9hJfoes1twaNjS52iG1XQDFJ5pzQvbv5FbmqghnjxTFzuvGd7PbKq8rcmjJ2iXCSaD3o7HekYmiQruiY3noQFV\"}",
+      "verifies": false
+    },
+    {
+      "name": "secp256k1_high_s",
+      "note": "malleability guard rejects the negated-S form of a valid signature",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv\",\"signature\":\"secp256k1:HcQ9hJfoes1twaNjS52iG1XQDFJ5pzQvbv5FbmqghnjybZ1NsYe1wwzYdPvfN2w5aVyVZaQ5yzuLNokh8b4n6B4yd\"}",
+      "verifies": false
+    },
+    {
+      "name": "ed25519_small_order_key",
+      "note": "low-order public keys forge signatures for almost any message",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:EQAqmjhcsBQhpBv5GJkYgEB7emGHZNoo1j1yAjiFLNvD\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "verifies": false
+    },
+    {
+      "name": "ed25519_non_canonical_s",
+      "note": "s must be reduced: 0 <= s < L",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLpVbd3Xto6Ww2nrWDEwpDBtpZRFcYNomJXkmEAh98jYvs\"}",
+      "verifies": false
+    },
+    {
+      "name": "ed25519_non_canonical_r",
+      "note": "R is compared as bytes, so a non-canonical encoding cannot match",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:67rpwLCuS5DGA8KGZXKsVQ7dnPb9goRLoKfgGbLfQg8rYqE7BVqtN2wtEts8dUwkpYGc4dwearoDXbYnrrbGu9fy\"}",
+      "verifies": false
+    },
+    {
+      "name": "ed25519_torsion_public_key",
+      "note": "cofactored verifiers accept this; the reference is cofactorless and rejects",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:2zA5FscjhQRxoBFwPJB8AtKpM4abms4kbppoz98SmWfn\",\"signature\":\"ed25519:iz9AeAGF5t5FLX2fSEj4s2VRRs8xvMJqafucgVopdMo4Tw8mJhurBS2Rr96vu4zHCKMd8ZKMjSbQpAzAc3gowFe\"}",
+      "verifies": false
+    }
+  ],
+  "parse_cases": [
+    {
+      "name": "baseline",
+      "note": "the unmodified blob the reference emitted",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "baseline_with_path",
+      "note": "path present and non-empty",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"path\":[\"wallet.near\"],\"payload\":\"Hello, Near!\",\"signer_id\":\"extension.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:5ehw3P2AnRcDaZ3v6wmqo8cZiZ3bFAgeeBfwyJK8a7Wn6kPuX19AXjEc6fumQZTfBLCFw7udqiDFudapRNkL6uMT\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "path_absent",
+      "note": "path has serde(default); message.rs:48-52",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "path_empty",
+      "note": "explicitly empty path, the form the reference skips when writing",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"path\":[],\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "extra_empty",
+      "note": "no callback URL; callback_url has serde(default)",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "extra_absent",
+      "note": "adjacent tagging and a missing content field",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "missing field `extra` at line 1 column 329"
+    },
+    {
+      "name": "unknown_top_level_field",
+      "note": "deny_unknown_fields on AccessKeyAuthorization; access_keys.rs:20-26",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"surplus\":1,\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "unknown field `surplus`, expected one of `msg`, `via`, `access_key`, `signature` at line 1 column 313"
+    },
+    {
+      "name": "unknown_field_in_msg",
+      "note": "OffchainMessage carries no deny_unknown_fields; message.rs:15-19",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"surplus\":1,\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "unknown_field_in_extra",
+      "note": "the Nep413 variant body carries no deny_unknown_fields either",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{\"surplus\":1},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "unknown_field_in_via",
+      "note": "adjacent tagging accepts only the tag and content keys",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\",\"surplus\":1}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "unknown_schema",
+      "note": "only nep413 exists today",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep999\"}}",
+      "parses": false,
+      "error": "unknown variant `nep999`, expected `nep413` at line 1 column 339"
+    },
+    {
+      "name": "missing_signature",
+      "note": "every field except path and callback_url is required",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "missing field `signature` at line 1 column 231"
+    },
+    {
+      "name": "missing_via",
+      "note": "via is required",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "missing field `via` at line 1 column 304"
+    },
+    {
+      "name": "uppercase_curve_prefix",
+      "note": "access_keys.rs:200-208 matches the curve literally, unlike fmt.rs:20",
+      "blob": "{\"access_key\":\"Ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "wrong curve type at line 1 column 68"
+    },
+    {
+      "name": "prefixless_key",
+      "note": "a bare base58 key is accepted by parse_base58 but not here",
+      "blob": "{\"access_key\":\"FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "wrong curve type at line 1 column 60"
+    },
+    {
+      "name": "unknown_curve",
+      "note": "curves outside the enum are rejected at parse time",
+      "blob": "{\"access_key\":\"p256:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "wrong curve type at line 1 column 65"
+    },
+    {
+      "name": "key_all_zero",
+      "note": "base58 '1' is a zero byte, so this is a well-formed 32-byte key; parsing validates length, never the curve point",
+      "blob": "{\"access_key\":\"ed25519:11111111111111111111111111111111\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "key_too_short",
+      "note": "31 zero bytes; exact-length base58 decoding, fmt.rs:59-71",
+      "blob": "{\"access_key\":\"ed25519:1111111111111111111111111111111\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "invalid length at line 1 column 55"
+    },
+    {
+      "name": "key_too_long",
+      "note": "the same check from the other side",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z1\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "base58: buffer provided to decode base58 encoded string into was too small at line 1 column 69"
+    },
+    {
+      "name": "signature_wrong_length",
+      "note": "an ed25519 signature is exactly 64 bytes, not 32",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:11111111111111111111111111111111\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "invalid length at line 1 column 248"
+    },
+    {
+      "name": "via_not_an_object",
+      "note": "via must be the adjacently-tagged object, not a bare tag string",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":\"nep413\"}",
+      "parses": false,
+      "error": "invalid type: string \"nep413\", expected adjacently tagged enum AccessKeySchema at line 1 column 318"
+    },
+    {
+      "name": "timestamp_not_rfc3339",
+      "note": "Timestamp parses RFC-3339 only",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"1785828480123456789\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "a character literal was not valid at line 1 column 181"
+    },
+    {
+      "name": "invalid_signer_id",
+      "note": "AccountId is validated on deserialization",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"NOT A VALID ACCOUNT\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "invalid value: \"NOT A VALID ACCOUNT\", the Account ID contains an invalid character 'N' at index 0 at line 1 column 155"
+    },
+    {
+      "name": "contract_defined_blob",
+      "note": "a blob meant for w_resolve_auth must not parse as an access-key one",
+      "blob": "{\"proof\":\"0xdead\",\"signed\":{\"message\":\"hello\"}}",
+      "parses": false,
+      "error": "unknown field `proof`, expected one of `msg`, `via`, `access_key`, `signature` at line 1 column 8"
+    }
+  ],
+  "implicit_accounts": [
+    {
+      "name": "ed25519_rfc8032",
+      "curve": "ed25519",
+      "public_key": "ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z",
+      "implicit_account_id": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+    },
+    {
+      "name": "ed25519_schema_example",
+      "curve": "ed25519",
+      "public_key": "ed25519:5TagutioHgKLh7KZ1VEFBYfgRkPtqnKm9LoMnJMJugxm",
+      "implicit_account_id": "423df0a6640e9467769c55a573f15b9ee999dc8970048959c72890abf5cc3a8e"
+    },
+    {
+      "name": "ed25519_all_zero",
+      "curve": "ed25519",
+      "public_key": "ed25519:11111111111111111111111111111111",
+      "implicit_account_id": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "secp256k1_test_key",
+      "curve": "secp256k1",
+      "public_key": "secp256k1:tf9VjrKkBqpnHhBc5XNYHkYHkFvRPdW9sp4nSnT8MK91vLfqfTYg3mUw7thW2cYBiZh1HVSDRPK29rCqiw2hJfv",
+      "implicit_account_id": "0xe471a8d4e306eefa74ba35df7500a4512aeb542c"
+    },
+    {
+      "name": "secp256k1_schema_example",
+      "curve": "secp256k1",
+      "public_key": "secp256k1:3aMVMxsoAnHUbweXMtdKaN1uJaNwsfKv7wnc97SDGjXhyK62VyJwhPUPLZefKVthcoUcuWK6cqkSU4M542ipNxS3",
+      "implicit_account_id": "0xbff77166b39599e54e391156eef7b8191e02be92"
+    }
+  ]
+}
