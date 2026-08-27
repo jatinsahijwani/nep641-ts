@@ -49,6 +49,9 @@ struct Fixture {
     verify_cases: Vec<VerifyCase>,
     /// Group F: the JSON parse accept/reject boundary.
     parse_cases: Vec<ParseCase>,
+    /// Group F, continued: account ID validation, which happens on JSON
+    /// deserialization only.
+    account_id_cases: Vec<AccountIdCase>,
     /// Group G: implicit account derivation.
     implicit_accounts: Vec<ImplicitAccount>,
 }
@@ -126,6 +129,15 @@ struct ParseCase {
     parses: bool,
     /// The reference's own error text, for diagnosis. Not asserted on.
     error: Option<String>,
+}
+
+/// One account ID run through the blob parser, so the verdict is the
+/// reference's own `AccountId` deserializer rather than a restatement of its
+/// rules.
+#[derive(Serialize)]
+struct AccountIdCase {
+    account_id: String,
+    parses: bool,
 }
 
 #[derive(Serialize)]
@@ -903,6 +915,34 @@ fn parse_cases() -> Vec<ParseCase> {
             }),
         ),
         parse_case(
+            "callback_url_null",
+            "serde reads null into an Option as None",
+            &with(&|v| {
+                v["via"]["extra"]["callback_url"] = Value::Null;
+            }),
+        ),
+        parse_case(
+            "callback_url_not_a_string",
+            "callback_url is a String when present",
+            &with(&|v| {
+                v["via"]["extra"]["callback_url"] = json!(7);
+            }),
+        ),
+        parse_case(
+            "extra_null",
+            "the content field must be the variant body, not null",
+            &with(&|v| {
+                v["via"]["extra"] = Value::Null;
+            }),
+        ),
+        parse_case(
+            "path_not_an_array",
+            "path is a Vec<AccountId>",
+            &with(&|v| {
+                v["msg"]["path"] = json!("wallet.near");
+            }),
+        ),
+        parse_case(
             "unknown_schema",
             "only nep413 exists today",
             &with(&|v| {
@@ -1006,6 +1046,107 @@ fn parse_cases() -> Vec<ParseCase> {
     ]
 }
 
+/// Account IDs, valid and invalid, placed in `msg.signer_id` and run through
+/// the blob parser.
+///
+/// The lists are the ones `near-account-id` tests itself against
+/// (`near-account-id-2.6.0/src/test_data.rs`), which is a private module, so
+/// they are repeated here as *inputs*. Every `parses` verdict below is still
+/// produced by the reference's own deserializer.
+fn account_id_cases() -> Vec<AccountIdCase> {
+    const OK: [&str; 24] = [
+        "aa",
+        "a-a",
+        "a-aa",
+        "100",
+        "0o",
+        "com",
+        "near",
+        "bowen",
+        "b-o_w_e-n",
+        "b.owen",
+        "bro.wen",
+        "a.ha",
+        "a.b-a.ra",
+        "system",
+        "over.9000",
+        "google.com",
+        "illia.cheapaccounts.near",
+        "0o0ooo00oo00o",
+        "alex-skidanov",
+        "10-4.8-2",
+        "b-o_w_e-n",
+        "no_lols",
+        "0123456789012345678901234567890123456789012345678901234567890123",
+        "near.a",
+    ];
+    const BAD: [&str; 24] = [
+        "a",
+        "A",
+        "Abc",
+        "-near",
+        "near-",
+        "-near-",
+        "near.",
+        ".near",
+        "near@",
+        "@near",
+        "неар",
+        "@@@@@",
+        "0__0",
+        "0_-_0",
+        "0_-_0",
+        "..",
+        "a..near",
+        "nEar",
+        "_bowen",
+        "hello world",
+        "abcdefghijklmnopqrstuvwxyz.abcdefghijklmnopqrstuvwxyz.abcdefghijklmnopqrstuvwxyz",
+        "01234567890123456789012345678901234567890123456789012345678901234",
+        "some-complex-address@gmail.com",
+        "sub.buy_d1gitz@atata@b0-rg.c_0_m",
+    ];
+
+    let ed = ed25519_key();
+    let msg = message(
+        "mainnet",
+        "wallet.near",
+        &[],
+        "2026-08-05T07:28:00.123456789Z",
+        "Hello, Near!",
+    );
+    let (auth, _) = authorize(&msg, None, ed25519_public(&ed), |p| ed25519_sign(&ed, p));
+    let valid: Value = serde_json::from_str(&blob(&auth)).expect("json");
+
+    let mut cases: Vec<AccountIdCase> = OK
+        .into_iter()
+        .chain(BAD)
+        .map(|account_id| {
+            let mut v = valid.clone();
+            v["msg"]["signer_id"] = json!(account_id);
+            let blob = serde_json::to_string(&v).expect("json");
+
+            AccountIdCase {
+                account_id: account_id.to_string(),
+                parses: serde_json::from_str::<AccessKeyAuthorization>(&blob).is_ok(),
+            }
+        })
+        .collect();
+
+    // The same check applies to every element of `path`, not just `signer_id`.
+    for account_id in ["ok.near", "-bad"] {
+        let mut v = valid.clone();
+        v["msg"]["path"] = json!([account_id]);
+        let blob = serde_json::to_string(&v).expect("json");
+        cases.push(AccountIdCase {
+            account_id: format!("path:{account_id}"),
+            parses: serde_json::from_str::<AccessKeyAuthorization>(&blob).is_ok(),
+        });
+    }
+
+    cases
+}
+
 fn implicit_accounts() -> Vec<ImplicitAccount> {
     let keys: Vec<(&'static str, &'static str, PublicKey)> = vec![
         (
@@ -1056,6 +1197,7 @@ fn main() {
         signed: signed_vectors(),
         verify_cases: verify_cases(),
         parse_cases: parse_cases(),
+        account_id_cases: account_id_cases(),
         implicit_accounts: implicit_accounts(),
     };
 

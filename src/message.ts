@@ -8,13 +8,77 @@
 /**
  * A NEAR account ID.
  *
- * Not validated by this package. The Rust reference validates on Borsh
- * *de*serialization only (`near-account-id-2.6.0/src/borsh.rs:21-32`) and never
- * on the write path, so an invalid ID produces a hash rather than an error
- * there too. Validation would change which messages are hashable, so it is
- * left to the caller and to the resolving contract.
+ * Not validated by the type, and not validated on the way *out*. The Rust
+ * reference validates on **de**serialization only — Borsh at
+ * `near-account-id-2.6.0/src/borsh.rs:21-32`, JSON at `src/serde.rs` — and
+ * never on the write path, so an invalid ID produces a hash there rather than
+ * an error. Validation on the write path would change which messages are
+ * hashable, so it is left to the caller and to the resolving contract.
+ *
+ * Reading an authorization blob is the one place the reference *does* check,
+ * so {@link assertValidAccountId} runs at that boundary and nowhere else. See
+ * `src/access-keys.ts`.
  */
 export type AccountId = string;
+
+/** Shortest valid account ID (`near-account-id-2.6.0/src/validation.rs:4`). */
+export const ACCOUNT_ID_MIN_LENGTH = 2;
+
+/** Longest valid account ID (`near-account-id-2.6.0/src/validation.rs:6`). */
+export const ACCOUNT_ID_MAX_LENGTH = 64;
+
+/**
+ * Whether `value` is a well-formed NEAR account ID.
+ *
+ * A direct port of `validate()`
+ * (`near-account-id-2.6.0/src/validation.rs:43-95`), which the crate documents
+ * as equivalent to
+ * `/^(([a-z\d]+[-_])*[a-z\d]+\.)*([a-z\d]+[-_])*[a-z\d]+$/` but implements
+ * as a character scan to avoid compiling a regex. The scan is ported rather
+ * than the regex so it can be read against the original line by line.
+ *
+ * In short: 2 to 64 bytes of lowercase alphanumerics and the separators `-`,
+ * `_` and `.`, with no separator first, last, or adjacent to another. Note
+ * that uppercase is invalid, not merely discouraged.
+ *
+ * Checked against the 48 identifiers `near-account-id` tests itself with,
+ * carried in the generated `account_id_cases` vectors.
+ */
+export function isValidAccountId(value: string): boolean {
+  // The reference measures UTF-8 bytes. Only ASCII survives the character
+  // scan below, so the two lengths agree for anything that could pass; for
+  // anything else the verdict is the same either way, only the reason differs.
+  const length = new TextEncoder().encode(value).length;
+  if (length < ACCOUNT_ID_MIN_LENGTH || length > ACCOUNT_ID_MAX_LENGTH) {
+    return false;
+  }
+
+  // "We can safely assume that last char was a separator" — validation.rs:59.
+  // This is what rules out a leading separator without a special case.
+  let lastCharIsSeparator = true;
+
+  for (const character of value) {
+    let currentCharIsSeparator: boolean;
+    if (
+      (character >= "a" && character <= "z") ||
+      (character >= "0" && character <= "9")
+    ) {
+      currentCharIsSeparator = false;
+    } else if (character === "-" || character === "_" || character === ".") {
+      currentCharIsSeparator = true;
+    } else {
+      return false;
+    }
+
+    if (currentCharIsSeparator && lastCharIsSeparator) {
+      return false;
+    }
+    lastCharIsSeparator = currentCharIsSeparator;
+  }
+
+  // A trailing separator.
+  return !lastCharIsSeparator;
+}
 
 /**
  * A signable offchain message.

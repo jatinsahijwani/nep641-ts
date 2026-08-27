@@ -26,7 +26,24 @@ export type {
   JsonPayload,
   OffchainMessage,
 } from "./message.js";
-export { depth, isTopLevel, topLevelId } from "./message.js";
+export {
+  ACCOUNT_ID_MAX_LENGTH,
+  ACCOUNT_ID_MIN_LENGTH,
+  depth,
+  isTopLevel,
+  isValidAccountId,
+  topLevelId,
+} from "./message.js";
+
+export type {
+  AccessKeyAuthorization,
+  AccessKeySchema,
+} from "./access-keys.js";
+export {
+  AuthorizationParseError,
+  formatAccessKeyAuthorization,
+  parseAccessKeyAuthorization,
+} from "./access-keys.js";
 
 export {
   Nep641Error,

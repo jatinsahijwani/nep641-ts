@@ -544,6 +544,34 @@
       "error": null
     },
     {
+      "name": "callback_url_null",
+      "note": "serde reads null into an Option as None",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{\"callback_url\":null},\"schema\":\"nep413\"}}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "callback_url_not_a_string",
+      "note": "callback_url is a String when present",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{\"callback_url\":7},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "invalid type: integer `7`, expected a string at line 1 column 356"
+    },
+    {
+      "name": "extra_null",
+      "note": "the content field must be the variant body, not null",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":null,\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "invalid type: null, expected struct variant AccessKeySchema::Nep413 at line 1 column 342"
+    },
+    {
+      "name": "path_not_an_array",
+      "note": "path is a Vec<AccountId>",
+      "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"path\":\"wallet.near\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep413\"}}",
+      "parses": false,
+      "error": "invalid type: string \"wallet.near\", expected a sequence at line 1 column 117"
+    },
+    {
       "name": "unknown_schema",
       "note": "only nep413 exists today",
       "blob": "{\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"msg\":{\"chain_id\":\"mainnet\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"extra\":{},\"schema\":\"nep999\"}}",
@@ -640,6 +668,208 @@
       "blob": "{\"proof\":\"0xdead\",\"signed\":{\"message\":\"hello\"}}",
       "parses": false,
       "error": "unknown field `proof`, expected one of `msg`, `via`, `access_key`, `signature` at line 1 column 8"
+    }
+  ],
+  "account_id_cases": [
+    {
+      "account_id": "aa",
+      "parses": true
+    },
+    {
+      "account_id": "a-a",
+      "parses": true
+    },
+    {
+      "account_id": "a-aa",
+      "parses": true
+    },
+    {
+      "account_id": "100",
+      "parses": true
+    },
+    {
+      "account_id": "0o",
+      "parses": true
+    },
+    {
+      "account_id": "com",
+      "parses": true
+    },
+    {
+      "account_id": "near",
+      "parses": true
+    },
+    {
+      "account_id": "bowen",
+      "parses": true
+    },
+    {
+      "account_id": "b-o_w_e-n",
+      "parses": true
+    },
+    {
+      "account_id": "b.owen",
+      "parses": true
+    },
+    {
+      "account_id": "bro.wen",
+      "parses": true
+    },
+    {
+      "account_id": "a.ha",
+      "parses": true
+    },
+    {
+      "account_id": "a.b-a.ra",
+      "parses": true
+    },
+    {
+      "account_id": "system",
+      "parses": true
+    },
+    {
+      "account_id": "over.9000",
+      "parses": true
+    },
+    {
+      "account_id": "google.com",
+      "parses": true
+    },
+    {
+      "account_id": "illia.cheapaccounts.near",
+      "parses": true
+    },
+    {
+      "account_id": "0o0ooo00oo00o",
+      "parses": true
+    },
+    {
+      "account_id": "alex-skidanov",
+      "parses": true
+    },
+    {
+      "account_id": "10-4.8-2",
+      "parses": true
+    },
+    {
+      "account_id": "b-o_w_e-n",
+      "parses": true
+    },
+    {
+      "account_id": "no_lols",
+      "parses": true
+    },
+    {
+      "account_id": "0123456789012345678901234567890123456789012345678901234567890123",
+      "parses": true
+    },
+    {
+      "account_id": "near.a",
+      "parses": true
+    },
+    {
+      "account_id": "a",
+      "parses": false
+    },
+    {
+      "account_id": "A",
+      "parses": false
+    },
+    {
+      "account_id": "Abc",
+      "parses": false
+    },
+    {
+      "account_id": "-near",
+      "parses": false
+    },
+    {
+      "account_id": "near-",
+      "parses": false
+    },
+    {
+      "account_id": "-near-",
+      "parses": false
+    },
+    {
+      "account_id": "near.",
+      "parses": false
+    },
+    {
+      "account_id": ".near",
+      "parses": false
+    },
+    {
+      "account_id": "near@",
+      "parses": false
+    },
+    {
+      "account_id": "@near",
+      "parses": false
+    },
+    {
+      "account_id": "неар",
+      "parses": false
+    },
+    {
+      "account_id": "@@@@@",
+      "parses": false
+    },
+    {
+      "account_id": "0__0",
+      "parses": false
+    },
+    {
+      "account_id": "0_-_0",
+      "parses": false
+    },
+    {
+      "account_id": "0_-_0",
+      "parses": false
+    },
+    {
+      "account_id": "..",
+      "parses": false
+    },
+    {
+      "account_id": "a..near",
+      "parses": false
+    },
+    {
+      "account_id": "nEar",
+      "parses": false
+    },
+    {
+      "account_id": "_bowen",
+      "parses": false
+    },
+    {
+      "account_id": "hello world",
+      "parses": false
+    },
+    {
+      "account_id": "abcdefghijklmnopqrstuvwxyz.abcdefghijklmnopqrstuvwxyz.abcdefghijklmnopqrstuvwxyz",
+      "parses": false
+    },
+    {
+      "account_id": "01234567890123456789012345678901234567890123456789012345678901234",
+      "parses": false
+    },
+    {
+      "account_id": "some-complex-address@gmail.com",
+      "parses": false
+    },
+    {
+      "account_id": "sub.buy_d1gitz@atata@b0-rg.c_0_m",
+      "parses": false
+    },
+    {
+      "account_id": "path:ok.near",
+      "parses": true
+    },
+    {
+      "account_id": "path:-bad",
+      "parses": false
     }
   ],
   "implicit_accounts": [
