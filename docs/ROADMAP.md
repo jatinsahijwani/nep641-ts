@@ -31,24 +31,32 @@ NEP-413 `nonce` *is* this hash.
 
 ## Stage 2 — `AccessKeyAuthorization` and the NEP-413 mapping
 
-**Planned.**
+**Complete.**
 
 The standardized blob for accounts governed by full-access keys, and the
 deterministic mapping onto a [NEP-413][nep413] payload that existing wallets
 can already sign without modification.
 
-- [ ] `AccessKeyAuthorization`, `AccessKeySchema` internally-tagged wire form
-- [ ] `PublicKey` / `Signature` as `"<curve>:<base58>"`, exact-length checked
-- [ ] JSON boundary: camelCase domain types ⇄ snake_case wire
-- [ ] NEP-413 payload mapping:
+- [x] `AccessKeyAuthorization`, `AccessKeySchema` **adjacently**-tagged wire
+      form — `{"schema": "nep413", "extra": {...}}`, with `extra` always
+      written and required on read
+- [x] `PublicKey` / `Signature` as `"<curve>:<base58>"`, exact-length checked,
+      using the reference's strict case-sensitive parser
+- [x] JSON boundary: camelCase domain types ⇄ snake_case wire, with
+      `deny_unknown_fields` enforced exactly one level deep as the reference
+      does, and account IDs validated on read only
+- [x] NEP-413 payload mapping:
   - `message` ← `msg.payload`
   - `nonce` ← the canonical hash from stage 1
   - `recipient` ← `"<chain_id>: <signer_id>[ -> id]... @ <timestamp>"`,
     timestamp truncated to whole seconds
   - `callback_url` ← `via.extra.callback_url`
-- [ ] NEP-413 prehash: `SHA-256(borsh((u32 tag, payload)))`, tag `2^31 + 413`
-- [ ] ed25519 and secp256k1 verification, curves required to match
-- [ ] Implicit account derivation: hex for ed25519, `0x` + Keccak-256[12..32]
+- [x] NEP-413 prehash: `SHA-256(borsh((u32 tag, payload)))`, tag `2^31 + 413`
+- [x] ed25519 and secp256k1 verification, curves required to match. The ed25519
+      equation is ported by hand because it is **cofactorless**, which the
+      obvious library call is not — see
+      [SPEC-NOTES](./SPEC-NOTES.md#ed25519-verification-is-cofactorless)
+- [x] Implicit account derivation: hex for ed25519, `0x` + Keccak-256[12..32]
       for secp256k1
 
 **Deliverable:** a wallet can construct a NEP-641 authorization and a verifier
@@ -73,6 +81,14 @@ Resolution of a *single* authorization against chain state.
       own implicit-deriving key
 - [ ] Error precedence when both interpretations fail
 - [ ] Verification that each RPC response refers to the block that was requested
+- [ ] Error taxonomy, structured around three categories a wallet team asked
+      for — temporary, account or permissions, invalid request — with the
+      design note in `docs/ERRORS.md`
+- [ ] `JsonPayload` formatting that matches `serde_json::to_string_pretty`
+      byte for byte, with vectors covering escaping, non-ASCII and control
+      characters. Payloads are compared as bytes, so this has to be measured
+      rather than assumed — see
+      [SPEC-NOTES](./SPEC-NOTES.md#jsonpayload-formatting-has-not-been-ported-yet)
 
 ---
 

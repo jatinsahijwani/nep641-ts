@@ -7,10 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Stage 1 of the [roadmap](./docs/ROADMAP.md): the signable envelope and the
-canonical hash. Not yet published to npm.
+Stages 1 and 2 of the [roadmap](./docs/ROADMAP.md): the signable envelope and
+the canonical hash, then the standardized access-key authorization and offline
+signature verification. Not yet published to npm.
 
-### Added
+### Added — stage 2
+
+- `AccessKeyAuthorization` and `AccessKeySchema`, with
+  `parseAccessKeyAuthorization` and `formatAccessKeyAuthorization` at the JSON
+  boundary and `verifyAccessKeyAuthorization` for offline verification.
+- `PublicKey` and `Signature` as `"<curve>:<base58>"`, with `parsePublicKey`,
+  `parseSignature`, `formatPublicKey` and `formatSignature`.
+- `toImplicitAccountId`, deriving the account ID a key can claim: hex for
+  ed25519, `0x` plus Keccak-256 for secp256k1.
+- `toNep413Payload`, `nep413Recipient`, `nep413Prehash`,
+  `offchainMessagePrehash`, and `NEP413_PREFIX_TAG`.
+- `formatNep413Payload` and `parseNep413Payload` for NEP-413's own JSON, whose
+  field names are camelCase and whose `nonce` is base64.
+- `verifySignature` for ed25519 and secp256k1, curves required to match.
+- `isValidAccountId`, a port of `near-account-id`'s validator, applied when
+  reading a blob and nowhere else.
+- Typed errors `ParseCurveError`, `AuthorizationParseError` and
+  `Nep413PayloadParseError`.
+- A second [vector generator](./tools/vectors) binary and 114 more generated
+  vectors: the NEP-413 mapping and prehash, signed authorizations on both
+  curves, the verification rules, the JSON parse boundary, and implicit
+  account derivation.
+
+### Notes — stage 2
+
+- **ed25519 verification is cofactorless**, matching the reference, and is
+  ported by hand rather than delegated to `@noble/curves`' `verify`, which is
+  cofactored. The two disagree on public keys carrying a torsion component, and
+  the library is the more permissive of the pair — a false accept in an
+  authorization library. A generated vector demonstrates a signature the
+  library accepts and this package rejects.
+- **`deny_unknown_fields` is one level deep.** Unknown fields are rejected in
+  the authorization object and accepted inside `msg`, `via` and `via.extra`.
+  Measured, not assumed.
+- **`via.extra` is always written and required on read**, because the schema
+  enum is adjacently tagged. An authorization with no callback URL is
+  `{"schema":"nep413","extra":{}}`.
+- **The secp256k1 recovery byte is validated** though verification never
+  recovers a key. A port that slices off the first 64 bytes accepts blobs the
+  reference rejects.
+- Verification proves a signature is genuine and covers every field. It does
+  not check chain ID, signer, path, timestamp against a block, or the
+  full-access key lookup — all of which need chain state and arrive in stage 3.
+
+### Added — stage 1
 
 - `OffchainMessage`, the NEP-641 signable envelope, with `isTopLevel`, `depth`
   and `topLevelId`.
@@ -29,7 +74,7 @@ canonical hash. Not yet published to npm.
 - [README](./README.md), [architecture notes](./docs/ARCHITECTURE.md),
   [roadmap](./docs/ROADMAP.md) and [spec notes](./docs/SPEC-NOTES.md).
 
-### Notes
+### Notes — stage 1
 
 - Timestamps are `bigint` nanoseconds. A `number` cannot hold one exactly, and
   passing one would silently encode a different instant, so it is rejected.

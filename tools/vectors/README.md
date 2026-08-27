@@ -76,15 +76,16 @@ from it:
 
 ## Stage 2 — `access-key-vectors.json`
 
-Sixty vectors in five groups, plus `nep413_prefix_tag` at the top level so the
+114 vectors in six groups, plus `nep413_prefix_tag` at the top level so the
 `2^31 + 413` constant is asserted rather than written down twice.
 
 | Group | Count | Why |
 | ----- | ----: | --- |
-| `nep413_payloads` | 11 | The NEP-413 mapping and prehash. Includes the reference's own doctest and the `recipient` example printed in the NEP. `offchain_message_hash_hex` is emitted alongside `prehash_hex` so the two hash functions can be asserted *different* — they are SHA3-256 and SHA-256 over different preimages, and conflating them fails silently |
+| `nep413_payloads` | 11 | The NEP-413 mapping, its JSON form and its prehash. Includes the reference's own doctest and the `recipient` example printed in the NEP. `offchain_message_hash_hex` is emitted alongside `prehash_hex` so the two hash functions can be asserted *different* — they are SHA3-256 and SHA-256 over different preimages, and conflating them fails silently |
 | `signed` | 7 | Complete authorization blobs signed with ed25519 and secp256k1, each asserted to verify inside the generator before being emitted |
 | `verify_cases` | 13 | Blobs that parse but must **not** verify: curve mismatch both ways, every tampered envelope field, the secp256k1 recovery byte and malleability rules, and the four ed25519 strictness cases |
-| `parse_cases` | 24 | The JSON accept/reject boundary, measured by `serde_json::from_str::<AccessKeyAuthorization>` |
+| `parse_cases` | 28 | The JSON accept/reject boundary, measured by `serde_json::from_str::<AccessKeyAuthorization>` |
+| `account_id_cases` | 50 | Account ID validation, which happens on deserialization only. The 48 identifiers `near-account-id` tests itself with, plus two confirming `path` elements are validated too |
 | `implicit_accounts` | 5 | Implicit account derivation on both curves |
 
 ### Signing
@@ -129,6 +130,12 @@ unknown fields inside `msg` and inside `via` are both **accepted**, because
 `deny_unknown_fields` sits on `AccessKeyAuthorization` alone. See
 [SPEC-NOTES](../../docs/SPEC-NOTES.md) for what that means for a resolver
 trying both interpretations of a blob.
+
+`account_id_cases` works the same way, one level out: each candidate is placed
+in `msg.signer_id` (or `msg.path[0]`) and the whole blob is run through the
+parser, so the verdict is the reference's own `AccountId` deserializer rather
+than a restatement of its rules. The identifier lists are copied from
+`near-account-id`'s private `test_data` module as *inputs* only.
 
 ## See also
 

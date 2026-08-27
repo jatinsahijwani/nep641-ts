@@ -26,9 +26,11 @@ Both trees are gitignored; see the [generator README](../tools/vectors/README.md
 for how to obtain them.
 
 Findings marked **verified against reference vectors** are checked on every
-`npm test` run by `test/vectors.test.ts`, against output from a binary that
-links the reference crate directly. Findings marked **read from source** are
-not yet exercised by code here.
+`npm test` run, against output from binaries that link the reference crate
+directly — `test/vectors.test.ts` for the stage-1 envelope, and
+`test/access-keys.test.ts`, `test/verify.test.ts`, `test/nep413.test.ts` and
+`test/keys.test.ts` for stage 2. Findings marked **read from source** are not
+yet exercised by code here.
 
 ---
 
@@ -41,6 +43,13 @@ not yet exercised by code here.
 - [RFC-3339 subsecond formatting](#rfc-3339-subsecond-formatting)
 - [Path orientation: the `rev_path` trap](#path-orientation-the-rev_path-trap)
 - [A JavaScript-specific hazard: `u64` and `number`](#a-javascript-specific-hazard-u64-and-number)
+- [Three hash functions live in this code path](#three-hash-functions-live-in-this-code-path)
+- [`deny_unknown_fields` is one level deep](#deny_unknown_fields-is-one-level-deep)
+- [`AccessKeySchema` is adjacently tagged](#accesskeyschema-is-adjacently-tagged)
+- [ed25519 verification is cofactorless](#ed25519-verification-is-cofactorless)
+- [The secp256k1 recovery byte is checked but unused](#the-secp256k1-recovery-byte-is-checked-but-unused)
+- [Two parsers for `"<curve>:<base58>"`](#two-parsers-for-curvebase58)
+- [Account IDs are validated on the way in only](#account-ids-are-validated-on-the-way-in-only)
 - [Findings recorded for later stages](#findings-recorded-for-later-stages)
 - [Summary of disagreements](#summary-of-disagreements)
 
@@ -310,37 +319,253 @@ TypeScript callers, and additionally checks the runtime type when serializing,
 since JavaScript callers get no such protection. The check lives in
 `src/codec/schema.ts`.
 
+## Three hash functions live in this code path
+
+**Status:** verified against reference vectors.
+
+Three different 32-byte hashes appear between building a message and deriving
+an account ID. None of them will ever complain about being handed the wrong
+preimage, and two of them differ only in a padding byte.
+
+| Hash | Used for | Preimage | Source |
+| ---- | -------- | -------- | ------ |
+| **SHA3-256** | the canonical message hash | `DOMAIN_SEPARATOR ‖ borsh(msg)` | `message.rs:216-227` |
+| **SHA-256** | the NEP-413 prehash | `borsh((u32 2147484061, payload))` | `nep413/src/lib.rs:31-39` |
+| **Keccak-256** | secp256k1 implicit account IDs | the 64-byte public key | `access_keys.rs:164` |
+
+The first two are *chained*, not alternatives: the canonical hash becomes the
+NEP-413 payload's `nonce`, and the prehash is then taken over the payload
+containing it. Substituting either for the other produces a well-formed 32-byte
+value, a well-formed signature, and a verification failure with no diagnostic
+anywhere.
+
+The third is the classic trap. `defuse_digest::sha3::Keccak256` is **legacy
+Keccak**, not SHA3-256, despite living in a module called `sha3` — the two
+differ only in the domain-padding byte. Deriving an implicit account with
+SHA3-256 gives a plausible 20-byte address belonging to nobody.
+
+This package keeps them in separate modules with names that cannot be confused
+(`offchainMessageHash`, `nep413Prehash`, and the derivation inside
+`toImplicitAccountId`), and the generated vectors carry both the canonical hash
+and the prehash for every case so the tests assert they differ rather than
+assuming it.
+
+## `deny_unknown_fields` is one level deep
+
+**Status:** verified against reference vectors.
+
+An offchain resolver tries **both** interpretations of every blob it is given:
+`AccessKeyAuthorization`, and a `w_resolve_auth` view call on the contract
+(`nep-0641.md:359-361`). So a contract-defined blob must not accidentally parse
+as an access-key authorization. That is what `#[serde(deny_unknown_fields)]` at
+`access_keys.rs:25` is for, and the comment above it says so:
+
+> reduce collisions with other authorization schemas on offchain resolver
+
+The attribute sits on `AccessKeyAuthorization` and on nothing else. Measured,
+by running each shape through `serde_json::from_str` in the reference:
+
+| Unknown field in | Verdict |
+| ---------------- | ------- |
+| the top-level object | **rejected** |
+| `msg` | accepted — `OffchainMessage` has no such attribute (`message.rs:15-19`) |
+| `via` | accepted — see below |
+| `via.extra` | accepted — the `Nep413` variant body has no such attribute |
+
+The `via` row is the surprising one, and it is why this was measured rather
+than reasoned about. Serde's adjacently-tagged deserializer looks for its tag
+key and its content key and ignores everything else; it does not reject
+strangers.
+
+So the collision avoidance is real but shallow: a foreign blob is kept out by
+its top-level key names and by nothing else. A contract-defined blob that
+happened to use exactly `msg`, `via`, `access_key` and `signature`, with
+compatible types, would be read as an access-key authorization no matter what
+else it contained.
+
+Two related defaults, both confirmed the same way: `msg.path` has
+`serde(default)` (`message.rs:48-52`) so an absent path is an empty one, and
+`callback_url` has `serde(default)` (`access_keys.rs:87-92`) so absent and
+`null` both mean no callback URL.
+
+## `AccessKeySchema` is adjacently tagged
+
+**Status:** verified against reference vectors.
+
+`#[serde(tag = "schema", content = "extra")]` (`access_keys.rs:77`) is serde's
+**adjacently**-tagged representation, not the internally-tagged one the wire
+shape suggests at a glance. Two consequences.
+
+First, `extra` is written **unconditionally**, so an authorization with no
+callback URL is:
+
+```json
+{ "schema": "nep413", "extra": {} }
+```
+
+and not `{"schema": "nep413"}`. The NEP shows only the populated form
+(`nep-0641.md:320`). This was recorded as a prediction in stage 1 and is now
+measured from both sides: `parse_cases.extra_empty` is accepted and
+`parse_cases.extra_absent` is **rejected** with `missing field 'extra'`.
+
+Second, `extra` is not a field of the Rust variant. The variant is
+`Nep413 { callback_url }`; `extra` is only the name serde gives the container
+it puts the variant body in. So this package's domain type is
+`{ schema: "nep413", callbackUrl?: string }` with no `extra`, and the envelope
+is added and removed at the serialization boundary along with the snake_case.
+
+## ed25519 verification is cofactorless
+
+**Status:** verified against reference vectors.
+
+This is the finding most likely to produce a working-looking port that accepts
+authorizations no contract will.
+
+`Ed25519::verify` (`crypto/src/ed25519.rs:17-38`) is an explicit low-order-key
+rejection followed by dalek's ordinary `verify()` — **not** `verify_strict()`.
+Unpacked:
+
+| Check | Reference | Source |
+| ----- | --------- | ------ |
+| small-order `A` | rejected | `ed25519.rs:18-22` |
+| non-canonical `A` encoding, `y ≥ p` | **accepted**, `y` is reduced | `verifying.rs:175-183` |
+| `s` outside `[0, ℓ)` | rejected | `signature.rs:89-94` |
+| small-order `R` | accepted | not checked; `verify_strict` would (`:380`) |
+| equation | **cofactorless**: recompute `-[k]A + [s]B`, compare *compressed bytes* | `verifying.rs:221-226, 557-563` |
+
+`@noble/curves`' high-level `verify` differs on two of those rows. It uses the
+**cofactored** equation — `RkA.subtract(SB).clearCofactor().is0()` — and under
+`zip215: false` it also rejects a non-canonical `A` that the reference accepts.
+So the two disagree in *both* directions, and one of those directions is a
+false accept in an authorization library.
+
+The gap is not hypothetical, and the generated `verify_cases.ed25519_torsion_public_key`
+vector demonstrates it. Take `A' = A + T` for a torsion point `T` of order 8,
+and sign honestly against it. Then
+
+```text
+[s]B - [k]A' = R - [k]T
+```
+
+which is not `R`, so the byte comparison fails and the reference rejects. But
+multiplying through by the cofactor kills `[k]T`, so any cofactored verifier
+accepts. `A'` is not itself low order, so the `is_weak()` check does not catch
+it either.
+
+The generator asserts **both** halves before emitting the vector — that the
+cofactorless difference is non-zero, and that it vanishes under
+`mul_by_cofactor` — so the vector cannot silently stop testing what it is for.
+
+This package therefore spells the equation out over `@noble/curves`' point API
+rather than calling `verify`: permissive decode of `A`, explicit small-order
+rejection, canonical `s`, cofactorless byte comparison of `R`. Nothing there
+implements field or group arithmetic; only the order of composition is ported.
+`test/verify.test.ts` asserts that the library's own `verify` accepts the
+torsion signature and that this package rejects it, so if `@noble/curves` ever
+changes its equation, the test says so instead of quietly agreeing.
+
+## The secp256k1 recovery byte is checked but unused
+
+**Status:** verified against reference vectors.
+
+A NEAR secp256k1 signature is 65 bytes: `r ‖ s` and a recovery id. NEP-641
+verification never recovers a public key — it has one already — so the recovery
+byte looks like it could be ignored. It cannot.
+
+`AccessKeySchema::verify` converts the recoverable signature into a plain one
+before verifying (`access_keys.rs:120-122`), and that conversion goes through
+`TryFrom<&Secp256k1RecoverableSignature> for (Signature, RecoveryId)`
+(`secp256k1.rs:322-333`), which calls `RecoveryId::from_byte` and returns
+`None` for anything above 3. A blob whose 65th byte is `0x04` fails
+verification for that reason alone.
+
+A port that slices off the first 64 bytes and hands them to a verifier accepts
+blobs the reference rejects. `verify_cases.secp256k1_recovery_byte_out_of_range`
+pins it.
+
+Two more secp256k1 rules in the same neighbourhood, both easy to miss: the
+prehash must be **exactly** 32 bytes or verification returns false rather than
+hashing it (`secp256k1.rs:22-25`), and high-`S` signatures are rejected as
+malleable (`:47-51`). `@noble/curves` handles the second by default; the first
+has to be written.
+
+## Two parsers for `"<curve>:<base58>"`
+
+**Status:** verified against reference vectors.
+
+The reference has two ways to read a curve-prefixed string, and they do not
+agree.
+
+| | `TypedCurve::parse_base58` (`crypto/src/fmt.rs:17-28`) | `PublicKey::from_str` (`access_keys.rs:196-209`) |
+| - | ---- | ---- |
+| curve name | case-**in**sensitive (`:20`) | matched literally |
+| missing prefix | falls back to bare base58 (`:24-26`) | rejected |
+| length | exact | exact |
+
+Inside an `AccessKeyAuthorization` the strict one applies, so `"Ed25519:..."`
+and a prefixless key are both rejected —
+`parse_cases.uppercase_curve_prefix` and `parse_cases.prefixless_key`. This
+package implements the strict one and only the strict one.
+
+Neither parser validates the curve point. An all-zero key of the right length
+parses cleanly (`parse_cases.key_all_zero`) and fails later, at verification.
+Length is checked exactly, and the reference goes out of its way to do so: the
+comment at `fmt.rs:64-65` records that the obvious `into_array_const()` would
+zero-**pad** a short input rather than fail, which is why it counts the decoded
+bytes itself.
+
+## Account IDs are validated on the way in only
+
+**Status:** verified against reference vectors.
+
+Stage 1 recorded that `AccountId` is validated on Borsh *de*serialization and
+never on the write path. The same asymmetry holds for JSON, and the reading
+half now matters: `parse_cases.invalid_signer_id` is **rejected** by the
+reference, so a port that treats account IDs as opaque strings accepts blobs
+the reference does not — which matters precisely because a resolver uses "did
+this parse?" to decide which of two errors to report (`nep-0641.md:361`).
+
+So this package validates account IDs when reading an authorization blob, and
+nowhere else. Hashing an invalid ID still produces a hash rather than an error,
+exactly as in Rust.
+
+The rules are 2 to 64 bytes of lowercase alphanumerics and the separators `-`,
+`_`, `.`, with no separator leading, trailing, or adjacent to another
+(`near-account-id-2.6.0/src/validation.rs:43-95`). Uppercase is invalid, not
+merely discouraged. The crate documents an equivalent regex but implements a
+character scan to avoid compiling one; the scan is what is ported here, so it
+can be read against the original line by line. The `account_id_cases` vectors
+run the 48 identifiers that crate tests itself with through the reference's own
+deserializer, plus two more confirming that `path` elements are validated too.
+
 ## Findings recorded for later stages
 
 **Status:** read from source, not yet exercised by code here. Recorded now so
 they are not rediscovered later; each will be confirmed against generated
 vectors when its stage lands.
 
-### NEP-413 prehash and prefix tag
+### `JsonPayload` formatting has not been ported yet
 
-`SHA-256(borsh((u32 tag, Nep413Payload)))` where the tag is `2147484061`
-= 2³¹ + 413 (`intents/crates/signatures/nep413/src/lib.rs:30-38`, asserted at
-`:52`). The tuple's `u32` is written little-endian ahead of the payload fields.
-Matches `nep-0641.md:325`.
+The recommended payload structure is serialized as **pretty-printed** JSON by
+the reference (`nep641/src/message.rs:333-339`), and payloads are compared
+**byte for byte** — a dApp accepts only the payload it issued. So a payload
+built in TypeScript and one built in Rust have to be formatted identically,
+character for character.
 
-### `nonce` is dual-represented, exactly like `timestamp`
+`JSON.stringify(value, null, 2)` and `serde_json::to_string_pretty` agree on
+the easy cases and are not guaranteed to agree on escaping, non-ASCII text, or
+control characters. Until that is measured against generated vectors, a
+TypeScript-issued `JsonPayload` may not match what a Rust contract expects, and
+the mismatch would surface as an authorization that verifies and is then
+rejected for the wrong payload.
 
-Raw 32 bytes in Borsh, **base64** in JSON
-(`serde_with::base64::Base64`, `nep413/src/lib.rs:74`). The spec describes
-`nonce` as "the canonical hash of `msg`" (`nep-0641.md:330`) without stating
-the JSON encoding anywhere. A reader guessing hex — reasonable, since the spec
-writes hashes as hex — produces a blob no resolver will parse.
-
-### `AccessKeySchema` always emits `extra`
-
-`#[serde(tag = "schema", content = "extra")]` (`access_keys.rs:73-78`) is
-serde's adjacently-tagged representation, which emits the content field
-unconditionally. With no callback URL the wire form is therefore
-`{"schema":"nep413","extra":{}}`, not `{"schema":"nep413"}`. The spec shows
-only the populated form (`nep-0641.md:320`). To be confirmed empirically in
-stage 2 rather than assumed.
+Deferred to stage 3, with vectors covering the escaping cases. Until then, code
+here builds `JsonPayload` values but does not claim to format them
+interoperably.
 
 ### Key and signature sizes
+
+**Status:** verified against reference vectors.
 
 | Type | Bytes | Source |
 | ---- | ----: | ------ |
@@ -391,9 +616,13 @@ message.
 | - | ----- | ---- | ---- | ----- | -------- |
 | 1 | Internal `path` orientation | bottom-up, prepend (`:410`) | top-level-first, reverse on serialize (`client.rs:22-24`) | **Spec.** Wire bytes identical; no reversal to misplace. | by vector |
 | 2 | Pre-epoch timestamps | unmentioned | unrepresentable (`u64`) | **Rust.** Reject with a typed error. | by source |
-| 3 | `extra` with no callback URL | populated form only (`:320`) | always emitted | **Rust.** | stage 2 |
+| 3 | `extra` with no callback URL | populated form only (`:320`) | always emitted, and *required* on read | **Rust.** | by vector |
 | 4 | `max_depth` / `max_sub_auths` | independent (`:375`) | order-dependent assertion (`resolver/mod.rs:109-113`) | **Rust's constraint**, expressed as a validated options object. | stage 3 |
-| 5 | `nonce` JSON encoding | unstated (`:330`) | base64 (`nep413/src/lib.rs:74`) | **Rust.** | stage 2 |
+| 5 | `nonce` JSON encoding | unstated (`:330`) | base64 (`nep413/src/lib.rs:74`) | **Rust.** | by vector |
+| 8 | Unknown fields below the top level | "reduce collisions" (`:291`) | ignored in `msg`, `via` and `extra` | **Rust.** Collision avoidance is one level deep. | by vector |
+| 9 | ed25519 strictness | "curves MUST match" and no more (`:342`) | cofactorless, plus an explicit weak-key check | **Rust.** Ported by hand rather than delegated. | by vector |
+| 10 | secp256k1 recovery byte | unmentioned | range-checked though never used | **Rust.** | by vector |
+| 11 | Curve prefix case | unmentioned (`:300-303`) | case-sensitive here, case-insensitive one crate away | **Rust's strict parser.** | by vector |
 | 6 | `path` in Borsh | ambiguous (`:235`) | always encoded | **Rust.** | by vector |
 | 7 | Subsecond rendering | unmentioned | trailing zeros stripped | **Rust.** | by vector |
 
@@ -402,10 +631,18 @@ the spec grants or does not constrain; the rest are details that only become
 visible at the byte level, which is precisely what a reference implementation
 is for.
 
-If the NEP were to be revised, the three worth a sentence each are 6, 7 and 2 —
+If the NEP were to be revised, the ones worth a sentence each are 6, 7 and 2 —
 whether `path` is encoded when empty, how subsecond digits are rendered, and
-what range a timestamp may take. All three are decisions an implementer must
-get exactly right, and all three are currently discoverable only by reading
-Rust.
+what range a timestamp may take — together with 9 and 10, the two verification
+rules that decide whether a signature is accepted. All of them are decisions an
+implementer must get exactly right, and all of them are currently discoverable
+only by reading Rust.
+
+Item 9 is the one that would be worth the most. "All native NEAR Protocol key
+types SHOULD be supported; `access_key` and `signature` curves MUST match"
+(`:342`) is the entire specification of signature verification, and it leaves
+the choice between the cofactored and cofactorless ed25519 equations to the
+implementer. The two disagree on real inputs, and an implementation that picks
+the more permissive one accepts authorizations that deployed contracts reject.
 
 [nep641]: https://github.com/near/NEPs/blob/master/neps/nep-0641.md

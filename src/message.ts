@@ -166,7 +166,15 @@ export interface OffchainMessage {
  * The Rust reference serializes this as **pretty-printed** JSON for
  * readability (`nep641/src/message.rs:333-339`). Since the payload is compared
  * byte for byte, a payload built here and a payload built there must be
- * formatted identically; helpers for that land with stage 2.
+ * formatted identically, character for character.
+ *
+ * Helpers for that have **not** landed yet. `JSON.stringify(value, null, 2)`
+ * and `serde_json::to_string_pretty` agree on the easy cases and are not
+ * guaranteed to agree on escaping, non-ASCII text or control characters, and
+ * that has to be measured against generated vectors rather than assumed. Until
+ * it is, this type describes the structure without claiming its formatting is
+ * interoperable. Stage 3; see
+ * `docs/SPEC-NOTES.md#jsonpayload-formatting-has-not-been-ported-yet`.
  */
 export interface JsonPayload {
   /** dApp or protocol domain, for example `near.com` or `Near MPC`. */

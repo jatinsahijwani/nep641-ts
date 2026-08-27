@@ -22,19 +22,47 @@ Three constraints shape everything below.
 ```
 src/
   index.ts            Public barrel. The only supported entry point.
-  message.ts          OffchainMessage + path/depth helpers.       [spec: OffchainMessage]
+  message.ts          OffchainMessage, path/depth helpers,        [spec: OffchainMessage]
+                      account ID validation.
   timestamp.ts        bigint nanoseconds <-> RFC-3339.
   hash.ts             DOMAIN_SEPARATOR + canonical hash.          [spec: Canonical hash]
+  keys.ts             "<curve>:<base58>" keys and signatures,     [spec: Access-key authorization]
+                      implicit account derivation.
+  verify.ts           The only module that imports `@noble/curves`.
+  nep413.ts           Payload mapping + prehash.                  [spec: NEP-413 mapping]
+  access-keys.ts      AccessKeyAuthorization, JSON boundary,      [spec: Access-key authorization]
+                      signature verification.
   errors.ts           Typed error hierarchy.
   codec/
     borsh.ts          The only module that imports `borsh`.
-    schema.ts         The OffchainMessage Borsh schema.
+    schema.ts         The OffchainMessage and NEP-413 schemas.
 ```
 
 Bracketed names are the [NEP-641][nep641] sections each module implements.
 
-Modules planned for later stages — `keys.ts`, `nep413.ts`, `access-keys.ts`,
-`json.ts` and `resolver/` — are described in the [roadmap](./ROADMAP.md).
+Modules planned for later stages — `json.ts` and `resolver/` — are described in
+the [roadmap](./ROADMAP.md).
+
+### Why `verify.ts` is separate from `keys.ts`
+
+`keys.ts` decodes and encodes; `verify.ts` does cryptography. Splitting them
+keeps `@noble/curves` behind a single import, the same quarantine `codec/`
+applies to `borsh`, and it keeps the one hand-ported piece of the package — the
+cofactorless ed25519 equation — in a file whose whole purpose is to be read
+against the Rust.
+
+### The three hashes, and where each lives
+
+| Hash | Module | Purpose |
+| ---- | ------ | ------- |
+| SHA3-256 | `hash.ts` | the canonical message hash |
+| SHA-256 | `nep413.ts` | the NEP-413 prehash a wallet signs |
+| Keccak-256 | `keys.ts` | secp256k1 implicit account IDs |
+
+They are deliberately in three different modules with three unrelated names.
+All three produce 32 bytes, none of them validates its preimage, and SHA3-256
+and Keccak-256 differ only in a padding byte. See
+[SPEC-NOTES](./SPEC-NOTES.md#three-hash-functions-live-in-this-code-path).
 
 ### `codec/` and why `borsh` is quarantined
 
@@ -43,15 +71,17 @@ file in the package importing the `borsh` package. It exposes a two-function
 surface (`serialize`, `deserialize`) over the handful of schema shapes actually
 used.
 
-The reason is that the canonical hash needs exactly five Borsh primitives:
-`u32` length prefixes, `u64` little-endian, UTF-8 strings, `Vec`, and struct
-field ordering. That is perhaps forty lines of hand-written code. Keeping the
-dependency behind one module means it can be inlined later — dropping a
-dependency from the signing path — without touching a single call site.
+The reason is that NEP-641 needs a handful of Borsh primitives: `u32` length
+prefixes, `u64` little-endian, UTF-8 strings, `Vec`, fixed-length byte arrays,
+`Option`, and struct field ordering. That is perhaps sixty lines of
+hand-written code. Keeping the dependency behind one module means it can be
+inlined later — dropping a dependency from the signing path — without touching
+a single call site.
 
-`codec/schema.ts` holds the `OffchainMessage` schema and nothing else, so the
-mapping from Rust struct to wire bytes sits in one readable place with its
-citations attached.
+`codec/schema.ts` holds the two Borsh schemas — `OffchainMessage` and the
+NEP-413 prehash preimage — and nothing else, so the mapping from Rust struct to
+wire bytes sits in one readable place with its citations attached. It is also
+the only file in the package where snake_case appears.
 
 ## The canonical hash
 
@@ -133,10 +163,10 @@ Each one is on the signing path, so each has to earn its place.
 
 | Package | Why it is here |
 | ------- | -------------- |
-| [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) | SHA3-256 for the canonical hash. Later: SHA-256 for the NEP-413 prehash and Keccak-256 for secp256k1 implicit account derivation. Audited, zero-dependency, works in browsers. The Web Crypto API is not an option: it has no SHA-3, and its async interface would make hashing infectious across the whole API. |
+| [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) | All three hashes: SHA3-256 for the canonical hash, SHA-256 for the NEP-413 prehash, Keccak-256 for secp256k1 implicit account derivation. Plus SHA-512 inside ed25519 verification. Audited, zero-dependency, works in browsers. The Web Crypto API is not an option: it has no SHA-3 or Keccak, and its async interface would make hashing infectious across the whole API. |
 | [`borsh`](https://github.com/near/borsh-js) | The canonical hash is defined over a Borsh encoding. Quarantined behind `codec/borsh.ts`, see above. |
-| `@noble/curves` *(stage 2)* | ed25519 and secp256k1 signature verification. Same author and guarantees as `@noble/hashes`. |
-| `@scure/base` *(stage 2)* | base58 for `"ed25519:..."` key and signature strings, base64 for the NEP-413 `nonce`. Constant-time-ish, no `Buffer`. |
+| [`@noble/curves`](https://github.com/paulmillr/noble-curves) | ed25519 and secp256k1 signature verification. Same author and guarantees as `@noble/hashes`. Quarantined behind `verify.ts`. Note that its high-level `ed25519.verify` is *not* what this package calls — see [SPEC-NOTES](./SPEC-NOTES.md#ed25519-verification-is-cofactorless). |
+| [`@scure/base`](https://github.com/paulmillr/scure-base) | base58 for `"ed25519:..."` key and signature strings, base64 for the NEP-413 `nonce` on the wire. No `Buffer`. |
 
 No runtime dependency pulls in a transitive dependency. Development
 dependencies — TypeScript, vitest, tsx — never ship.
