@@ -43,6 +43,9 @@ export {
   toImplicitAccountId,
 } from "./keys.js";
 
+export type { Nep413Payload } from "./nep413.js";
+export { nep413Recipient, toNep413Payload } from "./nep413.js";
+
 export { verifySignature } from "./verify.js";
 
 export {
