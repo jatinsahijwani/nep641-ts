@@ -7,7 +7,10 @@ import {
   NEP413_PREFIX_TAG,
   nep413Prehash,
   nep413Recipient,
+  Nep413PayloadParseError,
+  formatNep413Payload,
   offchainMessagePrehash,
+  parseNep413Payload,
   toNep413Payload,
 } from "../src/nep413.js";
 import { serializeNep413PrehashPreimage } from "../src/codec/schema.js";
@@ -260,5 +263,71 @@ describe("the borsh preimage", () => {
     expect(nep413Prehash(payload)).not.toEqual(
       nep413Prehash({ ...payload, callbackUrl: "" }),
     );
+  });
+});
+
+/**
+ * NEP-413's own JSON, which is not NEP-641's. Both encodings in this file are
+ * places where the natural guess is wrong.
+ */
+describe("the payload JSON form", () => {
+  it.each(vectors.nep413_payloads)("serializes $name", (vector) => {
+    const payload = toNep413Payload(
+      message(vector.msg),
+      vector.callback_url ?? undefined,
+    );
+
+    expect(formatNep413Payload(payload)).toBe(vector.payload_json);
+  });
+
+  it.each(vectors.nep413_payloads)("round-trips $name", (vector) => {
+    expect(formatNep413Payload(parseNep413Payload(vector.payload_json))).toBe(
+      vector.payload_json,
+    );
+  });
+
+  /**
+   * The nonce is base64, not hex. The NEP never says so, and every other hash
+   * in the spec is written as hex, so hex is the natural guess — and it
+   * produces a payload no resolver will read.
+   */
+  it("encodes the nonce as base64, not hex", () => {
+    const vector = vectors.nep413_payloads[0]!;
+    const parsed = JSON.parse(vector.payload_json) as { nonce: string };
+
+    expect(parsed.nonce).not.toBe(vector.nonce_hex);
+    expect(parsed.nonce).toMatch(/^[A-Za-z0-9+/]+=*$/);
+    expect(bytesToHex(parseNep413Payload(vector.payload_json).nonce)).toBe(
+      vector.nonce_hex,
+    );
+  });
+
+  /** camelCase here, snake_case in the surrounding NEP-641 blob. */
+  it("uses camelCase field names, unlike NEP-641", () => {
+    const vector = vectors.nep413_payloads.find(
+      (v) => v.callback_url !== null,
+    )!;
+
+    expect(JSON.parse(vector.payload_json)).toHaveProperty("callbackUrl");
+    expect(JSON.parse(vector.payload_json)).not.toHaveProperty("callback_url");
+  });
+
+  it("omits callbackUrl when absent", () => {
+    const vector = vectors.nep413_payloads.find(
+      (v) => v.name === "no_callback_url",
+    )!;
+    expect(JSON.parse(vector.payload_json)).not.toHaveProperty("callbackUrl");
+  });
+
+  it("rejects a malformed payload", () => {
+    expect(() => parseNep413Payload("not json")).toThrow(
+      Nep413PayloadParseError,
+    );
+    expect(() => parseNep413Payload('{"message":"a"}')).toThrow(
+      Nep413PayloadParseError,
+    );
+    expect(() =>
+      parseNep413Payload('{"message":"a","nonce":"AAAA","recipient":"b"}'),
+    ).toThrow(Nep413PayloadParseError);
   });
 });

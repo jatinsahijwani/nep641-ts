@@ -13,13 +13,16 @@
  */
 
 import { sha256 } from "@noble/hashes/sha2.js";
+import { base64 } from "@scure/base";
 
 import {
+  MessageEncodingError,
   NEP413_PREFIX_TAG,
   serializeNep413PrehashPreimage,
 } from "./codec/schema.js";
 import { offchainMessageHash } from "./hash.js";
 import type { OffchainMessage } from "./message.js";
+import { Nep641Error } from "./errors.js";
 import { nanosToRfc3339, truncateSubseconds } from "./timestamp.js";
 
 /**
@@ -177,4 +180,102 @@ export function offchainMessagePrehash(
   callbackUrl?: string,
 ): Uint8Array {
   return nep413Prehash(toNep413Payload(msg, callbackUrl));
+}
+
+/** A NEP-413 payload could not be read from its JSON form. */
+export class Nep413PayloadParseError extends Nep641Error {}
+
+/**
+ * Serialize a payload to the JSON form the reference emits.
+ *
+ * Two things about this wire form are worth stating, because neither is in the
+ * NEP:
+ *
+ * - the field names are **camelCase** (`nep413/src/lib.rs:64`), unlike
+ *   NEP-641's snake_case. The two standards simply differ; do not carry a
+ *   convention across the boundary between them.
+ * - `nonce` is **base64**, not hex (`serde_with::base64::Base64`,
+ *   `nep413/src/lib.rs:72-73`). The NEP describes `nonce` as "the canonical
+ *   hash of `msg`" (`nep-0641.md:330`) and never states its JSON encoding, and
+ *   the spec writes every other hash as hex — so hex is the natural guess and
+ *   it is wrong.
+ *
+ * `callbackUrl` is omitted when absent (`nep413/src/lib.rs:77-81`).
+ *
+ * @throws {MessageEncodingError} if `nonce` is not exactly 32 bytes.
+ */
+export function formatNep413Payload(payload: Nep413Payload): string {
+  if (payload.nonce.length !== 32) {
+    throw new MessageEncodingError(
+      `nonce must be exactly 32 bytes, received ${payload.nonce.length}`,
+    );
+  }
+
+  const wire: Record<string, unknown> = {
+    message: payload.message,
+    nonce: base64.encode(payload.nonce),
+    recipient: payload.recipient,
+  };
+  if (payload.callbackUrl !== undefined) {
+    wire["callbackUrl"] = payload.callbackUrl;
+  }
+
+  return JSON.stringify(wire);
+}
+
+/**
+ * Read a payload from its JSON form.
+ *
+ * @throws {Nep413PayloadParseError} if the JSON is not a well-formed payload.
+ */
+export function parseNep413Payload(json: string): Nep413Payload {
+  let value: unknown;
+  try {
+    value = JSON.parse(json);
+  } catch (cause) {
+    throw new Nep413PayloadParseError("payload is not valid JSON", { cause });
+  }
+
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Nep413PayloadParseError("payload must be an object");
+  }
+  const object = value as Record<string, unknown>;
+
+  const string = (key: string): string => {
+    const field = object[key];
+    if (typeof field !== "string") {
+      throw new Nep413PayloadParseError(`payload.${key} must be a string`);
+    }
+    return field;
+  };
+
+  let nonce: Uint8Array;
+  try {
+    nonce = base64.decode(string("nonce"));
+  } catch (cause) {
+    throw new Nep413PayloadParseError("payload.nonce is not valid base64", {
+      cause,
+    });
+  }
+  if (nonce.length !== 32) {
+    throw new Nep413PayloadParseError(
+      `payload.nonce must decode to 32 bytes, received ${nonce.length}`,
+    );
+  }
+
+  const payload: Nep413Payload = {
+    message: string("message"),
+    nonce,
+    recipient: string("recipient"),
+  };
+
+  const callbackUrl = object["callbackUrl"];
+  if (callbackUrl !== undefined && callbackUrl !== null) {
+    if (typeof callbackUrl !== "string") {
+      throw new Nep413PayloadParseError("payload.callbackUrl must be a string");
+    }
+    payload.callbackUrl = callbackUrl;
+  }
+
+  return payload;
 }

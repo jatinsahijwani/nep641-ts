@@ -68,9 +68,12 @@ export {
 export type { Nep413Payload } from "./nep413.js";
 export {
   NEP413_PREFIX_TAG,
+  Nep413PayloadParseError,
+  formatNep413Payload,
   nep413Prehash,
   nep413Recipient,
   offchainMessagePrehash,
+  parseNep413Payload,
   toNep413Payload,
 } from "./nep413.js";
 
