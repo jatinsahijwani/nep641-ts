@@ -5,11 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] — 2026-09-03
 
-Stages 1 and 2 of the [roadmap](./docs/ROADMAP.md): the signable envelope and
-the canonical hash, then the standardized access-key authorization and offline
-signature verification. Not yet published to npm.
+First release on npm. Stages 1 and 2 of the [roadmap](./docs/ROADMAP.md): the
+signable envelope and the canonical hash, then the standardized access-key
+authorization and offline signature verification.
 
 ### Added — stage 2
 
@@ -85,4 +85,4 @@ signature verification. Not yet published to npm.
   identical bytes; see
   [SPEC-NOTES](./docs/SPEC-NOTES.md#path-orientation-the-rev_path-trap).
 
-[Unreleased]: https://github.com/jatinsahijwani/nep641-ts/commits/main
+[0.2.0]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.2.0

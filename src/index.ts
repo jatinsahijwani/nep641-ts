@@ -1,5 +1,5 @@
 /**
- * nep641 — a TypeScript implementation of
+ * nep641-ts — a TypeScript implementation of
  * [NEP-641](https://github.com/near/NEPs/blob/master/neps/nep-0641.md),
  * offchain authorizations for NEAR smart contracts.
  *

@@ -1,4 +1,4 @@
-# nep641
+# nep641-ts
 
 A TypeScript implementation of [NEP-641][nep641], *Offchain Authorizations for
 Smart Contracts*.
@@ -40,9 +40,9 @@ disagreement is written down in [SPEC-NOTES](./docs/SPEC-NOTES.md).
 
 ## Status
 
-Stages 1 and 2 of four are complete. **Not yet published to npm** — the API is
-still moving, and stage 3 will add types alongside these rather than change
-them.
+Stages 1 and 2 of four are complete and published as **0.2.0**. The API is
+still moving — expect additions rather than breakage, as stage 3 will add types
+alongside these rather than change them.
 
 | Stage | Scope | Status |
 | ----: | ----- | ------ |
@@ -71,7 +71,7 @@ questions are still open.
 ## Install
 
 ```sh
-npm install nep641
+npm install nep641-ts
 ```
 
 ## Usage
@@ -84,8 +84,7 @@ import {
   offchainMessageHash,
   rfc3339ToNanos,
   type OffchainMessage,
-} from "nep641";
-import { bytesToHex } from "@noble/hashes/utils";
+} from "nep641-ts";
 
 const msg: OffchainMessage = {
   chainId: "mainnet",
@@ -97,7 +96,10 @@ const msg: OffchainMessage = {
   payload: "Hello, Near!",
 };
 
-console.log(bytesToHex(offchainMessageHash(msg)));
+const hash = offchainMessageHash(msg); // Uint8Array(32)
+const hex = [...hash].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+console.log(hex);
 // ac9fc5df2a1da51c4e0446185c8e5b58b65f37d12c544d144fa8f026239962ae
 ```
 
@@ -131,7 +133,7 @@ full-access keys. Verifying one needs nothing but the blob:
 import {
   parseAccessKeyAuthorization,
   verifyAccessKeyAuthorization,
-} from "nep641";
+} from "nep641-ts";
 
 const auth = parseAccessKeyAuthorization(blob);
 
@@ -159,7 +161,7 @@ The other direction: project a message onto the NEP-413 payload an unmodified
 wallet will sign.
 
 ```ts
-import { toNep413Payload } from "nep641";
+import { toNep413Payload } from "nep641-ts";
 
 const payload = toNep413Payload(msg, "https://wallet.example/cb");
 

@@ -1,11 +1,12 @@
 {
-  "name": "nep641",
-  "version": "0.1.0",
+  "name": "nep641-ts",
+  "version": "0.2.0",
   "description": "TypeScript implementation of NEP-641, offchain authorizations for NEAR smart contracts",
   "keywords": [
     "near",
     "nep641",
     "nep-641",
+    "offchain-authorization",
     "nep413",
     "offchain",
     "authorization",
@@ -45,7 +46,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build && npm run typecheck && npm test"
   },
   "dependencies": {
     "@noble/curves": "^2.3.0",
