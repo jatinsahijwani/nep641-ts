@@ -26,6 +26,12 @@
 
 import { Nep641Error } from "./errors.js";
 import {
+  hasLoneSurrogate,
+  isNumberInRange,
+  objectEntries,
+  scan,
+} from "./json.js";
+import {
   type PublicKey,
   type Signature,
   formatPublicKey,
@@ -105,6 +111,23 @@ export interface AccessKeyAuthorization {
 export class AuthorizationParseError extends Nep641Error {}
 
 const TOP_LEVEL_FIELDS = ["msg", "via", "access_key", "signature"] as const;
+const MESSAGE_FIELDS = [
+  "chain_id",
+  "signer_id",
+  "path",
+  "timestamp",
+  "payload",
+] as const;
+const SCHEMA_FIELDS = ["schema", "extra"] as const;
+const EXTRA_FIELDS = ["callback_url"] as const;
+
+/**
+ * The deepest nesting serde_json reads: it counts down from 128 and fails on
+ * reaching zero (`serde_json-1.0.151/src/de.rs:63`, `:1372-1387`).
+ */
+const MAX_DEPTH = 127;
+/** Objects already open around `extra`: the blob and `via`. */
+const EXTRA_DEPTH = 2;
 
 function fail(message: string): never {
   throw new AuthorizationParseError(message);
@@ -210,6 +233,96 @@ function parseSchema(value: unknown): AccessKeySchema {
 }
 
 /**
+ * Read one object's known fields as text, rejecting what serde rejects and
+ * `JSON.parse` lets through.
+ */
+function checkFields(
+  json: string,
+  known: readonly string[],
+  what: string,
+): Map<string, string> {
+  const fields = new Map<string, string>();
+
+  for (const [key, value] of objectEntries(json)) {
+    // Every key is decoded to find out whether it is known, so a bad escape
+    // fails even in a field that would have been ignored.
+    if (hasLoneSurrogate(key)) {
+      fail(`${what} has a field name with an unpaired surrogate`);
+    }
+    // Ignored fields may repeat, and their values are never looked at.
+    if (!known.includes(key)) {
+      continue;
+    }
+    if (fields.has(key)) {
+      fail(`duplicate field ${JSON.stringify(key)} in ${what}`);
+    }
+    fields.set(key, value);
+  }
+
+  return fields;
+}
+
+/**
+ * Reject the blobs `JSON.parse` accepts and serde does not.
+ *
+ * - **A repeated field.** serde's derived deserializers reject the second
+ *   occurrence; `JSON.parse` keeps it and drops the first. Without this check
+ *   a blob carrying two payloads parses here, and verifies if the last one is
+ *   the one that was signed.
+ * - **An unpaired surrogate**, such as `"\ud800"`. It is not text Rust can
+ *   represent.
+ *
+ * - **A number out of range, or nesting too deep**, but only inside an `extra`
+ *   that comes before `schema`. Nowhere else does serde read a number, or
+ *   descend into a value it is going to ignore.
+ *
+ * Each rule applies only to what serde actually reads, which is why this is not
+ * a blanket check over the whole text. Every branch is pinned by a
+ * `duplicate_*`, `surrogate_*`, `number_*` or `depth_*` case in `parse_cases`.
+ *
+ * @param json a blob already known to have the right structure.
+ */
+function checkText(json: string): void {
+  // Not an escape but the half character itself. A Rust `&str` cannot hold
+  // one, so there is no reference verdict to match: it could never be asked.
+  if (hasLoneSurrogate(json)) {
+    fail("authorization contains an unpaired surrogate");
+  }
+
+  const top = checkFields(json, TOP_LEVEL_FIELDS, "authorization");
+  const msg = checkFields(top.get("msg")!, MESSAGE_FIELDS, "msg");
+  const via = checkFields(top.get("via")!, SCHEMA_FIELDS, "via");
+  const extraJson = via.get("extra")!;
+  const extra = checkFields(extraJson, EXTRA_FIELDS, "via.extra");
+
+  // The other fields have grammars that already exclude surrogates.
+  const strings = [
+    msg.get("chain_id")!,
+    msg.get("payload")!,
+    extra.get("callback_url") ?? "null",
+  ].flatMap((value) => scan(value).strings);
+
+  // Adjacent tagging (`access_keys.rs:77`) needs the tag to know what `extra`
+  // is. If `extra` comes first serde buffers it whole, decoding values it
+  // would otherwise have skipped.
+  if ([...via.keys()][0] === "extra") {
+    const buffered = scan(extraJson);
+    strings.push(...buffered.strings);
+
+    if (!buffered.numbers.every(isNumberInRange)) {
+      fail("via.extra contains a number out of range");
+    }
+    if (EXTRA_DEPTH + buffered.depth > MAX_DEPTH) {
+      fail("via.extra is nested too deeply");
+    }
+  }
+
+  if (strings.some(hasLoneSurrogate)) {
+    fail("authorization contains an unpaired surrogate escape");
+  }
+}
+
+/**
  * Parse an authorization blob.
  *
  * The accept/reject boundary is not reasoned about here — it is measured. The
@@ -224,6 +337,9 @@ function parseSchema(value: unknown): AccessKeySchema {
  * | unknown key inside `msg` | **accept** | `OffchainMessage` has no such attribute |
  * | unknown key inside `via` | **accept** | adjacent tagging reads two keys and ignores the rest |
  * | unknown key inside `via.extra` | **accept** | the variant body has no such attribute either |
+ *
+ * Two more are not what `JSON.parse` suggests: a repeated field and an
+ * unpaired surrogate are both **rejected**. See {@link checkText}.
  *
  * So the collision-avoidance the NEP relies on is exactly one level deep. A
  * foreign blob is kept out by its top-level keys and by nothing else.
@@ -267,7 +383,7 @@ export function parseAccessKeyAuthorization(
     fail('authorization is missing required field "via"');
   }
 
-  return {
+  const auth: AccessKeyAuthorization = {
     msg: parseMessage(object["msg"]),
     via: parseSchema(object["via"]),
     accessKey: parsePublicKey(
@@ -277,6 +393,11 @@ export function parseAccessKeyAuthorization(
       requiredString(object, "signature", "authorization"),
     ),
   };
+
+  // Last, because it relies on the structure having been checked.
+  checkText(json);
+
+  return auth;
 }
 
 /**

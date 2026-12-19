@@ -668,6 +668,293 @@
       "blob": "{\"proof\":\"0xdead\",\"signed\":{\"message\":\"hello\"}}",
       "parses": false,
       "error": "unknown field `proof`, expected one of `msg`, `via`, `access_key`, `signature` at line 1 column 8"
+    },
+    {
+      "name": "raw_baseline",
+      "note": "the template the cases below modify",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "duplicate_msg",
+      "note": "a repeated field of AccessKeyAuthorization",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"}}",
+      "parses": false,
+      "error": "duplicate field `msg` at line 1 column 346"
+    },
+    {
+      "name": "duplicate_via",
+      "note": "a repeated field of AccessKeyAuthorization",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"via\":{\"schema\":\"nep413\",\"extra\":{}}}",
+      "parses": false,
+      "error": "duplicate field `via` at line 1 column 346"
+    },
+    {
+      "name": "duplicate_access_key",
+      "note": "a repeated field of AccessKeyAuthorization",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\"}",
+      "parses": false,
+      "error": "duplicate field `access_key` at line 1 column 353"
+    },
+    {
+      "name": "duplicate_signature",
+      "note": "a repeated field of AccessKeyAuthorization",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `signature` at line 1 column 352"
+    },
+    {
+      "name": "duplicate_chain_id",
+      "note": "a repeated field of OffchainMessage",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"chain_id\":\"mainnet\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `chain_id` at line 1 column 135"
+    },
+    {
+      "name": "duplicate_signer_id",
+      "note": "a repeated field of OffchainMessage",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"signer_id\":\"wallet.near\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `signer_id` at line 1 column 136"
+    },
+    {
+      "name": "duplicate_path",
+      "note": "a repeated field of OffchainMessage; path is optional, not repeatable",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"path\":[],\"path\":[]},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `path` at line 1 column 141"
+    },
+    {
+      "name": "duplicate_timestamp",
+      "note": "a repeated field of OffchainMessage",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `timestamp` at line 1 column 136"
+    },
+    {
+      "name": "duplicate_payload",
+      "note": "two different payloads; JSON.parse keeps the last, which is the signed one",
+      "blob": "{\"msg\":{\"payload\":\"Something else\",\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `payload` at line 1 column 136"
+    },
+    {
+      "name": "duplicate_payload_escaped",
+      "note": "keys are compared after unescaping",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"p\\u0061yload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `payload` at line 1 column 139"
+    },
+    {
+      "name": "duplicate_schema",
+      "note": "a repeated tag",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `schema` at line 1 column 170"
+    },
+    {
+      "name": "duplicate_extra",
+      "note": "a repeated content field",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{},\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `extra` at line 1 column 169"
+    },
+    {
+      "name": "duplicate_callback_url",
+      "note": "a repeated field of the variant body, null both times",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"callback_url\":null,\"callback_url\":null}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `callback_url` at line 1 column 194"
+    },
+    {
+      "name": "duplicate_callback_url_extra_first",
+      "note": "the same, with the content ahead of the tag",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"callback_url\":null,\"callback_url\":null},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "duplicate field `callback_url` at line 1 column 201"
+    },
+    {
+      "name": "duplicate_unknown_in_msg",
+      "note": "an ignored field may repeat",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"x\":1,\"x\":2},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "duplicate_unknown_in_via",
+      "note": "an ignored field may repeat",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{},\"x\":1,\"x\":2},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "duplicate_unknown_in_extra",
+      "note": "an ignored field may repeat",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"x\":1,\"x\":2}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "duplicate_inside_unknown",
+      "note": "the value of an ignored field is not inspected",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"x\":{\"a\":1,\"a\":2}},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "surrogate_pair",
+      "note": "a whole character",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"\\ud83d\\ude00\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "surrogate_high",
+      "note": "a high surrogate alone",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"\\ud800\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 118"
+    },
+    {
+      "name": "surrogate_low",
+      "note": "a low surrogate alone",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"\\udc00\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "lone leading surrogate in hex escape at line 1 column 117"
+    },
+    {
+      "name": "surrogate_reversed",
+      "note": "both halves, wrong way round",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"\\ude00\\ud83d\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "lone leading surrogate in hex escape at line 1 column 117"
+    },
+    {
+      "name": "surrogate_in_chain_id",
+      "note": "chain_id is an unconstrained String too",
+      "blob": "{\"msg\":{\"chain_id\":\"\\ud800\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 27"
+    },
+    {
+      "name": "surrogate_in_callback_url",
+      "note": "and so is callback_url",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"callback_url\":\"\\ud800\"}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 183"
+    },
+    {
+      "name": "surrogate_in_unknown_key_in_msg",
+      "note": "a key has to be decoded before it can be ignored",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"\\ud800\":1},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 133"
+    },
+    {
+      "name": "surrogate_in_unknown_key_in_via",
+      "note": "a key has to be decoded before it can be ignored",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{},\"\\ud800\":1},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 170"
+    },
+    {
+      "name": "surrogate_in_unknown_key_in_extra",
+      "note": "a key has to be decoded before it can be ignored",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"\\ud800\":1}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 168"
+    },
+    {
+      "name": "surrogate_in_unknown_value",
+      "note": "an ignored value is never decoded",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\",\"x\":[\"\\ud800\",{\"\\ud800\":1}]},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "extra_first",
+      "note": "content ahead of the tag is accepted",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "surrogate_in_extra_after_schema",
+      "note": "tag already known, so the variant body is read directly and x ignored",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"x\":\"\\ud800\"}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "surrogate_in_extra_before_schema",
+      "note": "tag not known yet, so the whole body is buffered, decoding x",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":\"\\ud800\"},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 154"
+    },
+    {
+      "name": "surrogate_nested_in_extra_before_schema",
+      "note": "buffering decodes at every depth",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":[{\"\\ud800\":1}]},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "unexpected end of hex escape at line 1 column 156"
+    },
+    {
+      "name": "number_out_of_range_in_extra_after_schema",
+      "note": "an ignored number is never converted",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"x\":1e999}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "number_out_of_range_in_extra_before_schema",
+      "note": "buffering converts it, and there is no f64 for it",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":1e999},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "number out of range at line 1 column 151"
+    },
+    {
+      "name": "number_negative_out_of_range_in_extra_before_schema",
+      "note": "the same below zero",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":-1e999},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "number out of range at line 1 column 152"
+    },
+    {
+      "name": "number_finite_but_rejected",
+      "note": "below f64::MAX, but serde_json's fast arithmetic overflows on it",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":179769313.486231576524225e300},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "number out of range at line 1 column 175"
+    },
+    {
+      "name": "number_infinite_but_accepted",
+      "note": "rounds to infinity when converted exactly, and serde_json stays below",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":179769313486.231586e297},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "depth_over_limit_in_extra_after_schema",
+      "note": "an ignored value is skipped without recursion",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "depth_at_limit_in_extra_before_schema",
+      "note": "124 arrays inside the blob, via and extra: 127 levels",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": true,
+      "error": null
+    },
+    {
+      "name": "depth_over_limit_in_extra_before_schema",
+      "note": "one more level reaches serde_json's recursion limit",
+      "blob": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"wallet.near\",\"timestamp\":\"2026-08-05T07:28:00.123456789Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"extra\":{\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]},\"schema\":\"nep413\"},\"access_key\":\"ed25519:FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z\",\"signature\":\"ed25519:imNKLBqejuwsmYYdfCkY6YAjtDuVKuKPJAsGGNiT8JLcbpnA8rDtfgByZ6T7j1tj4WXwoDo64jcBVrkPZf6Djd5\"}",
+      "parses": false,
+      "error": "recursion limit exceeded at line 1 column 271"
     }
   ],
   "account_id_cases": [

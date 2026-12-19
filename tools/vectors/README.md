@@ -76,7 +76,7 @@ from it:
 
 ## Stage 2 — `access-key-vectors.json`
 
-114 vectors in six groups, plus `nep413_prefix_tag` at the top level so the
+155 vectors in six groups, plus `nep413_prefix_tag` at the top level so the
 `2^31 + 413` constant is asserted rather than written down twice.
 
 | Group | Count | Why |
@@ -84,7 +84,7 @@ from it:
 | `nep413_payloads` | 11 | The NEP-413 mapping, its JSON form and its prehash. Includes the reference's own doctest and the `recipient` example printed in the NEP. `offchain_message_hash_hex` is emitted alongside `prehash_hex` so the two hash functions can be asserted *different* — they are SHA3-256 and SHA-256 over different preimages, and conflating them fails silently |
 | `signed` | 7 | Complete authorization blobs signed with ed25519 and secp256k1, each asserted to verify inside the generator before being emitted |
 | `verify_cases` | 13 | Blobs that parse but must **not** verify: curve mismatch both ways, every tampered envelope field, the secp256k1 recovery byte and malleability rules, and the four ed25519 strictness cases |
-| `parse_cases` | 28 | The JSON accept/reject boundary, measured by `serde_json::from_str::<AccessKeyAuthorization>` |
+| `parse_cases` | 69 | The JSON accept/reject boundary, measured by `serde_json::from_str::<AccessKeyAuthorization>` |
 | `account_id_cases` | 50 | Account ID validation, which happens on deserialization only. The 48 identifiers `near-account-id` tests itself with, plus two confirming `path` elements are validated too |
 | `implicit_accounts` | 5 | Implicit account derivation on both curves |
 
@@ -120,8 +120,10 @@ still the reference's own `AccessKeyAuthorization::verify()`.
 
 ### `parse_cases`
 
-Blobs are round-tripped through `serde_json::Value` before being recorded, so
-their keys are sorted; JSON object order does not affect parsing. The `error`
+The first 28 blobs are round-tripped through `serde_json::Value` before being
+recorded, so their keys are sorted. The rest, from `raw_baseline` on, are
+written as text, because a `Value` cannot hold what they test: repeated keys,
+key order, escapes that do not decode, and numbers no `f64` can hold. The `error`
 field carries the reference's own message for diagnosis and is not asserted on
 — only `parses` is.
 

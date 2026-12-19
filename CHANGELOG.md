@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] — 2026-12-19
+
+Fixes a false accept in the blob parser. Everyone on 0.2.0 should upgrade.
+
+### Fixed
+
+`parseAccessKeyAuthorization` accepted blobs that the reference rejects, and
+`verifyAccessKeyAuthorization` could then return `true` for them:
+
+- **A repeated field.** `JSON.parse` keeps the last occurrence, so a blob
+  carrying two payloads parsed, and verified if the last was the signed one.
+- **An unpaired surrogate escape** such as `"\ud800"`. In the payload these
+  blobs never verified; in the name of an ignored field they could.
+- **A number out of range, or nesting beyond serde's limit**, in an unknown
+  field of an `extra` that comes before `schema`.
+
+None of them lets anyone forge a signature or change what was signed. All are
+pinned by 41 new generated vectors. See
+[SPEC-NOTES](./docs/SPEC-NOTES.md#jsonparse-accepts-blobs-serde-rejects).
+
 ## [0.2.0] — 2026-09-03
 
 First release on npm. Stages 1 and 2 of the [roadmap](./docs/ROADMAP.md): the
@@ -85,4 +105,5 @@ authorization and offline signature verification.
   identical bytes; see
   [SPEC-NOTES](./docs/SPEC-NOTES.md#path-orientation-the-rev_path-trap).
 
+[0.2.1]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.2.0

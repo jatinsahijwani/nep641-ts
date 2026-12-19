@@ -50,6 +50,7 @@ yet exercised by code here.
 - [The secp256k1 recovery byte is checked but unused](#the-secp256k1-recovery-byte-is-checked-but-unused)
 - [Two parsers for `"<curve>:<base58>"`](#two-parsers-for-curvebase58)
 - [Account IDs are validated on the way in only](#account-ids-are-validated-on-the-way-in-only)
+- [`JSON.parse` accepts blobs serde rejects](#jsonparse-accepts-blobs-serde-rejects)
 - [Findings recorded for later stages](#findings-recorded-for-later-stages)
 - [Summary of disagreements](#summary-of-disagreements)
 
@@ -537,6 +538,94 @@ character scan to avoid compiling one; the scan is what is ported here, so it
 can be read against the original line by line. The `account_id_cases` vectors
 run the 48 identifiers that crate tests itself with through the reference's own
 deserializer, plus two more confirming that `path` elements are validated too.
+
+## `JSON.parse` accepts blobs serde rejects
+
+**Status:** verified against reference vectors. Not a spec issue. Every
+JavaScript implementation will hit it, and version 0.2.0 of this package did.
+
+Four kinds of blob are valid to `JSON.parse` and not to serde. All four can
+carry a genuine signature, so a parser that lets them through goes on to verify
+authorizations the reference refuses to read.
+
+**A repeated field.** `JSON.parse` keeps the last occurrence and drops the
+others without a word. serde's derived deserializers reject the second one,
+with `duplicate field`, in structs
+(`serde_derive-1.0.229/src/de/struct_.rs:269`) and in the tag and content of an
+adjacently-tagged enum (`.../de/enum_adjacently.rs:154-157`).
+
+This is the most dangerous one, because the two values can say different things:
+
+```json
+{ "msg": { "payload": "Something else", "payload": "Hello, Near!", ... }, ... }
+```
+
+If the last `payload` is the one that was signed, a parser built on
+`JSON.parse` accepts this blob and its signature then **verifies**. The
+reference refuses to read it. `parse_cases.duplicate_payload` is exactly that
+blob.
+
+**An unpaired surrogate**, such as `"\ud800"`. JavaScript strings can hold half
+of a surrogate pair. Rust strings cannot, so `serde_json` rejects the escape
+(`serde_json-1.0.151/src/read.rs:900-960`). In `payload` the signature would
+fail anyway, since `TextEncoder` replaces the half with U+FFFD and the hash then
+covers different text. In the name of an ignored field nothing else would catch
+it.
+
+**A number out of range**, such as `1e999`. `JSON.parse` reads it as infinity.
+
+**Nesting too deep.** `serde_json` counts down from 128 and fails on reaching
+zero (`de.rs:63`, `:1372-1387`), so 127 levels are read and 128 are not.
+
+None of these is a blanket rule. Each covers only what serde actually reads:
+
+| Where | Repeated field | Surrogate escape | Number or nesting |
+| ----- | -------------- | ---------------- | ----------------- |
+| a known field of the blob, `msg`, `via` or `extra` | rejected | rejected | no known field takes either |
+| the name of an unknown field in those objects | accepted | rejected, the name must be decoded first | n/a |
+| the value of an unknown field | accepted | accepted, it is skipped undecoded (`read.rs:1025-1041`) | accepted, likewise |
+| an unknown field of `extra`, if `extra` comes **before** `schema` | accepted | rejected | rejected |
+
+The last row is the odd one. Adjacent tagging needs the tag to know what
+`extra` contains. When `extra` comes first serde has to buffer it, and buffering
+reads values it would otherwise have skipped. So these two objects get
+different verdicts, with the same content and the same valid signature:
+
+```json
+{ "schema": "nep413", "extra": { "x": 1e999 } }
+{ "extra": { "x": 1e999 }, "schema": "nep413" }
+```
+
+The first is accepted and verifies. The second is rejected. Nothing in an
+unknown field is signed, so anyone holding a valid authorization can add one
+without breaking the signature. That cannot change what was authorized, but it
+would leave this package accepting a blob the reference refuses.
+
+Two details that are easy to get wrong:
+
+- **Keys are compared after unescaping**, so `"p\u0061yload"` repeats
+  `"payload"`.
+- **"Out of range" is not the same as infinite in JavaScript.** `serde_json`
+  keeps the digits that fit in a `u64` and multiplies by a power of ten, which
+  near the largest double gives a different answer from exact conversion, in
+  both directions. `number_finite_but_rejected` and
+  `number_infinite_but_accepted` pin one of each. Its arithmetic is ported
+  rather than approximated (`de.rs:460-622`, `:638-672`).
+
+By the time `JSON.parse` returns, the evidence is gone, and a reviver does not
+help: it runs on the finished object. This package goes back to the text
+(`src/json.ts`) once the structure is known to be sound.
+
+**What remains is all in the strict direction.** The reference accepts these and
+this package does not:
+
+- arrays in place of objects for the blob, `msg` and `via`;
+- `{"nep413": null}` as a schema;
+- in timestamps, a leap second, more than nine fractional digits, and a
+  separator such as `_` between date and time.
+
+No client is known to write any of them, and refusing one is a failed parse, not
+an authorization the reference would have refused.
 
 ## Findings recorded for later stages
 

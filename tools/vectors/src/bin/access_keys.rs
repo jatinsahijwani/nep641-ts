@@ -258,9 +258,14 @@ fn rejected(name: &'static str, note: &'static str, auth: &AccessKeyAuthorizatio
     }
 }
 
-/// Record whether a raw blob deserializes as an `AccessKeyAuthorization`.
+/// Record whether a blob deserializes as an `AccessKeyAuthorization`.
 fn parse_case(name: &'static str, note: &'static str, value: &Value) -> ParseCase {
-    let blob = serde_json::to_string(value).expect("json");
+    raw_parse_case(name, note, serde_json::to_string(value).expect("json"))
+}
+
+/// The same, for text a `serde_json::Value` cannot hold: repeated keys,
+/// significant key order, and escapes that do not decode.
+fn raw_parse_case(name: &'static str, note: &'static str, blob: String) -> ParseCase {
     let result = serde_json::from_str::<AccessKeyAuthorization>(&blob);
     ParseCase {
         name,
@@ -1046,6 +1051,243 @@ fn parse_cases() -> Vec<ParseCase> {
     ]
 }
 
+/// Blobs that are valid JSON to `JSON.parse` and not necessarily to serde.
+///
+/// Written as text because the point is the text: which keys repeat, what
+/// order they come in, and which escapes they contain.
+fn raw_parse_cases() -> Vec<ParseCase> {
+    let ed = ed25519_key();
+    let msg = message(
+        "mainnet",
+        "wallet.near",
+        &[],
+        "2026-08-05T07:28:00.123456789Z",
+        "Hello, Near!",
+    );
+    let (auth, _) = authorize(&msg, None, ed25519_public(&ed), |p| ed25519_sign(&ed, p));
+    let (key, signature) = (auth.access_key.to_string(), auth.signature.to_string());
+
+    const VIA: &str = r#""schema":"nep413","extra":{}"#;
+    let fields = r#""chain_id":"mainnet","signer_id":"wallet.near","timestamp":"2026-08-05T07:28:00.123456789Z","payload":"Hello, Near!""#;
+
+    // Each takes the *inside* of an object, so a case can append to it.
+    let blob = |msg: &str, via: &str, rest: &str| {
+        format!(
+            r#"{{"msg":{{{msg}}},"via":{{{via}}},"access_key":"{key}","signature":"{signature}"{rest}}}"#
+        )
+    };
+    let top = |rest: &str| blob(fields, VIA, rest);
+    let in_msg = |rest: &str| blob(&format!("{fields}{rest}"), VIA, "");
+    let in_via = |via: &str| blob(fields, via, "");
+    let payload = |escaped: &str| blob(&fields.replace("Hello, Near!", escaped), VIA, "");
+
+    // An unknown field inside `extra`, on either side of the tag.
+    let extra_after = |x: &str| in_via(&format!(r#""schema":"nep413","extra":{{"x":{x}}}"#));
+    let extra_before = |x: &str| in_via(&format!(r#""extra":{{"x":{x}}},"schema":"nep413""#));
+    let nested = |depth: usize| "[".repeat(depth) + &"]".repeat(depth);
+
+    let cases = vec![
+        ("raw_baseline", "the template the cases below modify", top("")),
+        // Repeats of a field serde knows, in each of the four objects it reads.
+        (
+            "duplicate_msg",
+            "a repeated field of AccessKeyAuthorization",
+            top(&format!(r#","msg":{{{fields}}}"#)),
+        ),
+        (
+            "duplicate_via",
+            "a repeated field of AccessKeyAuthorization",
+            top(&format!(r#","via":{{{VIA}}}"#)),
+        ),
+        (
+            "duplicate_access_key",
+            "a repeated field of AccessKeyAuthorization",
+            top(&format!(r#","access_key":"{key}""#)),
+        ),
+        (
+            "duplicate_signature",
+            "a repeated field of AccessKeyAuthorization",
+            top(&format!(r#","signature":"{signature}""#)),
+        ),
+        (
+            "duplicate_chain_id",
+            "a repeated field of OffchainMessage",
+            in_msg(r#","chain_id":"mainnet""#),
+        ),
+        (
+            "duplicate_signer_id",
+            "a repeated field of OffchainMessage",
+            in_msg(r#","signer_id":"wallet.near""#),
+        ),
+        (
+            "duplicate_path",
+            "a repeated field of OffchainMessage; path is optional, not repeatable",
+            in_msg(r#","path":[],"path":[]"#),
+        ),
+        (
+            "duplicate_timestamp",
+            "a repeated field of OffchainMessage",
+            in_msg(r#","timestamp":"2026-08-05T07:28:00.123456789Z""#),
+        ),
+        (
+            "duplicate_payload",
+            "two different payloads; JSON.parse keeps the last, which is the signed one",
+            blob(&format!(r#""payload":"Something else",{fields}"#), VIA, ""),
+        ),
+        (
+            "duplicate_payload_escaped",
+            "keys are compared after unescaping",
+            in_msg(r#","p\u0061yload":"Hello, Near!""#),
+        ),
+        (
+            "duplicate_schema",
+            "a repeated tag",
+            in_via(&format!(r#"{VIA},"schema":"nep413""#)),
+        ),
+        (
+            "duplicate_extra",
+            "a repeated content field",
+            in_via(&format!(r#"{VIA},"extra":{{}}"#)),
+        ),
+        (
+            "duplicate_callback_url",
+            "a repeated field of the variant body, null both times",
+            in_via(r#""schema":"nep413","extra":{"callback_url":null,"callback_url":null}"#),
+        ),
+        (
+            "duplicate_callback_url_extra_first",
+            "the same, with the content ahead of the tag",
+            in_via(r#""extra":{"callback_url":null,"callback_url":null},"schema":"nep413""#),
+        ),
+        // Repeats of a field serde does not know are skipped with it.
+        (
+            "duplicate_unknown_in_msg",
+            "an ignored field may repeat",
+            in_msg(r#","x":1,"x":2"#),
+        ),
+        (
+            "duplicate_unknown_in_via",
+            "an ignored field may repeat",
+            in_via(&format!(r#"{VIA},"x":1,"x":2"#)),
+        ),
+        (
+            "duplicate_unknown_in_extra",
+            "an ignored field may repeat",
+            in_via(r#""schema":"nep413","extra":{"x":1,"x":2}"#),
+        ),
+        (
+            "duplicate_inside_unknown",
+            "the value of an ignored field is not inspected",
+            in_msg(r#","x":{"a":1,"a":2}"#),
+        ),
+        // Escapes that name half a character.
+        ("surrogate_pair", "a whole character", payload(r"\ud83d\ude00")),
+        ("surrogate_high", "a high surrogate alone", payload(r"\ud800")),
+        ("surrogate_low", "a low surrogate alone", payload(r"\udc00")),
+        (
+            "surrogate_reversed",
+            "both halves, wrong way round",
+            payload(r"\ude00\ud83d"),
+        ),
+        (
+            "surrogate_in_chain_id",
+            "chain_id is an unconstrained String too",
+            blob(&fields.replace("mainnet", r"\ud800"), VIA, ""),
+        ),
+        (
+            "surrogate_in_callback_url",
+            "and so is callback_url",
+            in_via(r#""schema":"nep413","extra":{"callback_url":"\ud800"}"#),
+        ),
+        (
+            "surrogate_in_unknown_key_in_msg",
+            "a key has to be decoded before it can be ignored",
+            in_msg(r#","\ud800":1"#),
+        ),
+        (
+            "surrogate_in_unknown_key_in_via",
+            "a key has to be decoded before it can be ignored",
+            in_via(&format!(r#"{VIA},"\ud800":1"#)),
+        ),
+        (
+            "surrogate_in_unknown_key_in_extra",
+            "a key has to be decoded before it can be ignored",
+            in_via(r#""schema":"nep413","extra":{"\ud800":1}"#),
+        ),
+        (
+            "surrogate_in_unknown_value",
+            "an ignored value is never decoded",
+            in_msg(r#","x":["\ud800",{"\ud800":1}]"#),
+        ),
+        // The one place key order matters.
+        (
+            "extra_first",
+            "content ahead of the tag is accepted",
+            in_via(r#""extra":{},"schema":"nep413""#),
+        ),
+        (
+            "surrogate_in_extra_after_schema",
+            "tag already known, so the variant body is read directly and x ignored",
+            in_via(r#""schema":"nep413","extra":{"x":"\ud800"}"#),
+        ),
+        (
+            "surrogate_in_extra_before_schema",
+            "tag not known yet, so the whole body is buffered, decoding x",
+            in_via(r#""extra":{"x":"\ud800"},"schema":"nep413""#),
+        ),
+        (
+            "surrogate_nested_in_extra_before_schema",
+            "buffering decodes at every depth",
+            in_via(r#""extra":{"x":[{"\ud800":1}]},"schema":"nep413""#),
+        ),
+        (
+            "number_out_of_range_in_extra_after_schema",
+            "an ignored number is never converted",
+            extra_after("1e999"),
+        ),
+        (
+            "number_out_of_range_in_extra_before_schema",
+            "buffering converts it, and there is no f64 for it",
+            extra_before("1e999"),
+        ),
+        (
+            "number_negative_out_of_range_in_extra_before_schema",
+            "the same below zero",
+            extra_before("-1e999"),
+        ),
+        (
+            "number_finite_but_rejected",
+            "below f64::MAX, but serde_json's fast arithmetic overflows on it",
+            extra_before("179769313.486231576524225e300"),
+        ),
+        (
+            "number_infinite_but_accepted",
+            "rounds to infinity when converted exactly, and serde_json stays below",
+            extra_before("179769313486.231586e297"),
+        ),
+        (
+            "depth_over_limit_in_extra_after_schema",
+            "an ignored value is skipped without recursion",
+            extra_after(&nested(125)),
+        ),
+        (
+            "depth_at_limit_in_extra_before_schema",
+            "124 arrays inside the blob, via and extra: 127 levels",
+            extra_before(&nested(124)),
+        ),
+        (
+            "depth_over_limit_in_extra_before_schema",
+            "one more level reaches serde_json's recursion limit",
+            extra_before(&nested(125)),
+        ),
+    ];
+
+    cases
+        .into_iter()
+        .map(|(name, note, blob)| raw_parse_case(name, note, blob))
+        .collect()
+}
+
 /// Account IDs, valid and invalid, placed in `msg.signer_id` and run through
 /// the blob parser.
 ///
@@ -1196,7 +1438,7 @@ fn main() {
         nep413_payloads: payload_vectors(),
         signed: signed_vectors(),
         verify_cases: verify_cases(),
-        parse_cases: parse_cases(),
+        parse_cases: parse_cases().into_iter().chain(raw_parse_cases()).collect(),
         account_id_cases: account_id_cases(),
         implicit_accounts: implicit_accounts(),
     };

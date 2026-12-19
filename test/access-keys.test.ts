@@ -69,7 +69,7 @@ describe("the parse boundary", () => {
   /**
    * The three verdicts that are not what the structure suggests. Pulled out of
    * the sweep above so that the point survives, rather than being one row of
-   * twenty-eight.
+   * many.
    */
   it("rejects unknown fields only at the top level", () => {
     const verdict = (name: string) =>
@@ -97,6 +97,78 @@ describe("the parse boundary", () => {
     expect(() => parseAccessKeyAuthorization(absent.blob)).toThrow(
       AuthorizationParseError,
     );
+  });
+
+  /**
+   * The case that matters most: `JSON.parse` alone reads the signed payload
+   * and discards the other, so without the check this blob also *verifies*.
+   */
+  it("rejects a repeated field even when the surviving value is signed", () => {
+    const vector = vectors.parse_cases.find(
+      (c) => c.name === "duplicate_payload",
+    )!;
+    expect(vector.parses).toBe(false);
+
+    // What a parser built on JSON.parse would have gone on to verify.
+    const collapsed = JSON.stringify(JSON.parse(vector.blob));
+    expect(
+      verifyAccessKeyAuthorization(parseAccessKeyAuthorization(collapsed)),
+    ).toBe(true);
+
+    expect(() => parseAccessKeyAuthorization(vector.blob)).toThrow(
+      /duplicate field "payload" in msg/,
+    );
+  });
+
+  /**
+   * The same two objects in a different order get a different verdict. With
+   * `schema` first the unknown field is skipped and the blob verifies; with
+   * `extra` first serde has to read it, and refuses. Missing that is a false
+   * accept, since the signature is genuine in both.
+   */
+  it.each(["number_out_of_range", "depth_over_limit"])(
+    "rejects %s in extra only when extra comes first",
+    (name) => {
+      const find = (suffix: string) =>
+        vectors.parse_cases.find((c) => c.name === `${name}_in_extra_${suffix}`)!
+          .blob;
+
+      expect(
+        verifyAccessKeyAuthorization(
+          parseAccessKeyAuthorization(find("after_schema")),
+        ),
+      ).toBe(true);
+      expect(() => parseAccessKeyAuthorization(find("before_schema"))).toThrow(
+        AuthorizationParseError,
+      );
+    },
+  );
+
+  it("is not confused by whitespace or by braces inside strings", () => {
+    const vector = vectors.parse_cases.find((c) => c.name === "baseline")!;
+    const blob = JSON.parse(vector.blob);
+    blob.msg.payload = '{"payload":"a\\\\\"}","payload":[1,2]}';
+    const spaced = JSON.stringify(blob, null, "\t");
+
+    expect(parseAccessKeyAuthorization(spaced).msg.payload).toBe(
+      blob.msg.payload,
+    );
+    expect(() =>
+      parseAccessKeyAuthorization(
+        spaced.replace('"payload"', '"payload" : "x" ,\r\n "payload"'),
+      ),
+    ).toThrow(/duplicate field "payload" in msg/);
+  });
+
+  /**
+   * Not a generated vector, because it cannot be one: a Rust `&str` has no way
+   * to hold this input.
+   */
+  it("rejects an unpaired surrogate that is not written as an escape", () => {
+    const vector = vectors.parse_cases.find((c) => c.name === "baseline")!;
+    expect(() =>
+      parseAccessKeyAuthorization(vector.blob.replace("Hello", "\ud800")),
+    ).toThrow(AuthorizationParseError);
   });
 
   it("keeps a contract-defined blob out", () => {
