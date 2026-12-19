@@ -33,15 +33,34 @@ src/
   access-keys.ts      AccessKeyAuthorization, JSON boundary,      [spec: Access-key authorization]
                       signature verification.
   errors.ts           Typed error hierarchy.
+  json.ts             What `JSON.parse` discards and serde does not.
   codec/
     borsh.ts          The only module that imports `borsh`.
     schema.ts         The OffchainMessage and NEP-413 schemas.
+  resolver/
+    resolver.ts       RpcResolver: pinning, precedence.           [spec: Caller-side resolution algorithm]
+    access-key.ts     Resolution through a full-access key.       [spec: Verification procedure]
+    contract.ts       Resolution through `w_resolve_auth`.        [spec: Method]
+    resolution.ts     What `w_resolve_auth` returns.              [spec: Types]
+    rpc.ts            The RPC requests, and what answers mean.    [spec: Block consistency]
+    failure.ts        ResolveError and its taxonomy.
+    attempt.ts        Types shared by the two attempts.
+    transport.ts      The interface the caller implements.
 ```
 
 Bracketed names are the [NEP-641][nep641] sections each module implements.
 
-Modules planned for later stages — `json.ts` and `resolver/` — are described in
-the [roadmap](./ROADMAP.md).
+### The network boundary
+
+The resolver never opens a connection itself. It is given an `RpcTransport`, a
+function from a JSON-RPC request to the HTTP status and the unparsed body, and
+`httpTransport` makes one from a URL the caller chooses.
+
+The boundary is that low on purpose. Which error is reported depends on fields
+deep in the body, and on the status when the body has none. A higher-level
+interface would leave each integrator's client library to preserve them, and most
+fold them into errors of their own. It also means the tests replay exact
+responses. `rpc.ts` is the only module that interprets one.
 
 ### Why `verify.ts` is separate from `keys.ts`
 
@@ -191,8 +210,8 @@ What keeps that true:
   `offchainMessageHash` returns a value rather than a promise. Only the resolver
   is async, and only because it makes network calls.
 
-The resolver in stages 3 and 4 uses `fetch`, which is global in Node 18+ and in
-browsers. It accepts an injected fetch implementation for testing and for
-callers behind a proxy.
+`httpTransport` uses `fetch`, which is global in Node 18+ and in browsers, and
+accepts another implementation in its place. A caller who supplies an
+`RpcTransport` does not need `fetch` at all.
 
 [nep641]: https://github.com/near/NEPs/blob/master/neps/nep-0641.md

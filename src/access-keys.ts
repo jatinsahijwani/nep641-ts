@@ -99,8 +99,8 @@ export interface AccessKeyAuthorization {
    * The access key that signed.
    *
    * Named for what it must be: a key with `FullAccess` permission on
-   * `msg.signer_id`. Nothing in this stage checks that — it needs chain state,
-   * and lands with the resolver in stage 3.
+   * `msg.signer_id`. Nothing in this module checks that — it needs chain state,
+   * and is the resolver's job.
    */
   accessKey: PublicKey;
   /** The signature over the NEP-413 prehash. */
@@ -455,7 +455,7 @@ export function accessKeyAuthorizationPrehash(
  *
  * A true result means the signature is genuine and covers every field of the
  * message. It does **not** mean the authorization is valid. Still outstanding,
- * all of it needing chain state and all of it stage 3
+ * and checked by `RpcResolver`
  * (`resolver/access_keys.rs:28-109`, `nep-0641.md:346-357`):
  *
  * - `msg.chain_id` matching the resolver's chain;

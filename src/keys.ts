@@ -249,8 +249,8 @@ export function formatSignature(signature: Signature): string {
  * implicit-derived ID only when the account does not exist on-chain yet, and
  * rejects it outright once the account exists without this key — the owner may
  * have removed it deliberately (`nep-0641.md:355-356`,
- * `resolver/access_keys.rs:93-101`). That check needs chain state and lands
- * with the resolver in stage 3.
+ * `resolver/access_keys.rs:93-101`). That check needs chain state and is
+ * the resolver's, in `resolver/access-key.ts`.
  *
  * @throws {ParseCurveError} if `bytes` is the wrong length for the curve.
  */

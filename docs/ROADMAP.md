@@ -67,23 +67,26 @@ lookup.
 
 ## Stage 3 — `RpcResolver`
 
-**Planned.**
+**In progress.** The resolver is complete. Payload formatting is left.
 
 Resolution of a *single* authorization against chain state.
 
-- [ ] Block pinning: one block hash fetched once and used for every call, so the
+- [x] Block pinning: one block hash fetched once and used for every call, so the
       walk is atomic against a single chain state
-- [ ] Concurrent access-key and contract resolution per node
-- [ ] Full-access-key precedence over contract resolution
-- [ ] Access-key verification against `view_access_key`: `FullAccess` (including
+- [x] Concurrent access-key and contract resolution per node
+- [x] Full-access-key precedence over contract resolution
+- [x] Access-key verification against `view_access_key`: `FullAccess` (including
       gas-key full access) only; function-call keys rejected; existing account
       with the key absent rejected; non-existent account accepted only for its
       own implicit-deriving key
-- [ ] Error precedence when both interpretations fail
-- [ ] Verification that each RPC response refers to the block that was requested
-- [ ] Error taxonomy, structured around three categories a wallet team asked
+- [x] Error precedence when both interpretations fail
+- [x] Verification that each RPC response refers to the block that was
+      requested, errors included
+- [x] Error taxonomy, structured around three categories a wallet team asked
       for — temporary, account or permissions, invalid request — with the
-      design note in `docs/ERRORS.md`
+      design note in [ERRORS](./ERRORS.md)
+- [x] Tests that replay recorded testnet responses, and compare the outcome with
+      the reference's own resolver
 - [ ] `JsonPayload` formatting that matches `serde_json::to_string_pretty`
       byte for byte, with vectors covering escaping, non-ASCII and control
       characters. Payloads are compared as bytes, so this has to be measured

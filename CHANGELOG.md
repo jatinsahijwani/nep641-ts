@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.0] — Unreleased
 
+### Added
+
+- `RpcResolver`, which resolves a top-level authorization against chain state,
+  through a full-access key or the account's own `w_resolve_auth`. Everything is
+  read at one final block, and every response is checked against it. The endpoint
+  has to support `EXPERIMENTAL_view_access_key` and `EXPERIMENTAL_call_function`.
+  A contract that asks for sub-authorizations is refused for now.
+- `RpcTransport`, the interface to the caller's endpoint, and `httpTransport`,
+  which makes one from a URL. There is no default endpoint.
+- `ResolveError`, whose `failure` says what went wrong and which of three
+  categories it belongs to, or that only the contract's message can say. See
+  [ERRORS](./docs/ERRORS.md).
+- 44 generated vectors for what counts as an `AuthorizationResolution`, 26
+  scenarios recorded from testnet, and the reference resolver's verdict on each.
+
 ### Changed
 
 - **Breaking:** `parseAccessKeyAuthorization` now throws only

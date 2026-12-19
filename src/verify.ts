@@ -11,8 +11,8 @@
  * Every function here returns a `boolean` rather than throwing, matching
  * `AccessKeyAuthorization::verify` (`access_keys.rs:47-50`). A malformed key, a
  * malformed signature and a well-formed signature over the wrong bytes are all
- * simply "does not verify". Distinguishing them is the error taxonomy's job and
- * lands in stage 3.
+ * simply "does not verify". The resolver reports them all as
+ * `invalid-signature`: see `docs/ERRORS.md`.
  */
 
 import { ed25519 } from "@noble/curves/ed25519.js";
