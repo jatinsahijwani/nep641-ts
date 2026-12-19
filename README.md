@@ -40,7 +40,7 @@ disagreement is written down in [SPEC-NOTES](./docs/SPEC-NOTES.md).
 
 ## Status
 
-Stages 1 and 2 of four are complete and published as **0.2.0**. The API is
+Stages 1 and 2 of four are complete and published as **0.2.1**. The API is
 still moving — expect additions rather than breakage, as stage 3 will add types
 alongside these rather than change them.
 

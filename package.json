@@ -1,6 +1,6 @@
 {
   "name": "nep641-ts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "TypeScript implementation of NEP-641, offchain authorizations for NEAR smart contracts",
   "keywords": [
     "near",
