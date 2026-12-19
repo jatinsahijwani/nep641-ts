@@ -1,0 +1,7 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+# near-sdk calls the host only under this flag, which cargo-near normally sets.
+# Without it `env::panic_str` compiles to a bare trap and the message is lost.
+[target.wasm32-unknown-unknown]
+rustflags = ["--cfg=near"]

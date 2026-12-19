@@ -1,0 +1,22 @@
+# Detached from any surrounding workspace, like tools/vectors.
+[workspace]
+
+[package]
+name = "nep641-fixture-setup"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+defuse-nep641 = { path = "../../reference/intents/crates/signatures/nep641", features = [
+  "access-keys",
+  "json",
+  "near-kit",
+] }
+# No default features: they include the system keychain and a reader for
+# ~/.near-credentials, and this tool must touch neither.
+near-kit = { version = "=0.13.0", default-features = false }
+reqwest = { version = "0.13", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

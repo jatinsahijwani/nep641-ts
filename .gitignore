@@ -8,3 +8,9 @@ dist/
 # Rust build artefacts from the fixture generator. Cargo.lock is committed:
 # the generator produces committed fixtures, so its dependencies are pinned.
 tools/vectors/target/
+
+# Throwaway testnet keys for the fixture recorder. Never commit these: the
+# fixtures carry only public keys and signed blobs.
+tools/fixtures/.keystore/
+tools/fixtures/target/
+tools/fixtures/contract/target/

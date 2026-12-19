@@ -1,0 +1,705 @@
+{
+  "endpoint": "https://rpc.testnet.fastnear.com",
+  "recorded_at": "2026-12-19T11:03:14.148Z",
+  "shared": [
+    {
+      "request": {
+        "method": "status",
+        "params": []
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"chain_id\":\"testnet\",\"genesis_hash\":\"FWJ9kR6KFWoyMoNjpLXXGHeuiy7tEY6GmoFeCA5yuc6b\",\"latest_protocol_version\":89,\"node_key\":null,\"node_public_key\":\"ed25519:AhVre2kKxaQqvcH7n7ApETcmMKe9Ni1bSUcndxX9zWgL\",\"protocol_version\":89,\"rpc_addr\":\"0.0.0.0:3030\",\"sync_info\":{\"earliest_block_hash\":\"8XBF1hfMSh2JKTnaxQw8mfxjmEaBySzzsdeiKDARtTpd\",\"earliest_block_height\":280064457,\"earliest_block_time\":\"2026-11-30T22:10:48.844957122Z\",\"epoch_id\":\"CjYvbymqqn5rkJXuosmpRHh2fqZGwjzUwWoyVihmUpNU\",\"epoch_start_height\":282829255,\"latest_block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"latest_block_height\":282839089,\"latest_block_time\":\"2026-12-19T11:02:43.446741114Z\",\"latest_state_root\":\"99gjz5oUuqyVVbWT1zPEzp6foj41jxEPJSvSd2sRyi16\",\"syncing\":false},\"uptime_sec\":623301,\"validator_account_id\":null,\"validator_public_key\":null,\"validators\":[{\"account_id\":\"node0\"},{\"account_id\":\"node1\"},{\"account_id\":\"kiln.pool.f863973.m0\"},{\"account_id\":\"node2\"},{\"account_id\":\"node3\"},{\"account_id\":\"aurora.pool.f863973.m0\"},{\"account_id\":\"01node.pool.f863973.m0\"},{\"account_id\":\"stakely_v2.pool.f863973.m0\"},{\"account_id\":\"legends.pool.f863973.m0\"},{\"account_id\":\"validator4.testnet\"},{\"account_id\":\"validator5.testnet\"},{\"account_id\":\"validator6.testnet\"},{\"account_id\":\"validator7.testnet\"},{\"account_id\":\"validator8.testnet\"},{\"account_id\":\"ni.pool.f863973.m0\"},{\"account_id\":\"syn.pool.f863973.m0\"},{\"account_id\":\"ts.pool.f863973.m0\"},{\"account_id\":\"lunanova2.pool.f863973.m0\"},{\"account_id\":\"validator9.testnet\"},{\"account_id\":\"validator10.testnet\"}],\"version\":{\"build\":\"2.15.0-rc.1\",\"commit\":\"e51199ed00b4a916e02cac7f54d062cffb2a62b7\",\"rustc_version\":\"1.95.0\",\"version\":\"2.15.0-rc.1\"}},\"id\":\"nep641\"}"
+    },
+    {
+      "request": {
+        "method": "block",
+        "params": {
+          "finality": "final"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"author\":\"node2\",\"chunks\":[{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"93WS7jAw98d1RXVaKNSDDfMzWzgZCAWNar8phF7UNgjM\",\"congestion_info\":{\"allowed_shard\":4,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"AupyhPyoJ2PFyr6thWdysGLKgrExM6b5umrxY4c6GA3f\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":10,\"signature\":\"ed25519:4FXeXtSj5M7FyTLu3L8LkHLWCuyEA1Xo9BMrhzSjHxaMRwtBukXyenT2r3VHmbfhKNawM68aoywi2AfJNPE1ZVTT\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"45GjRTYRs8m1FL7tYyBxSp82uW7MTkAwTJoRnwmtiC17\",\"congestion_info\":{\"allowed_shard\":5,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"E4wkUoxbzYx5f3Lv3rJ9ymKAumB9rPQgmehLP9hrYoi4\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":11,\"signature\":\"ed25519:3a8Yxg3t4FkqDpmBwiSzKsiLktQRxcjXVedRfbSp6qLr2ffJF7wFfhBPVuNB8uJ4KeUzhypwL8sPDKiYurSrkwDB\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"AGB4yGDExA6bC2UBg7tXwAErLfCnitMLqQAXerZeCr4K\",\"congestion_info\":{\"allowed_shard\":10,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"8C2Jh5Vuvxt8CkurGEEneRnUxJMnsTmYbgyteC8ZGnGU\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":1,\"signature\":\"ed25519:2cSs8nEmtkkTRtYTvzHizVj7yzRjqwJfedres9ZZGCxZ8DZS6kRP9Su9jHZU53EoH8crvib7s6JiRsgzC8MwhBQB\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"BXGtyj4Qg4jerosMrrfimBZEKoqeXPYgP23atnY6qhnp\",\"congestion_info\":{\"allowed_shard\":11,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"BNKKY39JXARu3Cb1h9YyT3TsZtwCRbhDx53xyr2amYxw\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":12,\"signature\":\"ed25519:3jFJipHcWYk3jjjTC3474DcZcoG44vWDHuXTB29C25xbSBKHaSYZJK7zxgnsgVWUykwLqPzFSx2VFYMHdAnCUqXz\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"226EQQfnPbHhPXie3QSAcvuKkkoSmYrKX3Pmcdhh3UwK\",\"congestion_info\":{\"allowed_shard\":1,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"6DWFxHepjdMFiVF55JDavZ759uv4L4bs8QvqFHeg3n5N\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":13,\"signature\":\"ed25519:4L4qAUwR7PL2ZdhdZeCde1wVDYKBWPPHf1Dr9a4KyTsbTJqpwBZRf6RN1FzPk6sd6mwy4yurjDChvQpQFPq9GEkW\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"ERydGzwM4LEGVT6LALr3G3x3H3GU4VGbFANiroPNBGPE\",\"congestion_info\":{\"allowed_shard\":12,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"APYh4zccEs93JCH7H2U37mpdhncwQBJ25Uvg3PBSCjWk\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":9,\"signature\":\"ed25519:4yac3KCWGYxJ6qQA3WizsimBNe4WKSmnSEe62yhehP9DL9mMZRAEqfjNejJ1Cd3DwpWpiPu4Ws9MUwZu4acJYmUz\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"9beNzUhoMRrRCdUiL1LZnsHZXdoChnGnAUgwzHYQGCmP\",\"congestion_info\":{\"allowed_shard\":13,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"3ZqtWnJNNoEL5NYBVx8d4h2HG4Ru3VKbnY2KX3tqfogF\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":6,\"signature\":\"ed25519:5Y3Xe6f5shhcXbtBpnfKKqA3vuWnsJYTYzBwH5jZrPD9g6ssYaDy9p95QgEBTmtiU9AbWFVkCtFLHNRwKzk2aJrw\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"8sCyPJxRQAdPZwAs27PJQ7oWkJZuRK8xfCoa2qxWjMrH\",\"congestion_info\":{\"allowed_shard\":9,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"HjM8R36PUqViF8hvyiptzE2bGjrbcsjTMS1DZE71YnQg\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":7,\"signature\":\"ed25519:2PJf1uJWgZCQGAnH51UnDLq5XFye1M7y8g2knqjWtubheFwiLrgqLDthrzSQEh6At4PBpo3SppGNwjmGiYFnvSo5\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"320047770214000000000\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"EtcgbHuCyf6gV99qQnqouDtVNb1TKtTz9V3hLG1bd6pj\",\"congestion_info\":{\"allowed_shard\":6,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":187,\"encoded_merkle_root\":\"9zC4Ytm3yk4zMiyPTsjseouBPJcLSzv6wx7HZKCWyVTK\",\"gas_limit\":1000000000000000,\"gas_used\":3423660264640,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"AQo6Vtk2NFpprdabredNn77Vm7Rm3LHDHb8zniBNqN1x\",\"outgoing_receipts_root\":\"8BuStdtLSWhaqfKd6e4qWUwigYX1PaTc6YFMjhJNmUWe\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"CYoP21V2LFotPwmwHFAJ2bffAfAcqKiwb9BNJGWsycPj\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":4,\"signature\":\"ed25519:337gMemPGuhQztnA5kePbYBvChfs4b1SFriKWhJXL9DkXwNntJYoKmu4B3PeFWaidscQVTntmQbRe4MaujN5N7EF\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"22318256250000000000\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"as9P4bYKpkJzWGD4LJxJMmidcBa7ytTair3h9hoNa2C\",\"congestion_info\":{\"allowed_shard\":7,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":185,\"encoded_merkle_root\":\"BQRWybWY1sz7AqedzFBRFk8tZMqAkzkWbvo9y5fNhZY5\",\"gas_limit\":1000000000000000,\"gas_used\":446365125000,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"5BD3gUYM3s5YEJwr2K9ZKcrYM41CBRsoSDf1UZnnAvG8\",\"outgoing_receipts_root\":\"BFGQy1JDDNP7HSwP7i7nJ3ZxpEAmkVupBRR2yA9nAA9M\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"7u4F8X4ARejZiESj6eSrskW8MnQWNDfPoJVk7NQsgL1X\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":5,\"signature\":\"ed25519:2HwHChSqBL3X8Eojwz4HZtcMzVzeAgMVJCCRiY7FkZ7SxSGYnhdag9soKTnfN3gVrvnCFsA5gYSW3yufq1UFqHRV\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"}],\"header\":{\"approvals\":[\"ed25519:xP4KSaU4AgCr9X6s6x329tbJWYUjymurHLd6VvpARcDiqWmes2rVdg3HsPKDuP7X2kUpviY5NEijYTVBPai5wK5\",null,\"ed25519:3ncrdFmRFDrBop7TN6n3oEGcLmfHCGqwHVuCrLYkpjgiaFiqzHbGQWwhzF4znaoH9rGUncujb7weNQeKZMQywxcA\",\"ed25519:3q9Wz1GGffFU3dW7k1RB4FpLXFSyBmEjZnkmKKyYd579F3hCcHSHYPVxtDkKPKCKg2FEH9qHKQP51qPfoofBLUBc\",\"ed25519:24Mpw1a6SzMcfVWayReXHQdmSRRbbU6jtxRFN2fJNtr4qMXyjaj1uhHhrvyf9mdSYiBsd3PMtUyESzH72zrjxDtw\",\"ed25519:AGQnCpNpg8VdDa7gtfwcpvCBkTFtjBaSVQdnaNkVQvfwUHzSD5NaZ2Jg87fw18pHxYaAGFNW2HJEw3XegU1RMiK\",null,\"ed25519:gRHepjEzxZ2HB2oafu7dVEXnfVQQax5F4sgfs1WRedSgNTU1SFbKwsP6i7kknhKxofDGuit6W3yTkDNaHPzHqJa\",\"ed25519:5j6wmmST9g8fvmbwA8dPDnrus2FqQ3cXkEo4pMbui9NYHd91KStPerXf4w7arEfdUWvB8HqMKQwY46UwVxkaX69Y\",\"ed25519:25thqN2MJcQsaVmVxdCer8nkYyapBj1ezGCANKFj95tg9d8bHbayTGdFMkpaeEPsmuM89HEQ1LkcLuHqyGmWQRv6\",\"ed25519:BNPv79Uo6aTBvB4fqD7CbV7afLYnZAibTzdYTQmjj3aLGNAj85LNJXVpR8n8eBei79VB3dfGvH2EEhooaDFte1x\",\"ed25519:2T4taxM17vvTFtvwtcr243xrjEVDNR8SPKV3R3uTroKmvFUAfbnHPtbthsAtUSa4ohiV3UfQUYT35wRyPxDfheNq\",\"ed25519:2WqgZ27AcXY6QYiqCvuYKnwj3XfdrmdhZ1mwtrdgGyiRdCLeaK2AWNQLdRJkC5cpZDdGZM2Qfn5BjrEm49EQz95G\",null,\"ed25519:5iaJzk3FDEKyEfgQGGA2eRXmNiadB4z5bHgtanJA6EgUF5nYnLqfkvns2ZjUkgtus5toWDxhghGfxpCQAkcjP5QE\",\"ed25519:2gBeXg6hHLUen6nXZZrxkebhDxUY23qwbaiLAJrrMZGR4Xvk7WGNVwvxc4d3vyWi4HkR4H8BkhzxTh3Jig7pUtay\",\"ed25519:4Ja9YDsAD5w8Cdj8M6MdBEw1hef7h9pQ4a2Sxw2obc25WhAjru3ai9bhqx4omTMj3ReyvRTT6ZNsqi9JXkRhnniX\",\"ed25519:5Ka4UmBuy66gZJnCfvmWKgMKJARbz8odWQ9TjrkyLmwKZ7RxRDt2qg7fN6icEKoRMJrVGTQD3V77Qx2VejiQ1xw5\",\"ed25519:4bDNt5peNYgkZ4s91x7GmZC7jUC4sQpT7QKnnYnmohfdu4R14BNqgrbSfumnTsZn7H7nQCtxkD2Jt6vr7qoYdZhg\",\"ed25519:3UKi1DtW9YPj8ez1nBnQnEXMmpnpnuLAx5MHpZXELQR4qUMqw45vfGQo7wzakhQm1GDESXt9HiVaTq4uBCvQj3J9\"],\"block_body_hash\":\"9D7R5d2Dm6q8giisq6yYTHgx2SDcKZNUZh6wvZvMYrzv\",\"block_merkle_root\":\"9wxrfxyfksUayHU9J2SstSwxGUXAadGb3R1rWBivEfvK\",\"block_ordinal\":234828666,\"challenges_result\":[],\"challenges_root\":\"11111111111111111111111111111111\",\"chunk_endorsements\":[[255,255,3],[255,255,3],[255,255],[255,255,15],[255,255,7],[255,255,1],[255,255,3],[255,255,3],[255,255],[255,255,1]],\"chunk_headers_root\":\"31nTYVocWF33pzqg7jCQTKXjXnoJNSNocc3kdpud1VkJ\",\"chunk_mask\":[true,true,true,true,true,true,true,true,true,true],\"chunk_receipts_root\":\"HM4TLCuyEuBsEV5pn8tbgxSRmwV5RnC3RUnfLfevbQVR\",\"chunk_tx_root\":\"GqkgLbvmkkTGmhxoZqUugTNAzHJyKrkue7mCG2o6JPEA\",\"chunks_included\":10,\"epoch_id\":\"CjYvbymqqn5rkJXuosmpRHh2fqZGwjzUwWoyVihmUpNU\",\"epoch_sync_data_hash\":null,\"gas_price\":\"100000000\",\"hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"height\":282839089,\"last_ds_final_block\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"last_final_block\":\"AYCXCVE8rdccr89TYLu8mcH7a74vYfSAEyZMZv3pb99g\",\"latest_protocol_version\":89,\"next_bp_hash\":\"6PhE3S3pfXhXbw4gwffNZowexNGjHMef6P5xasxi1FbH\",\"next_epoch_id\":\"9yqmoGwYyzDv2EaTwBco6Ud6hadwzLraWknMsHfSJSBT\",\"outcome_root\":\"5Y11qAk77UYzq3q69Nd9pGA8p8fHDEDJftRvhk2AjRWf\",\"prev_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_height\":282839088,\"prev_state_root\":\"99gjz5oUuqyVVbWT1zPEzp6foj41jxEPJSvSd2sRyi16\",\"random_value\":\"8ybXiFVNJtnEq1JMEhWfqMZSnirTCRfCjs4AVeqoD7eC\",\"rent_paid\":\"0\",\"shard_split\":null,\"signature\":\"ed25519:32u4Jm1g3SoshZqCsFySwRezuGJoAgLXLMNkRvGkFYA9Y68sv5oTnNJQVdYoKQ26kbPGQkrio7ZwJcqKBoanwz8K\",\"timestamp\":1797678163446741114,\"timestamp_nanosec\":\"1797678163446741114\",\"total_supply\":\"2686759469297865971600594614492163\",\"validator_proposals\":[],\"validator_reward\":\"0\"}},\"id\":\"nep641\"}"
+    },
+    {
+      "request": {
+        "method": "block",
+        "params": {
+          "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"author\":\"node2\",\"chunks\":[{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"93WS7jAw98d1RXVaKNSDDfMzWzgZCAWNar8phF7UNgjM\",\"congestion_info\":{\"allowed_shard\":4,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"AupyhPyoJ2PFyr6thWdysGLKgrExM6b5umrxY4c6GA3f\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":10,\"signature\":\"ed25519:4FXeXtSj5M7FyTLu3L8LkHLWCuyEA1Xo9BMrhzSjHxaMRwtBukXyenT2r3VHmbfhKNawM68aoywi2AfJNPE1ZVTT\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"45GjRTYRs8m1FL7tYyBxSp82uW7MTkAwTJoRnwmtiC17\",\"congestion_info\":{\"allowed_shard\":5,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"E4wkUoxbzYx5f3Lv3rJ9ymKAumB9rPQgmehLP9hrYoi4\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":11,\"signature\":\"ed25519:3a8Yxg3t4FkqDpmBwiSzKsiLktQRxcjXVedRfbSp6qLr2ffJF7wFfhBPVuNB8uJ4KeUzhypwL8sPDKiYurSrkwDB\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"AGB4yGDExA6bC2UBg7tXwAErLfCnitMLqQAXerZeCr4K\",\"congestion_info\":{\"allowed_shard\":10,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"8C2Jh5Vuvxt8CkurGEEneRnUxJMnsTmYbgyteC8ZGnGU\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":1,\"signature\":\"ed25519:2cSs8nEmtkkTRtYTvzHizVj7yzRjqwJfedres9ZZGCxZ8DZS6kRP9Su9jHZU53EoH8crvib7s6JiRsgzC8MwhBQB\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"BXGtyj4Qg4jerosMrrfimBZEKoqeXPYgP23atnY6qhnp\",\"congestion_info\":{\"allowed_shard\":11,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"BNKKY39JXARu3Cb1h9YyT3TsZtwCRbhDx53xyr2amYxw\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":12,\"signature\":\"ed25519:3jFJipHcWYk3jjjTC3474DcZcoG44vWDHuXTB29C25xbSBKHaSYZJK7zxgnsgVWUykwLqPzFSx2VFYMHdAnCUqXz\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"226EQQfnPbHhPXie3QSAcvuKkkoSmYrKX3Pmcdhh3UwK\",\"congestion_info\":{\"allowed_shard\":1,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"6DWFxHepjdMFiVF55JDavZ759uv4L4bs8QvqFHeg3n5N\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":13,\"signature\":\"ed25519:4L4qAUwR7PL2ZdhdZeCde1wVDYKBWPPHf1Dr9a4KyTsbTJqpwBZRf6RN1FzPk6sd6mwy4yurjDChvQpQFPq9GEkW\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"ERydGzwM4LEGVT6LALr3G3x3H3GU4VGbFANiroPNBGPE\",\"congestion_info\":{\"allowed_shard\":12,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"APYh4zccEs93JCH7H2U37mpdhncwQBJ25Uvg3PBSCjWk\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":9,\"signature\":\"ed25519:4yac3KCWGYxJ6qQA3WizsimBNe4WKSmnSEe62yhehP9DL9mMZRAEqfjNejJ1Cd3DwpWpiPu4Ws9MUwZu4acJYmUz\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"9beNzUhoMRrRCdUiL1LZnsHZXdoChnGnAUgwzHYQGCmP\",\"congestion_info\":{\"allowed_shard\":13,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"3ZqtWnJNNoEL5NYBVx8d4h2HG4Ru3VKbnY2KX3tqfogF\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":6,\"signature\":\"ed25519:5Y3Xe6f5shhcXbtBpnfKKqA3vuWnsJYTYzBwH5jZrPD9g6ssYaDy9p95QgEBTmtiU9AbWFVkCtFLHNRwKzk2aJrw\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"8sCyPJxRQAdPZwAs27PJQ7oWkJZuRK8xfCoa2qxWjMrH\",\"congestion_info\":{\"allowed_shard\":9,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"HjM8R36PUqViF8hvyiptzE2bGjrbcsjTMS1DZE71YnQg\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":7,\"signature\":\"ed25519:2PJf1uJWgZCQGAnH51UnDLq5XFye1M7y8g2knqjWtubheFwiLrgqLDthrzSQEh6At4PBpo3SppGNwjmGiYFnvSo5\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"320047770214000000000\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"EtcgbHuCyf6gV99qQnqouDtVNb1TKtTz9V3hLG1bd6pj\",\"congestion_info\":{\"allowed_shard\":6,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":187,\"encoded_merkle_root\":\"9zC4Ytm3yk4zMiyPTsjseouBPJcLSzv6wx7HZKCWyVTK\",\"gas_limit\":1000000000000000,\"gas_used\":3423660264640,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"AQo6Vtk2NFpprdabredNn77Vm7Rm3LHDHb8zniBNqN1x\",\"outgoing_receipts_root\":\"8BuStdtLSWhaqfKd6e4qWUwigYX1PaTc6YFMjhJNmUWe\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"CYoP21V2LFotPwmwHFAJ2bffAfAcqKiwb9BNJGWsycPj\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":4,\"signature\":\"ed25519:337gMemPGuhQztnA5kePbYBvChfs4b1SFriKWhJXL9DkXwNntJYoKmu4B3PeFWaidscQVTntmQbRe4MaujN5N7EF\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"22318256250000000000\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"as9P4bYKpkJzWGD4LJxJMmidcBa7ytTair3h9hoNa2C\",\"congestion_info\":{\"allowed_shard\":7,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":185,\"encoded_merkle_root\":\"BQRWybWY1sz7AqedzFBRFk8tZMqAkzkWbvo9y5fNhZY5\",\"gas_limit\":1000000000000000,\"gas_used\":446365125000,\"height_created\":282839089,\"height_included\":282839089,\"outcome_root\":\"5BD3gUYM3s5YEJwr2K9ZKcrYM41CBRsoSDf1UZnnAvG8\",\"outgoing_receipts_root\":\"BFGQy1JDDNP7HSwP7i7nJ3ZxpEAmkVupBRR2yA9nAA9M\",\"prev_block_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_state_root\":\"7u4F8X4ARejZiESj6eSrskW8MnQWNDfPoJVk7NQsgL1X\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":5,\"signature\":\"ed25519:2HwHChSqBL3X8Eojwz4HZtcMzVzeAgMVJCCRiY7FkZ7SxSGYnhdag9soKTnfN3gVrvnCFsA5gYSW3yufq1UFqHRV\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"}],\"header\":{\"approvals\":[\"ed25519:xP4KSaU4AgCr9X6s6x329tbJWYUjymurHLd6VvpARcDiqWmes2rVdg3HsPKDuP7X2kUpviY5NEijYTVBPai5wK5\",null,\"ed25519:3ncrdFmRFDrBop7TN6n3oEGcLmfHCGqwHVuCrLYkpjgiaFiqzHbGQWwhzF4znaoH9rGUncujb7weNQeKZMQywxcA\",\"ed25519:3q9Wz1GGffFU3dW7k1RB4FpLXFSyBmEjZnkmKKyYd579F3hCcHSHYPVxtDkKPKCKg2FEH9qHKQP51qPfoofBLUBc\",\"ed25519:24Mpw1a6SzMcfVWayReXHQdmSRRbbU6jtxRFN2fJNtr4qMXyjaj1uhHhrvyf9mdSYiBsd3PMtUyESzH72zrjxDtw\",\"ed25519:AGQnCpNpg8VdDa7gtfwcpvCBkTFtjBaSVQdnaNkVQvfwUHzSD5NaZ2Jg87fw18pHxYaAGFNW2HJEw3XegU1RMiK\",null,\"ed25519:gRHepjEzxZ2HB2oafu7dVEXnfVQQax5F4sgfs1WRedSgNTU1SFbKwsP6i7kknhKxofDGuit6W3yTkDNaHPzHqJa\",\"ed25519:5j6wmmST9g8fvmbwA8dPDnrus2FqQ3cXkEo4pMbui9NYHd91KStPerXf4w7arEfdUWvB8HqMKQwY46UwVxkaX69Y\",\"ed25519:25thqN2MJcQsaVmVxdCer8nkYyapBj1ezGCANKFj95tg9d8bHbayTGdFMkpaeEPsmuM89HEQ1LkcLuHqyGmWQRv6\",\"ed25519:BNPv79Uo6aTBvB4fqD7CbV7afLYnZAibTzdYTQmjj3aLGNAj85LNJXVpR8n8eBei79VB3dfGvH2EEhooaDFte1x\",\"ed25519:2T4taxM17vvTFtvwtcr243xrjEVDNR8SPKV3R3uTroKmvFUAfbnHPtbthsAtUSa4ohiV3UfQUYT35wRyPxDfheNq\",\"ed25519:2WqgZ27AcXY6QYiqCvuYKnwj3XfdrmdhZ1mwtrdgGyiRdCLeaK2AWNQLdRJkC5cpZDdGZM2Qfn5BjrEm49EQz95G\",null,\"ed25519:5iaJzk3FDEKyEfgQGGA2eRXmNiadB4z5bHgtanJA6EgUF5nYnLqfkvns2ZjUkgtus5toWDxhghGfxpCQAkcjP5QE\",\"ed25519:2gBeXg6hHLUen6nXZZrxkebhDxUY23qwbaiLAJrrMZGR4Xvk7WGNVwvxc4d3vyWi4HkR4H8BkhzxTh3Jig7pUtay\",\"ed25519:4Ja9YDsAD5w8Cdj8M6MdBEw1hef7h9pQ4a2Sxw2obc25WhAjru3ai9bhqx4omTMj3ReyvRTT6ZNsqi9JXkRhnniX\",\"ed25519:5Ka4UmBuy66gZJnCfvmWKgMKJARbz8odWQ9TjrkyLmwKZ7RxRDt2qg7fN6icEKoRMJrVGTQD3V77Qx2VejiQ1xw5\",\"ed25519:4bDNt5peNYgkZ4s91x7GmZC7jUC4sQpT7QKnnYnmohfdu4R14BNqgrbSfumnTsZn7H7nQCtxkD2Jt6vr7qoYdZhg\",\"ed25519:3UKi1DtW9YPj8ez1nBnQnEXMmpnpnuLAx5MHpZXELQR4qUMqw45vfGQo7wzakhQm1GDESXt9HiVaTq4uBCvQj3J9\"],\"block_body_hash\":\"9D7R5d2Dm6q8giisq6yYTHgx2SDcKZNUZh6wvZvMYrzv\",\"block_merkle_root\":\"9wxrfxyfksUayHU9J2SstSwxGUXAadGb3R1rWBivEfvK\",\"block_ordinal\":234828666,\"challenges_result\":[],\"challenges_root\":\"11111111111111111111111111111111\",\"chunk_endorsements\":[[255,255,3],[255,255,3],[255,255],[255,255,15],[255,255,7],[255,255,1],[255,255,3],[255,255,3],[255,255],[255,255,1]],\"chunk_headers_root\":\"31nTYVocWF33pzqg7jCQTKXjXnoJNSNocc3kdpud1VkJ\",\"chunk_mask\":[true,true,true,true,true,true,true,true,true,true],\"chunk_receipts_root\":\"HM4TLCuyEuBsEV5pn8tbgxSRmwV5RnC3RUnfLfevbQVR\",\"chunk_tx_root\":\"GqkgLbvmkkTGmhxoZqUugTNAzHJyKrkue7mCG2o6JPEA\",\"chunks_included\":10,\"epoch_id\":\"CjYvbymqqn5rkJXuosmpRHh2fqZGwjzUwWoyVihmUpNU\",\"epoch_sync_data_hash\":null,\"gas_price\":\"100000000\",\"hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"height\":282839089,\"last_ds_final_block\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"last_final_block\":\"AYCXCVE8rdccr89TYLu8mcH7a74vYfSAEyZMZv3pb99g\",\"latest_protocol_version\":89,\"next_bp_hash\":\"6PhE3S3pfXhXbw4gwffNZowexNGjHMef6P5xasxi1FbH\",\"next_epoch_id\":\"9yqmoGwYyzDv2EaTwBco6Ud6hadwzLraWknMsHfSJSBT\",\"outcome_root\":\"5Y11qAk77UYzq3q69Nd9pGA8p8fHDEDJftRvhk2AjRWf\",\"prev_hash\":\"3s8pWwsSH6Mt38EqkbBCLTJoYo9zixurSFKQR5c6GBpg\",\"prev_height\":282839088,\"prev_state_root\":\"99gjz5oUuqyVVbWT1zPEzp6foj41jxEPJSvSd2sRyi16\",\"random_value\":\"8ybXiFVNJtnEq1JMEhWfqMZSnirTCRfCjs4AVeqoD7eC\",\"rent_paid\":\"0\",\"shard_split\":null,\"signature\":\"ed25519:32u4Jm1g3SoshZqCsFySwRezuGJoAgLXLMNkRvGkFYA9Y68sv5oTnNJQVdYoKQ26kbPGQkrio7ZwJcqKBoanwz8K\",\"timestamp\":1797678163446741114,\"timestamp_nanosec\":\"1797678163446741114\",\"total_supply\":\"2686759469297865971600594614492163\",\"validator_proposals\":[],\"validator_reward\":\"0\"}},\"id\":\"nep641\"}"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "full-access-key",
+      "note": "a FullAccess key on an account with no contract",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2uBnfHSWz4c9dnNg5916Zh1rtUHxCXktpH1XLDyntKcrViWVhcg83cZqkyqnwNQ4VPyrM4Ema5yxFfbr7mDwGMmC\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjJ1Qm5mSFNXejRjOWRuTmc1OTE2WmgxcnRVSHhDWGt0cEgxWExEeW50S2NyVmlXVmhjZzgzY1pxa3lxbndOUTRWUHlyTTRFbWE1eXhGZmJyN21Ed0dNbUNcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "gas-key-full-access",
+      "note": "a gas key with full access qualifies",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:3yK8vsDeGn8EvUpKysP7on4HE2vtZsAxiY8figRX4Ama\",\"signature\":\"ed25519:2K9ZikzNW6RSCz46oDBcXupeUgBnKHNfqsvLHXxQZP9Hc1FJ9Mj1iFwkyRHom3fZ9TtDEfcRsfBXy55Yn7cej8rk\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:3yK8vsDeGn8EvUpKysP7on4HE2vtZsAxiY8figRX4Ama",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"nonce\":0,\"permission\":{\"GasKeyFullAccess\":{\"balance\":\"0\",\"num_nonces\":1}}},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTozeUs4dnNEZUduOEV2VXBLeXNQN29uNEhFMnZ0WnNBeGlZOGZpZ1JYNEFtYVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjJLOVppa3pOVzZSU0N6NDZvREJjWHVwZVVnQm5LSE5mcXN2TEhYeFFaUDlIYzFGSjlNajFpRndreVJIb20zZlo5VHRERWZjUnNmQlh5NTVZbjdjZWo4cmtcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "function-call-key",
+      "note": "a function-call key does not",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:G6fNZqzfp6bNqHsmEABbTqHtV41efPnrSZJyvzLQWQ4P\",\"signature\":\"ed25519:4jRzQXH3RqLdQZjKqyoNmkwopUVHPxc9NToYPrS8VbkmRDSNhjsE6i9EiExv9fvzrMvZ3udBSF6ZGt9voejko1fB\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:G6fNZqzfp6bNqHsmEABbTqHtV41efPnrSZJyvzLQWQ4P",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"nonce\":282838891999999,\"permission\":{\"FunctionCall\":{\"allowance\":null,\"method_names\":[],\"receiver_id\":\"contract.nep641-fixtures.testnet\"}}},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTpHNmZOWnF6ZnA2Yk5xSHNtRUFCYlRxSHRWNDFlZlBuclNaSnl2ekxRV1E0UFwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjRqUnpRWEgzUnFMZFFaaktxeW9ObWt3b3BVVkhQeGM5TlRvWVByUzhWYmttUkRTTmhqc0U2aTlFaUV4djlmdnpyTXZaM3VkQlNGNlpHdDl2b2Vqa28xZkJcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "gas-key-function-call",
+      "note": "nor does a function-call gas key",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:7R1tcgcBVjKgHKd9joFSsNULx9mpZCDsCJd7KFYtsv4u\",\"signature\":\"ed25519:2CHGQ2htgP864QHrXxzN1Wqoph1d1ju2br7L2dbwmKKJ4QEVBTQxJmRz9L89MQaQpWjXiS49EDfsm8TaYeR9mMqr\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:7R1tcgcBVjKgHKd9joFSsNULx9mpZCDsCJd7KFYtsv4u",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"nonce\":0,\"permission\":{\"GasKeyFunctionCall\":{\"allowance\":null,\"balance\":\"0\",\"method_names\":[],\"num_nonces\":1,\"receiver_id\":\"contract.nep641-fixtures.testnet\"}}},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo3UjF0Y2djQlZqS2dIS2Q5am9GU3NOVUx4OW1wWkNEc0NKZDdLRll0c3Y0dVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjJDSEdRMmh0Z1A4NjRRSHJYeHpOMVdxb3BoMWQxanUyYnI3TDJkYndtS0tKNFFFVkJUUXhKbVJ6OUw4OU1RYVFwV2pYaVM0OUVEZnNtOFRhWWVSOW1NcXJcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "key-absent",
+      "note": "the account exists and never had this key",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\",\"signature\":\"ed25519:495rUFMuG2gkTTCyEo4jcihqVfg2PKPJPbaWGqUhDgMg1UHhmPcPXrP7JTgx2xbGgZNvMVkRDJyzR9JjhQ9aoLwR\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"public_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\"},\"name\":\"UNKNOWN_ACCESS_KEY\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Access key for public key ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW does not exist while viewing\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTpITmpnR0FUQVZoVlVtRW9pU1Y4elI3eGpXazZQZXhmZ0xwSEVuZ2pTZDNEV1wiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjQ5NXJVRk11RzJna1RUQ3lFbzRqY2locVZmZzJQS1BKUGJhV0dxVWhEZ01nMVVIaG1QY1BYclA3SlRneDJ4YkdnWk52TVZrUkRKeXpSOUpqaFE5YW9Md1JcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "key-before-rotation",
+      "note": "recorded before the key was deleted",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:JwVBagFaiKqDmZ5TZNxgpkjNkvvCBKCQAVSSi26v5sN\",\"signature\":\"ed25519:3M2cHKUt7gkZCyajLxjMEB6kLhcwRMaPJwhokWaJoX6qSVS5e3WCTXQ4t2y4Y4RBjuqQeP4tnuC8JoM1psqps5jr\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:JwVBagFaiKqDmZ5TZNxgpkjNkvvCBKCQAVSSi26v5sN",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"nonce\":282838885999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTpKd1ZCYWdGYWlLcURtWjVUWk54Z3Brak5rdnZDQktDUUFWU1NpMjZ2NXNOXCIsXCJzaWduYXR1cmVcIjpcImVkMjU1MTk6M00yY0hLVXQ3Z2taQ3lhakx4ak1FQjZrTGhjd1JNYVBKd2hva1dhSm9YNnFTVlM1ZTNXQ1RYUTR0Mnk0WTRSQmp1cVFlUDR0bnVDOEpvTTFwc3FwczVqclwifSJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "implicit-account",
+      "note": "does not exist, and is the one this key derives",
+      "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:5sugF7MUfX1qmGbxPSF4SjSUTifGs2tHTzBMn62cNsqj\",\"signature\":\"ed25519:4ML62sgFJZ43GBXq6gUgCwXYmXKeMakAoswEzSaC3GpJ9QUKhiACucju6Sv5XVpTXXwDr2aEZQVs7HE5kEK2uo2g\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+              "public_key": "ed25519:5sugF7MUfX1qmGbxPSF4SjSUTifGs2tHTzBMn62cNsqj",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"requested_account_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\"},\"name\":\"UNKNOWN_ACCOUNT\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Account 4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea does not exist while viewing\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIjQ4Nzk1OThiZDJkMzIzYmFkZTZhOTU2YjkyZDE1OGJmZGQ0NjEzZTRiOTI1YTI0M2UzZTllMzg1YjRiOWMzZWFcIixcInRpbWVzdGFtcFwiOlwiMjAyNi0xMi0xOVQxMTowMTo0Mi43Mzc3MTVaXCIsXCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIn0sXCJ2aWFcIjp7XCJzY2hlbWFcIjpcIm5lcDQxM1wiLFwiZXh0cmFcIjp7fX0sXCJhY2Nlc3Nfa2V5XCI6XCJlZDI1NTE5OjVzdWdGN01VZlgxcW1HYnhQU0Y0U2pTVVRpZkdzMnRIVHpCTW42MmNOc3FqXCIsXCJzaWduYXR1cmVcIjpcImVkMjU1MTk6NE1MNjJzZ0ZKWjQzR0JYcTZnVWdDd1hZbVhLZU1ha0Fvc3dFelNhQzNHcEo5UVVLaGlBQ3VjanU2U3Y1WFZwVFhYd0RyMmFFWlFWczdIRTVrRUsydW8yZ1wifSJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"requested_account_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\"},\"name\":\"UNKNOWN_ACCOUNT\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"account 4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea does not exist while viewing\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "implicit-account-of-another-key",
+      "note": "does not exist, and is derived from a different key",
+      "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\",\"signature\":\"ed25519:3mx3cz6PtPDEzfw4avD9s89wHMM7abhFALALzettcwSBjBQe4APSBJK7ufuaFraY6rjyXpU5NZwtwiLULSqjoUWM\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+              "public_key": "ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"requested_account_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\"},\"name\":\"UNKNOWN_ACCOUNT\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Account 4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea does not exist while viewing\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIjQ4Nzk1OThiZDJkMzIzYmFkZTZhOTU2YjkyZDE1OGJmZGQ0NjEzZTRiOTI1YTI0M2UzZTllMzg1YjRiOWMzZWFcIixcInRpbWVzdGFtcFwiOlwiMjAyNi0xMi0xOVQxMTowMTo0Mi43Mzc3MTVaXCIsXCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIn0sXCJ2aWFcIjp7XCJzY2hlbWFcIjpcIm5lcDQxM1wiLFwiZXh0cmFcIjp7fX0sXCJhY2Nlc3Nfa2V5XCI6XCJlZDI1NTE5OkhOamdHQVRBVmhWVW1Fb2lTVjh6Ujd4aldrNlBleGZnTHBIRW5nalNkM0RXXCIsXCJzaWduYXR1cmVcIjpcImVkMjU1MTk6M214M2N6NlB0UERFemZ3NGF2RDlzODl3SE1NN2FiaEZBTEFMemV0dGN3U0JqQlFlNEFQU0JKSzd1ZnVhRnJhWTZyanlYcFU1Tlp3dHdpTFVMU3Fqb1VXTVwifSJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"requested_account_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\"},\"name\":\"UNKNOWN_ACCOUNT\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"account 4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea does not exist while viewing\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "account-not-found",
+      "note": "a named account that does not exist",
+      "account_id": "missing.nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"missing.nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:ymy2whes2yghKZpZ6FPpuhw3X5aCMxs2pKY34uGQvWyBAR3F5zEsHJ9jxhUCJp6M8KrBuo9K1QTrMTSGdQbkw43\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "missing.nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"requested_account_id\":\"missing.nep641-fixtures.testnet\"},\"name\":\"UNKNOWN_ACCOUNT\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Account missing.nep641-fixtures.testnet does not exist while viewing\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "missing.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm1pc3NpbmcubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcInRpbWVzdGFtcFwiOlwiMjAyNi0xMi0xOVQxMTowMTo0Mi43Mzc3MTVaXCIsXCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIn0sXCJ2aWFcIjp7XCJzY2hlbWFcIjpcIm5lcDQxM1wiLFwiZXh0cmFcIjp7fX0sXCJhY2Nlc3Nfa2V5XCI6XCJlZDI1NTE5OjhGdnVQUWFoaFJwRGhiMnlubXFMV3Zxd1ppN0NVa1NuYzFNVzdxZWo4SmM1XCIsXCJzaWduYXR1cmVcIjpcImVkMjU1MTk6eW15MndoZXMyeWdoS1pwWjZGUHB1aHczWDVhQ014czJwS1kzNHVHUXZXeUJBUjNGNXpFc0hKOWp4aFVDSnA2TThLckJ1bzlLMVFUck1UU0dkUWJrdzQzXCJ9In0=",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"requested_account_id\":\"missing.nep641-fixtures.testnet\"},\"name\":\"UNKNOWN_ACCOUNT\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"account missing.nep641-fixtures.testnet does not exist while viewing\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "signer-id-mismatch",
+      "note": "a valid blob, presented for another account",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2uBnfHSWz4c9dnNg5916Zh1rtUHxCXktpH1XLDyntKcrViWVhcg83cZqkyqnwNQ4VPyrM4Ema5yxFfbr7mDwGMmC\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjJ1Qm5mSFNXejRjOWRuTmc1OTE2WmgxcnRVSHhDWGt0cEgxWExEeW50S2NyVmlXVmhjZzgzY1pxa3lxbndOUTRWUHlyTTRFbWE1eXhGZmJyN21Ed0dNbUNcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"ExecutionError\":\"Smart contract panicked: unknown command \\\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"timestamp\\\":\\\"2026-12-19T11:01:42.737715Z\\\",\\\"payload\\\":\\\"Hello,\\\"\\nnothing authorized\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: ExecutionError(\\\"Smart contract panicked: unknown command \\\\\\\"{\\\\\\\"msg\\\\\\\":{\\\\\\\"chain_id\\\\\\\":\\\\\\\"testnet\\\\\\\",\\\\\\\"signer_id\\\\\\\":\\\\\\\"nep641-fixtures.testnet\\\\\\\",\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-12-19T11:01:42.737715Z\\\\\\\",\\\\\\\"payload\\\\\\\":\\\\\\\"Hello,\\\\\\\"\\\\nnothing authorized\\\")\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "chain-id-mismatch",
+      "note": "signed for mainnet",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:4ypKGv6woURxy2SYgmtnfLHArWcrkDkcds2RY8R61qCSW7UNWg2aEo9BKAg7PvjXQfiGXtKNcSiJ3DBW7Mp4Et2J\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJtYWlubmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjR5cEtHdjZ3b1VSeHkyU1lnbXRuZkxIQXJXY3JrRGtjZHMyUlk4UjYxcUNTVzdVTldnMmFFbzlCS0FnN1B2alhRZmlHWHRLTmNTaUozREJXN01wNEV0MkpcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "path-mismatch",
+      "note": "signed as a sub-authorization",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"path\":[\"contract.nep641-fixtures.testnet\"],\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:HrQW6nFgLhoha7ztAbtP7m3ByCwAUfLHzYeTU7dEXjFyfjfgQ8X77JzZJg5MhRQJumdD8ZSsjQBXhcrcebPQFPb\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJwYXRoXCI6W1wiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIl0sXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OkhyUVc2bkZnTGhvaGE3enRBYnRQN20zQnlDd0FVZkxIelllVFU3ZEVYakZ5ZmpmZ1E4WDc3SnpaSmc1TWhSUUp1bWREOFpTc2pRQlhoY3JjZWJQUUZQYlwifSJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "timestamp-in-future",
+      "note": "signed ten years from now",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2036-12-16T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:3pTfgGv26pQgnFtBkzu92TjoBBDhd6VmWVWV9ibUgJyQKN9HLutcsqftWFnBf7v2iaPV5xwjXpNe1vHN8uma3m7b\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMzYtMTItMTZUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjNwVGZnR3YyNnBRZ25GdEJrenU5MlRqb0JCRGhkNlZtV1ZXVjlpYlVnSnlRS045SEx1dGNzcWZ0V0ZuQmY3djJpYVBWNXh3alhwTmUxdkhOOHVtYTNtN2JcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "invalid-signature",
+      "note": "the payload was changed after signing",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Goodbye, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2uBnfHSWz4c9dnNg5916Zh1rtUHxCXktpH1XLDyntKcrViWVhcg83cZqkyqnwNQ4VPyrM4Ema5yxFfbr7mDwGMmC\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiR29vZGJ5ZSwgTmVhciFcIn0sXCJ2aWFcIjp7XCJzY2hlbWFcIjpcIm5lcDQxM1wiLFwiZXh0cmFcIjp7fX0sXCJhY2Nlc3Nfa2V5XCI6XCJlZDI1NTE5OjhGdnVQUWFoaFJwRGhiMnlubXFMV3Zxd1ppN0NVa1NuYzFNVzdxZWo4SmM1XCIsXCJzaWduYXR1cmVcIjpcImVkMjU1MTk6MnVCbmZIU1d6NGM5ZG5OZzU5MTZaaDFydFVIeENYa3RwSDFYTER5bnRLY3JWaVdWaGNnODNjWnFreXFud05RNFZQeXJNNEVtYTV5eEZmYnI3bUR3R01tQ1wifSJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "no-contract",
+      "note": "the account has no contract",
+      "account_id": "nep641-fixtures.testnet",
+      "authorization": "leaf x",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6ImxlYWYgeCJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "no-account",
+      "note": "the account does not exist",
+      "account_id": "missing.nep641-fixtures.testnet",
+      "authorization": "leaf x",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "missing.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6ImxlYWYgeCJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"requested_account_id\":\"missing.nep641-fixtures.testnet\"},\"name\":\"UNKNOWN_ACCOUNT\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"account missing.nep641-fixtures.testnet does not exist while viewing\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "no-method",
+      "note": "the contract has no w_resolve_auth",
+      "account_id": "wrap.testnet",
+      "authorization": "leaf x",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "wrap.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6ImxlYWYgeCJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"MethodResolveError\":\"MethodNotFound\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: MethodResolveError(MethodNotFound)\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "contract-leaf",
+      "note": "the contract authorizes the payload",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "leaf Hello, \"Near\"!\n👋",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6ImxlYWYgSGVsbG8sIFwiTmVhclwiIVxu8J+RiyJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,92,34,78,101,97,114,92,34,33,92,110,240,159,145,139,34,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "contract-pending",
+      "note": "it asks for a sub-authorization",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "pending Hello, Near!",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InBlbmRpbmcgSGVsbG8sIE5lYXIhIn0=",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,108,101,97,102,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "contract-panic",
+      "note": "it panics, with quotes and a line break",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "reject",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJlamVjdCJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"ExecutionError\":\"Smart contract panicked: unknown command \\\"reject\\\"\\nnothing authorized\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: ExecutionError(\\\"Smart contract panicked: unknown command \\\\\\\"reject\\\\\\\"\\\\nnothing authorized\\\")\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "contract-malformed",
+      "note": "it returns something else",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "malformed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6Im1hbGZvcm1lZCJ9",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"logs\":[],\"result\":[123,34,97,117,116,104,111,114,105,122,101,100,34,58,116,114,117,101,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "contract-out-of-gas",
+      "note": "it never finishes",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "burn",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6ImJ1cm4ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"ExecutionError\":\"Exceeded the maximum amount of gas allowed to burn per contract.\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: ExecutionError(\\\"Exceeded the maximum amount of gas allowed to burn per contract.\\\")\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "contract-trap",
+      "note": "it executes an illegal instruction",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "trap",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InRyYXAifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"ExecutionError\":\"WebAssembly trap: An `unreachable` opcode was executed.\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: ExecutionError(\\\"WebAssembly trap: An `unreachable` opcode was executed.\\\")\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "key-over-contract",
+      "note": "the key is good and the contract panics",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"contract.nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2SsZDd5MbcnSWEH1woBJUiFkgqb3CsPujh4s9iouzPkfkvPFnXtsRxcpHbrjQWi1Ed7qPG2oPfvwiBiv5FDwodQs\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"nonce\":282838913999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjJTc1pEZDVNYmNuU1dFSDF3b0JKVWlGa2dxYjNDc1B1amg0czlpb3V6UGtma3ZQRm5YdHNSeGNwSGJyalFXaTFFZDdxUEcyb1BmdndpQml2NUZEd29kUXNcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"ExecutionError\":\"Smart contract panicked: unknown command \\\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"contract.nep641-fixtures.testnet\\\",\\\"timestamp\\\":\\\"2026-12-19T11:01:42.737715Z\\\",\\\"payload\\\":\\\"Hello,\\\"\\nnothing authorized\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: ExecutionError(\\\"Smart contract panicked: unknown command \\\\\\\"{\\\\\\\"msg\\\\\\\":{\\\\\\\"chain_id\\\\\\\":\\\\\\\"testnet\\\\\\\",\\\\\\\"signer_id\\\\\\\":\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\",\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-12-19T11:01:42.737715Z\\\\\\\",\\\\\\\"payload\\\\\\\":\\\\\\\"Hello,\\\\\\\"\\\\nnothing authorized\\\")\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "both-fail",
+      "note": "the key is absent and the contract panics",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"contract.nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\",\"signature\":\"ed25519:2susR4kvcooPGAqzi5QDFccchPtvxWoU5L5F7SMA81EYrhCjMZQWrzsaG5EjByj6civ2Jyfj6EL6Wtp72FT5KFWv\"}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "public_key": "ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"public_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\"},\"name\":\"UNKNOWN_ACCESS_KEY\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Access key for public key ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW does not exist while viewing\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJ0aW1lc3RhbXBcIjpcIjIwMjYtMTItMTlUMTE6MDE6NDIuNzM3NzE1WlwiLFwicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTpITmpnR0FUQVZoVlVtRW9pU1Y4elI3eGpXazZQZXhmZ0xwSEVuZ2pTZDNEV1wiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjJzdXNSNGt2Y29vUEdBcXppNVFERmNjY2hQdHZ4V29VNUw1RjdTTUE4MUVZcmhDak1aUVdyenNhRzVFakJ5ajZjaXYySnlmajZFTDZXdHA3MkZUNUtGV3ZcIn0ifQ==",
+              "block_id": "DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"DU9ZNFx9yfUGHRepeJNddexktFLvcGHAzDGyeEwkb97i\",\"block_height\":282839089,\"vm_error\":{\"ExecutionError\":\"Smart contract panicked: unknown command \\\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"contract.nep641-fixtures.testnet\\\",\\\"timestamp\\\":\\\"2026-12-19T11:01:42.737715Z\\\",\\\"payload\\\":\\\"Hello,\\\"\\nnothing authorized\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: ExecutionError(\\\"Smart contract panicked: unknown command \\\\\\\"{\\\\\\\"msg\\\\\\\":{\\\\\\\"chain_id\\\\\\\":\\\\\\\"testnet\\\\\\\",\\\\\\\"signer_id\\\\\\\":\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\",\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-12-19T11:01:42.737715Z\\\\\\\",\\\\\\\"payload\\\\\\\":\\\\\\\"Hello,\\\\\\\"\\\\nnothing authorized\\\")\"},\"id\":\"nep641\"}"
+        }
+      ]
+    }
+  ]
+}

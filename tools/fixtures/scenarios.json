@@ -1,0 +1,158 @@
+[
+  {
+    "name": "full-access-key",
+    "note": "a FullAccess key on an account with no contract",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2uBnfHSWz4c9dnNg5916Zh1rtUHxCXktpH1XLDyntKcrViWVhcg83cZqkyqnwNQ4VPyrM4Ema5yxFfbr7mDwGMmC\"}"
+  },
+  {
+    "name": "gas-key-full-access",
+    "note": "a gas key with full access qualifies",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:3yK8vsDeGn8EvUpKysP7on4HE2vtZsAxiY8figRX4Ama\",\"signature\":\"ed25519:2K9ZikzNW6RSCz46oDBcXupeUgBnKHNfqsvLHXxQZP9Hc1FJ9Mj1iFwkyRHom3fZ9TtDEfcRsfBXy55Yn7cej8rk\"}"
+  },
+  {
+    "name": "function-call-key",
+    "note": "a function-call key does not",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:G6fNZqzfp6bNqHsmEABbTqHtV41efPnrSZJyvzLQWQ4P\",\"signature\":\"ed25519:4jRzQXH3RqLdQZjKqyoNmkwopUVHPxc9NToYPrS8VbkmRDSNhjsE6i9EiExv9fvzrMvZ3udBSF6ZGt9voejko1fB\"}"
+  },
+  {
+    "name": "gas-key-function-call",
+    "note": "nor does a function-call gas key",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:7R1tcgcBVjKgHKd9joFSsNULx9mpZCDsCJd7KFYtsv4u\",\"signature\":\"ed25519:2CHGQ2htgP864QHrXxzN1Wqoph1d1ju2br7L2dbwmKKJ4QEVBTQxJmRz9L89MQaQpWjXiS49EDfsm8TaYeR9mMqr\"}"
+  },
+  {
+    "name": "key-absent",
+    "note": "the account exists and never had this key",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\",\"signature\":\"ed25519:495rUFMuG2gkTTCyEo4jcihqVfg2PKPJPbaWGqUhDgMg1UHhmPcPXrP7JTgx2xbGgZNvMVkRDJyzR9JjhQ9aoLwR\"}"
+  },
+  {
+    "name": "key-before-rotation",
+    "note": "recorded before the key was deleted",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:JwVBagFaiKqDmZ5TZNxgpkjNkvvCBKCQAVSSi26v5sN\",\"signature\":\"ed25519:3M2cHKUt7gkZCyajLxjMEB6kLhcwRMaPJwhokWaJoX6qSVS5e3WCTXQ4t2y4Y4RBjuqQeP4tnuC8JoM1psqps5jr\"}"
+  },
+  {
+    "name": "key-after-rotation",
+    "note": "the same blob, recorded after",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:JwVBagFaiKqDmZ5TZNxgpkjNkvvCBKCQAVSSi26v5sN\",\"signature\":\"ed25519:3M2cHKUt7gkZCyajLxjMEB6kLhcwRMaPJwhokWaJoX6qSVS5e3WCTXQ4t2y4Y4RBjuqQeP4tnuC8JoM1psqps5jr\"}"
+  },
+  {
+    "name": "implicit-account",
+    "note": "does not exist, and is the one this key derives",
+    "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:5sugF7MUfX1qmGbxPSF4SjSUTifGs2tHTzBMn62cNsqj\",\"signature\":\"ed25519:4ML62sgFJZ43GBXq6gUgCwXYmXKeMakAoswEzSaC3GpJ9QUKhiACucju6Sv5XVpTXXwDr2aEZQVs7HE5kEK2uo2g\"}"
+  },
+  {
+    "name": "implicit-account-of-another-key",
+    "note": "does not exist, and is derived from a different key",
+    "account_id": "4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"4879598bd2d323bade6a956b92d158bfdd4613e4b925a243e3e9e385b4b9c3ea\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\",\"signature\":\"ed25519:3mx3cz6PtPDEzfw4avD9s89wHMM7abhFALALzettcwSBjBQe4APSBJK7ufuaFraY6rjyXpU5NZwtwiLULSqjoUWM\"}"
+  },
+  {
+    "name": "account-not-found",
+    "note": "a named account that does not exist",
+    "account_id": "missing.nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"missing.nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:ymy2whes2yghKZpZ6FPpuhw3X5aCMxs2pKY34uGQvWyBAR3F5zEsHJ9jxhUCJp6M8KrBuo9K1QTrMTSGdQbkw43\"}"
+  },
+  {
+    "name": "signer-id-mismatch",
+    "note": "a valid blob, presented for another account",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2uBnfHSWz4c9dnNg5916Zh1rtUHxCXktpH1XLDyntKcrViWVhcg83cZqkyqnwNQ4VPyrM4Ema5yxFfbr7mDwGMmC\"}"
+  },
+  {
+    "name": "chain-id-mismatch",
+    "note": "signed for mainnet",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"mainnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:4ypKGv6woURxy2SYgmtnfLHArWcrkDkcds2RY8R61qCSW7UNWg2aEo9BKAg7PvjXQfiGXtKNcSiJ3DBW7Mp4Et2J\"}"
+  },
+  {
+    "name": "path-mismatch",
+    "note": "signed as a sub-authorization",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"path\":[\"contract.nep641-fixtures.testnet\"],\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:HrQW6nFgLhoha7ztAbtP7m3ByCwAUfLHzYeTU7dEXjFyfjfgQ8X77JzZJg5MhRQJumdD8ZSsjQBXhcrcebPQFPb\"}"
+  },
+  {
+    "name": "timestamp-in-future",
+    "note": "signed ten years from now",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2036-12-16T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:3pTfgGv26pQgnFtBkzu92TjoBBDhd6VmWVWV9ibUgJyQKN9HLutcsqftWFnBf7v2iaPV5xwjXpNe1vHN8uma3m7b\"}"
+  },
+  {
+    "name": "invalid-signature",
+    "note": "the payload was changed after signing",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Goodbye, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2uBnfHSWz4c9dnNg5916Zh1rtUHxCXktpH1XLDyntKcrViWVhcg83cZqkyqnwNQ4VPyrM4Ema5yxFfbr7mDwGMmC\"}"
+  },
+  {
+    "name": "no-contract",
+    "note": "the account has no contract",
+    "account_id": "nep641-fixtures.testnet",
+    "authorization": "leaf x"
+  },
+  {
+    "name": "no-account",
+    "note": "the account does not exist",
+    "account_id": "missing.nep641-fixtures.testnet",
+    "authorization": "leaf x"
+  },
+  {
+    "name": "no-method",
+    "note": "the contract has no w_resolve_auth",
+    "account_id": "wrap.testnet",
+    "authorization": "leaf x"
+  },
+  {
+    "name": "contract-leaf",
+    "note": "the contract authorizes the payload",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "leaf Hello, \"Near\"!\n👋"
+  },
+  {
+    "name": "contract-pending",
+    "note": "it asks for a sub-authorization",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "pending Hello, Near!"
+  },
+  {
+    "name": "contract-panic",
+    "note": "it panics, with quotes and a line break",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "reject"
+  },
+  {
+    "name": "contract-malformed",
+    "note": "it returns something else",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "malformed"
+  },
+  {
+    "name": "contract-out-of-gas",
+    "note": "it never finishes",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "burn"
+  },
+  {
+    "name": "contract-trap",
+    "note": "it executes an illegal instruction",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "trap"
+  },
+  {
+    "name": "key-over-contract",
+    "note": "the key is good and the contract panics",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"contract.nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\",\"signature\":\"ed25519:2SsZDd5MbcnSWEH1woBJUiFkgqb3CsPujh4s9iouzPkfkvPFnXtsRxcpHbrjQWi1Ed7qPG2oPfvwiBiv5FDwodQs\"}"
+  },
+  {
+    "name": "both-fail",
+    "note": "the key is absent and the contract panics",
+    "account_id": "contract.nep641-fixtures.testnet",
+    "authorization": "{\"msg\":{\"chain_id\":\"testnet\",\"signer_id\":\"contract.nep641-fixtures.testnet\",\"timestamp\":\"2026-12-19T11:01:42.737715Z\",\"payload\":\"Hello, Near!\"},\"via\":{\"schema\":\"nep413\",\"extra\":{}},\"access_key\":\"ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW\",\"signature\":\"ed25519:2susR4kvcooPGAqzi5QDFccchPtvxWoU5L5F7SMA81EYrhCjMZQWrzsaG5EjByj6civ2Jyfj6EL6Wtp72FT5KFWv\"}"
+  }
+]

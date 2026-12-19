@@ -1,0 +1,79 @@
+{
+  "endpoint": "https://rpc.testnet.fastnear.com",
+  "recorded_at": "2026-12-19T11:03:27.884Z",
+  "errors": {
+    "unknown-block-key": {
+      "request": {
+        "method": "EXPERIMENTAL_view_access_key",
+        "params": {
+          "account_id": "nep641-fixtures.testnet",
+          "public_key": "ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW",
+          "block_id": "11111111111111111111111111111111"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_reference\":{\"block_id\":\"11111111111111111111111111111111\"}},\"name\":\"UNKNOWN_BLOCK\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Block either has never been observed on the node or has been garbage collected: BlockId(Hash(11111111111111111111111111111111))\"},\"id\":\"nep641\"}"
+    },
+    "unknown-block-call": {
+      "request": {
+        "method": "EXPERIMENTAL_call_function",
+        "params": {
+          "account_id": "wrap.testnet",
+          "method_name": "w_resolve_auth",
+          "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IngifQ==",
+          "block_id": "11111111111111111111111111111111"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_reference\":{\"block_id\":\"11111111111111111111111111111111\"}},\"name\":\"UNKNOWN_BLOCK\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Block either has never been observed on the node or has been garbage collected: BlockId(Hash(11111111111111111111111111111111))\"},\"id\":\"nep641\"}"
+    },
+    "malformed-account-id": {
+      "request": {
+        "method": "EXPERIMENTAL_call_function",
+        "params": {
+          "account_id": "Bad..Account",
+          "method_name": "w_resolve_auth",
+          "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6IngifQ==",
+          "block_id": "DwzMBTcHg85g7GiHgvM52a92CuLYSqJs5V4E2ZYR6nih"
+        }
+      },
+      "status": 400,
+      "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"REQUEST_VALIDATION_ERROR\",\"cause\":{\"name\":\"PARSE_ERROR\",\"info\":{\"error_message\":\"Failed parsing args: invalid value: \\\"Bad..Account\\\", the Account ID contains an invalid character 'B' at index 0\"}},\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Failed parsing args: invalid value: \\\"Bad..Account\\\", the Account ID contains an invalid character 'B' at index 0\"},\"id\":\"nep641\"}"
+    },
+    "unknown-rpc-method": {
+      "request": {
+        "method": "EXPERIMENTAL_no_such_method",
+        "params": {}
+      },
+      "status": 400,
+      "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"REQUEST_VALIDATION_ERROR\",\"cause\":{\"name\":\"METHOD_NOT_FOUND\",\"info\":{\"method_name\":\"EXPERIMENTAL_no_such_method\"}},\"code\":-32601,\"message\":\"Method not found\",\"data\":\"EXPERIMENTAL_no_such_method\"},\"id\":\"nep641\"}"
+    },
+    "query-key-absent": {
+      "request": {
+        "method": "query",
+        "params": {
+          "request_type": "view_access_key",
+          "account_id": "nep641-fixtures.testnet",
+          "public_key": "ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW",
+          "block_id": "DwzMBTcHg85g7GiHgvM52a92CuLYSqJs5V4E2ZYR6nih"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DwzMBTcHg85g7GiHgvM52a92CuLYSqJs5V4E2ZYR6nih\",\"block_height\":282839152,\"error\":\"access key ed25519:HNjgGATAVhVUmEoiSV8zR7xjWk6PexfgLpHEngjSd3DW does not exist while viewing\",\"logs\":[]},\"id\":\"nep641\"}"
+    },
+    "query-no-method": {
+      "request": {
+        "method": "query",
+        "params": {
+          "request_type": "call_function",
+          "account_id": "wrap.testnet",
+          "method_name": "w_resolve_auth",
+          "args_base64": "e30=",
+          "block_id": "DwzMBTcHg85g7GiHgvM52a92CuLYSqJs5V4E2ZYR6nih"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"DwzMBTcHg85g7GiHgvM52a92CuLYSqJs5V4E2ZYR6nih\",\"block_height\":282839152,\"error\":\"wasm execution failed with error: MethodResolveError(MethodNotFound)\",\"logs\":[]},\"id\":\"nep641\"}"
+    }
+  }
+}
