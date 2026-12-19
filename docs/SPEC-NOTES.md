@@ -52,6 +52,8 @@ yet exercised by code here.
 - [Account IDs are validated on the way in only](#account-ids-are-validated-on-the-way-in-only)
 - [`JSON.parse` accepts blobs serde rejects](#jsonparse-accepts-blobs-serde-rejects)
 - [The block check is skipped where it matters most](#the-block-check-is-skipped-where-it-matters-most)
+- [`JSON.parse` rounds the block timestamp](#jsonparse-rounds-the-block-timestamp)
+- [The resolver depends on `EXPERIMENTAL_*` RPC methods](#the-resolver-depends-on-experimental_-rpc-methods)
 - [Findings recorded for later stages](#findings-recorded-for-later-stages)
 - [Summary of disagreements](#summary-of-disagreements)
 
@@ -656,6 +658,69 @@ by its hash, and check every response against it, the key lookup included.
 Behaviour differs only for a response from a block other than the one requested,
 which means a buggy RPC or a race. Accepting one defeats the purpose of pinning:
 the key could be read from a state in which it had not been revoked yet.
+
+## `JSON.parse` rounds the block timestamp
+
+**Status:** verified against recorded testnet responses. Not a spec issue. A
+JavaScript hazard that can change a verdict.
+
+An authorization must not be later than the block it is resolved at
+(`nep-0641.md:352`, `resolver/access_keys.rs:72`). The obvious way to check that
+is wrong. A block header carries its timestamp twice:
+
+```json
+{ "timestamp": 1797677113777985945, "timestamp_nanosec": "1797677113777985945" }
+```
+
+The first is a JSON number of nanoseconds, about two hundred times larger than
+`Number.MAX_SAFE_INTEGER`. `JSON.parse` returns the nearest double and reports
+nothing. For the block above that is `1797677113777986048`, which is 103 ns
+**later** than the truth. Wrapping the result in `BigInt` does not help, because
+the digits are already gone.
+
+Doubles of this size are 256 apart, so the error is at most 128 ns, in either
+direction. Rounding up accepts a message signed up to that much after the block,
+which the reference rejects. Rounding down rejects one it accepts. The window is
+tiny and no honest client will hit it, but a verifier has to agree with the
+reference on every input, not on most of them.
+
+**Decision:** read `timestamp_nanosec`, the string. A block without it is an
+unusable response, not a reason to fall back to the number.
+
+This has the same root cause as
+[the `u64` finding](#a-javascript-specific-hazard-u64-and-number): a nanosecond
+timestamp is a `u64`, and a JavaScript `number` cannot hold one. That one is
+about writing the value, where this package can insist on a `bigint`. This one is
+about reading it, and the loss happens inside `JSON.parse`, before any code of
+ours runs. Typing the field as `bigint` would not catch it.
+
+## The resolver depends on `EXPERIMENTAL_*` RPC methods
+
+**Status:** verified against recorded testnet responses.
+
+The reference looks keys up with `EXPERIMENTAL_view_access_key` and calls
+contracts with `EXPERIMENTAL_call_function`, through its client
+(`near-kit-0.13.0/src/client/rpc.rs:546`, `:615`). The spec says only "view
+call" and names no method.
+
+The choice matters, because the stable `query` method answers the same questions
+without structure. Recorded at the same block:
+
+| Question | `EXPERIMENTAL_*` | `query` |
+| -------- | ---------------- | ------- |
+| an absent key | `error.cause.name: "UNKNOWN_ACCESS_KEY"` | `result.error`, a sentence |
+| a missing method | `error.cause.info.vm_error` | `result.error`, a sentence |
+
+Note that `query` reports both as a **success**, with HTTP 200 and a `result`.
+
+**Decision:** require the `EXPERIMENTAL_*` methods, with no fallback. Falling
+back would mean matching on prose, which [ERRORS](./ERRORS.md) rules out.
+
+**These names are not stable.** The prefix says so, and nearcore may rename the
+methods when it stabilises them. The symptom would be every resolution failing
+with `rpc-rejected` and the method's name as the message, from a node that
+answers `METHOD_NOT_FOUND`. An endpoint that does not offer them looks the same.
+Both names are in one file, `src/resolver/rpc.ts`.
 
 ## Findings recorded for later stages
 

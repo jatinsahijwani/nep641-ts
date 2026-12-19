@@ -8,14 +8,20 @@ commits pinned there. `resolver/` means
 `intents/crates/signatures/nep641/src/resolver/`. The reference's RPC client is
 `near-kit` 0.13.0, the version its `Cargo.lock` resolves.
 
-Everything here is **read from source**. Nothing has been exercised against a
-live node yet.
+This note was first written from source alone. It has since been checked against
+a live testnet node, and [what that changed](#what-a-live-node-changed) is
+listed below. Where a row rests on a recorded response, the recording is in
+[`test/fixtures/testnet/`](../test/fixtures/testnet). Not observed, and still
+read from source: HTTP 401 and 403, and the node's own timeout, sync and shard
+errors.
 
 ## Contents
 
 - [Three categories and a fourth state](#three-categories-and-a-fourth-state)
 - [The limit of this taxonomy](#the-limit-of-this-taxonomy)
 - [Every failure point](#every-failure-point)
+- [An error that accepts](#an-error-that-accepts)
+- [What a live node changed](#what-a-live-node-changed)
 - [What fits none of the three](#what-fits-none-of-the-three)
 - [Error precedence](#error-precedence)
 - [Do not re-serialize before hashing](#do-not-re-serialize-before-hashing)
@@ -103,8 +109,11 @@ failure that was not in the published mapping.
 
 ### Access-key attempt
 
+The caller's account ID is checked first, before any request is made.
+
 | Failure | Source | Category | Kind |
 | ------- | ------ | -------- | ---- |
+| Account ID is malformed † | no counterpart | `invalid-request` | `invalid-account-id` |
 | Blob is not an `AccessKeyAuthorization` † | `resolver/access_keys.rs:26` | none, see [precedence](#error-precedence) | not reported alone |
 | `chain_id` mismatch | `resolver/access_keys.rs:29-31` | `invalid-request` | `chain-id-mismatch` |
 | `signer_id` mismatch | `resolver/access_keys.rs:34-36` | `invalid-request` | `signer-id-mismatch` |
@@ -153,8 +162,33 @@ The published mapping promises this case as its own failure, and it can be kept
 without reading the message: the node also returns a structured
 `vm_error: { "MethodResolveError": "MethodNotFound" }`. This package classifies
 on that field. If an endpoint omits it, the failure falls back to
-`contract-rejected`. The recorded testnet fixture in stage 3 has to confirm the
-field is really there.
+`contract-rejected`.
+
+**Confirmed on testnet, with a condition.** The field is there in the answer of
+`EXPERIMENTAL_call_function`. The older `query` method has only the sentence
+`wasm execution failed with error: MethodResolveError(MethodNotFound)`, inside a
+successful result. So the resolver requires the `EXPERIMENTAL_*` methods and
+does not fall back to `query`: see
+[SPEC-NOTES](./SPEC-NOTES.md#the-resolver-depends-on-experimental_-rpc-methods).
+
+**An account without a contract is also an execution error**, with
+`vm_error: { "CompilationError": { "CodeDoesNotExist": ... } }`. `near-kit`
+turns it into `ContractNotDeployed` (`rpc.rs:415-427`). An account that does not
+exist has a cause of its own, `UNKNOWN_ACCOUNT`.
+
+**The contract's message comes from `vm_error.ExecutionError`**, not from
+`data`, which is where the reference takes it (`rpc.rs:439-449`). Both hold the
+same text, but `data` holds it as Rust debug output. A contract that panics with
+a quote and a line break gives:
+
+| Field | Text |
+| ----- | ---- |
+| `vm_error.ExecutionError` | `Smart contract panicked: unknown command "reject"`, a real line break, `nothing authorized` |
+| `data` | `Function call returned an error: ExecutionError("Smart contract panicked: unknown command \"reject\"\nnothing authorized")` |
+
+Only the first can be shown to a user untouched. Reading it is not matching on
+it: the field is chosen by its place in the response. If it is missing, `data`
+is used instead.
 
 ### Resolver checks
 
@@ -202,16 +236,61 @@ view call. Line numbers are in `near-kit-0.13.0/src/error.rs`.
 | Block unknown to the node | `:244` | `temporary` | `block-not-found` |
 | Request refused, e.g. HTTP 401 or 403 † | `:176`, `:193` | `temporary` | `rpc-rejected` |
 | Response is not understood † | `:186`, `:189`, `:289` | `temporary` | `rpc-rejected` |
-| Account ID refused as malformed † | `:204` | `invalid-request` | `invalid-account-id` |
 
-The last row cannot happen in Rust, where an `AccountId` is valid by
-construction. Here it is a string, so a bad one can reach the resolver from its
-caller.
+**The HTTP status is read before the body.** Rate limiting on testnet arrives as
+HTTP 429 with a well-formed JSON-RPC error whose code is `-429`, which has no
+`cause`, and whose `id` is not the one that was sent. Read body first, that is
+an unrecognised error.
+
+**The JSON-RPC code is not used.** An unknown block, an account that does not
+exist, an absent key and a contract panic all came back as `-32000` over HTTP
+200. Only `cause.name` separates them.
+
+**"Temporary" can still be a dead end.** An endpoint being retired may answer
+429 for good, with the reason in the message. `rpc.testnet.near.org` does. The
+message is passed on, so show it to whoever runs the integration.
 
 The remaining `RpcError` variants concern chunks, epochs, receipts,
 transactions, shards, contract state size and global contracts. None is an
 expected answer to the four calls the resolver makes. Anything unrecognised is
 reported as `rpc-rejected` with its message intact.
+
+## An error that accepts
+
+Everywhere else an error means rejection, so mistaking one costs a retry. There
+is one exception. When the key lookup answers that the account **does not
+exist**, and the account ID is the one the key derives, the resolver *accepts*
+(`resolver/access_keys.rs:95-101`, `nep-0641.md:356`).
+
+So that error has to be checked against the pinned block exactly as a successful
+result would be. Suppose the owner of an implicit account has created it and
+removed the original key. From then on that key must be refused. A node that
+answers from an older block, before the account existed, says "does not exist",
+and that answer lets the removed key back in. Nothing else in the resolution
+would notice: the block was fetched correctly and the signature is genuine.
+
+The check is possible because nodes name the block in errors too, as
+`cause.info.block_hash`. Every recorded `UNKNOWN_ACCOUNT`, `UNKNOWN_ACCESS_KEY`
+and `CONTRACT_EXECUTION_ERROR` has it. An error that names a different block, or
+none, is reported as `block-mismatch` and never accepted. The reference cannot
+make this check, because its client drops the hash from errors
+(`near-kit-0.13.0/src/client/rpc.rs:312-320`).
+
+The same rule is applied to the errors that reject. Those would be safe to
+believe, but the answer could be wrong, and "try again" is the honest report.
+
+## What a live node changed
+
+| Before | Observed | Now |
+| ------ | -------- | --- |
+| The missing-method field was unconfirmed | Present in `EXPERIMENTAL_call_function`, absent from `query` | `EXPERIMENTAL_*` is required |
+| A malformed account ID was an RPC error of its own, `near-kit`'s `InvalidAccount` | A generic `PARSE_ERROR` that does not identify the argument | Checked locally, before any request |
+| HTTP 429 was a transport failure | It can carry a JSON-RPC body that looks like an unknown error | The status is read first |
+| Contract messages were passed on untouched, with no field named | `data` holds an escaped copy | Taken from `vm_error.ExecutionError` |
+| "Checks every response" did not mention errors | Errors name their block too | They are checked, and [one of them has to be](#an-error-that-accepts) |
+| "No contract" had no wire shape | `vm_error.CompilationError.CodeDoesNotExist` | Classified on that field |
+
+No failure changed category, and no new kind was needed.
 
 ## What fits none of the three
 
