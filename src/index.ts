@@ -98,3 +98,15 @@ export type {
   RpcTransport,
 } from "./resolver/transport.js";
 export { httpTransport } from "./resolver/transport.js";
+
+export type {
+  AccountFailure,
+  InvalidRequestFailure,
+  NotAccessKey,
+  ResolutionNode,
+  ResolveFailure,
+  RpcFailureKind,
+  TemporaryFailure,
+  UnclassifiedFailure,
+} from "./resolver/failure.js";
+export { ResolveError } from "./resolver/failure.js";

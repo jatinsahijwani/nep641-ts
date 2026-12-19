@@ -1,9 +1,7 @@
 # Error taxonomy
 
 How a failed resolution is reported, and why it is reported that way. This is
-the design note the typed errors in stage 3 are built against. Of what it
-describes, only the [parser change](#audit-of-the-existing-errors) is
-implemented so far.
+the design note the typed errors in stage 3 are built against.
 
 Citations follow [SPEC-NOTES](./SPEC-NOTES.md#citations): `path:line` at the
 commits pinned there. `resolver/` means
@@ -21,7 +19,7 @@ live node yet.
 - [What fits none of the three](#what-fits-none-of-the-three)
 - [Error precedence](#error-precedence)
 - [Do not re-serialize before hashing](#do-not-re-serialize-before-hashing)
-- [Proposed shape](#proposed-shape)
+- [Shape](#shape)
 - [Audit of the existing errors](#audit-of-the-existing-errors)
 - [Calls made](#calls-made)
 
@@ -100,7 +98,7 @@ one contract and is not part of the standard.
 
 ## Every failure point
 
-The **Kind** column names the proposed TypeScript variant. **†** marks a
+The **Kind** column names the TypeScript variant. **†** marks a
 failure that was not in the published mapping.
 
 ### Access-key attempt
@@ -292,7 +290,7 @@ if the contract attempt timed out, because there the spec is explicit.
 The reported error can still be the less useful one. A slightly malformed
 access-key blob for an ordinary account reports `no-resolver`, because the
 account has no contract. That is correct under the rule and unhelpful to whoever
-has to debug it. The proposed shape therefore carries the other attempt's
+has to debug it. The shape therefore carries the other attempt's
 failure as well.
 
 ## Do not re-serialize before hashing
@@ -323,76 +321,39 @@ must survive untouched:
 - **Compare `expect` as a string**, not as parsed JSON
   (`resolver/mod.rs:351-352`).
 
-## Proposed shape
+## Shape
 
-A sketch to review, not an API commitment.
+Implemented in [`src/resolver/failure.ts`](../src/resolver/failure.ts). In
+outline:
 
 ```ts
-/** Where in the graph it happened. `path` is bottom-up, as everywhere here. */
-interface ResolutionNode {
-  accountId: AccountId;
-  path: readonly AccountId[];
-}
-
-interface FailureBase {
+type ResolveFailure = {
+  category: "temporary" | "account" | "invalid-request" | "unclassified";
+  kind: string; // see the tables above; each kind belongs to one category
   /** Null when it happened before the walk: chain ID or block fetch. */
-  node: ResolutionNode | null;
+  node: { accountId: AccountId; path: readonly AccountId[] } | null;
   /** Text from the contract or the RPC node, untouched, when there is any. */
-  message?: string;
+  message?: string; // required on "contract-rejected"
   /** The attempt that precedence did not report, when both failed. */
   otherAttempt?: ResolveFailure | { kind: "not-access-key"; message: string };
-}
-
-type TemporaryFailure = FailureBase & { category: "temporary" } & (
-    | { kind: "rpc-unavailable" }
-    | { kind: "rpc-rejected" }
-    | { kind: "block-not-found"; requested: string }
-    | { kind: "block-mismatch"; requested: string; received: string }
-  );
-
-type AccountFailure = FailureBase & { category: "account" } & (
-    | { kind: "key-absent"; accessKey: PublicKey }
-    | { kind: "key-not-full-access"; accessKey: PublicKey }
-    | { kind: "account-not-found"; accessKey: PublicKey }
-    | { kind: "no-resolver" }
-    | { kind: "malformed-resolution" }
-  );
-
-type InvalidRequestFailure = FailureBase & { category: "invalid-request" } & (
-    | { kind: "invalid-account-id" }
-    | { kind: "chain-id-mismatch"; expected: string; received: string }
-    | { kind: "signer-id-mismatch"; expected: AccountId; received: AccountId }
-    | {
-        kind: "path-mismatch";
-        expected: readonly AccountId[];
-        received: readonly AccountId[];
-      }
-    | { kind: "invalid-signature" }
-    | { kind: "encoding-failure" }
-    | { kind: "timestamp-in-future"; timestamp: bigint; blockTimestamp: bigint }
-    | { kind: "expect-mismatch"; expected: string; received: string }
-    | { kind: "max-depth-exceeded"; limit: number }
-    | { kind: "too-many-sub-authorizations"; limit: number }
-    | { kind: "pending-unsupported" } // removed in stage 4
-  );
-
-/** `message` is required: it is all there is to show. */
-type UnclassifiedFailure = FailureBase & {
-  category: "unclassified";
-  kind: "contract-rejected";
-  message: string;
+  // ...and what is specific to the kind: `accessKey`, `expected` and
+  // `received`, `timestamp` and `blockTimestamp`
 };
-
-type ResolveFailure =
-  | TemporaryFailure
-  | AccountFailure
-  | InvalidRequestFailure
-  | UnclassifiedFailure;
 
 class ResolveError extends Nep641Error {
   readonly failure: ResolveFailure;
 }
 ```
+
+It is a discriminated union, so checking `kind` narrows to the right fields.
+
+Two things changed from the sketch this note first proposed:
+
+- **`block-mismatch.received` can be null.** A response may fail to name any
+  block, and that is no better than naming the wrong one.
+- **`expect-mismatch`, `max-depth-exceeded` and `too-many-sub-authorizations`
+  are not in the union yet.** They arrive with recursive resolution. Until then
+  nothing can produce them.
 
 A wallet that wants three messages, plus the contract's own words for the fourth
 state, switches on `category`. One that wants more switches on `kind`. New kinds
