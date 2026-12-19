@@ -1,0 +1,331 @@
+{
+  "resolution_cases": [
+    {
+      "name": "leaf",
+      "bytes_hex": "7b227061796c6f6164223a2270227d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "leaf_with_empty_pending",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b5d7d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "empty_payload",
+      "bytes_hex": "7b227061796c6f6164223a22227d",
+      "resolution": {
+        "payload": ""
+      },
+      "error": null
+    },
+    {
+      "name": "whitespace",
+      "bytes_hex": "200d0a097b20227061796c6f616422203a20227022207d200a",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "pending_one",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d5d7d",
+      "resolution": {
+        "payload": "p",
+        "pending": [
+          {
+            "account_id": "b.near",
+            "authorization": "x",
+            "expect": "y"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "pending_two",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b207b226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d202c207b226163636f756e745f6964223a22632e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d5d7d",
+      "resolution": {
+        "payload": "p",
+        "pending": [
+          {
+            "account_id": "b.near",
+            "authorization": "x",
+            "expect": "y"
+          },
+          {
+            "account_id": "c.near",
+            "authorization": "x",
+            "expect": "y"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "pending_null",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a6e756c6c7d",
+      "resolution": null,
+      "error": "invalid type: null, expected a sequence at line 1 column 29"
+    },
+    {
+      "name": "pending_object",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a7b7d7d",
+      "resolution": null,
+      "error": "invalid type: map, expected a sequence at line 1 column 25"
+    },
+    {
+      "name": "pending_of_strings",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b2278225d7d",
+      "resolution": null,
+      "error": "invalid type: string \"x\", expected struct PendingAuthorization at line 1 column 29"
+    },
+    {
+      "name": "payload_missing",
+      "bytes_hex": "7b2270656e64696e67223a5b5d7d",
+      "resolution": null,
+      "error": "missing field `payload` at line 1 column 14"
+    },
+    {
+      "name": "payload_null",
+      "bytes_hex": "7b227061796c6f6164223a6e756c6c7d",
+      "resolution": null,
+      "error": "invalid type: null, expected a string at line 1 column 15"
+    },
+    {
+      "name": "payload_number",
+      "bytes_hex": "7b227061796c6f6164223a317d",
+      "resolution": null,
+      "error": "invalid type: integer `1`, expected a string at line 1 column 12"
+    },
+    {
+      "name": "payload_object",
+      "bytes_hex": "7b227061796c6f6164223a7b7d7d",
+      "resolution": null,
+      "error": "invalid type: map, expected a string at line 1 column 11"
+    },
+    {
+      "name": "no_bytes",
+      "bytes_hex": "",
+      "resolution": null,
+      "error": "invalid type: null, expected struct AuthorizationResolution at line 1 column 4"
+    },
+    {
+      "name": "null",
+      "bytes_hex": "6e756c6c",
+      "resolution": null,
+      "error": "invalid type: null, expected struct AuthorizationResolution at line 1 column 4"
+    },
+    {
+      "name": "string",
+      "bytes_hex": "227022",
+      "resolution": null,
+      "error": "invalid type: string \"p\", expected struct AuthorizationResolution at line 1 column 3"
+    },
+    {
+      "name": "array",
+      "bytes_hex": "5b2270222c5b5d5d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "empty_object",
+      "bytes_hex": "7b7d",
+      "resolution": null,
+      "error": "missing field `payload` at line 1 column 2"
+    },
+    {
+      "name": "not_json",
+      "bytes_hex": "70",
+      "resolution": null,
+      "error": "expected value at line 1 column 1"
+    },
+    {
+      "name": "trailing_text",
+      "bytes_hex": "7b227061796c6f6164223a2270227d78",
+      "resolution": null,
+      "error": "trailing characters at line 1 column 16"
+    },
+    {
+      "name": "byte_order_mark",
+      "bytes_hex": "efbbbf7b227061796c6f6164223a2270227d",
+      "resolution": null,
+      "error": "expected value at line 1 column 1"
+    },
+    {
+      "name": "invalid_utf8_in_payload",
+      "bytes_hex": "7b227061796c6f6164223a22ff227d",
+      "resolution": null,
+      "error": "invalid unicode code point at line 1 column 14"
+    },
+    {
+      "name": "invalid_utf8_in_ignored_value",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2278223a22ff227d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "entry_unknown_field",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b2278223a312c226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d5d7d",
+      "resolution": {
+        "payload": "p",
+        "pending": [
+          {
+            "account_id": "b.near",
+            "authorization": "x",
+            "expect": "y"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "entry_array",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b5b22622e6e656172222c2278222c2279225d5d7d",
+      "resolution": {
+        "payload": "p",
+        "pending": [
+          {
+            "account_id": "b.near",
+            "authorization": "x",
+            "expect": "y"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "entry_account_missing",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d5d7d",
+      "resolution": null,
+      "error": "missing field `account_id` at line 1 column 60"
+    },
+    {
+      "name": "entry_authorization_missing",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b226163636f756e745f6964223a22622e6e656172222c22657870656374223a2279227d5d7d",
+      "resolution": null,
+      "error": "missing field `authorization` at line 1 column 62"
+    },
+    {
+      "name": "entry_expect_missing",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278227d5d7d",
+      "resolution": null,
+      "error": "missing field `expect` at line 1 column 69"
+    },
+    {
+      "name": "entry_expect_null",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a6e756c6c7d5d7d",
+      "resolution": null,
+      "error": "invalid type: null, expected a string at line 1 column 82"
+    },
+    {
+      "name": "entry_account_invalid",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b226163636f756e745f6964223a22422e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d5d7d",
+      "resolution": null,
+      "error": "invalid value: \"B.near\", the Account ID contains an invalid character 'B' at index 0 at line 1 column 48"
+    },
+    {
+      "name": "duplicate_payload",
+      "bytes_hex": "7b227061796c6f6164223a2270222c227061796c6f6164223a2271227d",
+      "resolution": null,
+      "error": "duplicate field `payload` at line 1 column 24"
+    },
+    {
+      "name": "duplicate_payload_escaped",
+      "bytes_hex": "7b227061796c6f6164223a2270222c22705c7530303631796c6f6164223a2271227d",
+      "resolution": null,
+      "error": "duplicate field `payload` at line 1 column 29"
+    },
+    {
+      "name": "duplicate_pending",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b5d2c2270656e64696e67223a5b5d7d",
+      "resolution": null,
+      "error": "duplicate field `pending` at line 1 column 37"
+    },
+    {
+      "name": "duplicate_unknown",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2278223a312c2278223a327d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "duplicate_entry_expect",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b22657870656374223a227a222c226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d5d7d",
+      "resolution": null,
+      "error": "duplicate field `expect` at line 1 column 90"
+    },
+    {
+      "name": "unknown_field",
+      "bytes_hex": "7b227061796c6f6164223a2270222c226578747261223a7b2261223a5b315d7d7d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "number_out_of_range_ignored",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2278223a31653939397d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "surrogate_in_payload",
+      "bytes_hex": "7b227061796c6f6164223a225c7564383030227d",
+      "resolution": null,
+      "error": "unexpected end of hex escape at line 1 column 19"
+    },
+    {
+      "name": "surrogate_pair_in_payload",
+      "bytes_hex": "7b227061796c6f6164223a225c75643833645c7564633462227d",
+      "resolution": {
+        "payload": "👋"
+      },
+      "error": null
+    },
+    {
+      "name": "surrogate_in_expect",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a225c7564383030227d5d7d",
+      "resolution": null,
+      "error": "unexpected end of hex escape at line 1 column 86"
+    },
+    {
+      "name": "surrogate_in_authorization",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a225c7564383030222c22657870656374223a2279227d5d7d",
+      "resolution": null,
+      "error": "unexpected end of hex escape at line 1 column 73"
+    },
+    {
+      "name": "surrogate_in_ignored_value",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2278223a225c7564383030227d",
+      "resolution": {
+        "payload": "p"
+      },
+      "error": null
+    },
+    {
+      "name": "surrogate_in_ignored_name",
+      "bytes_hex": "7b227061796c6f6164223a2270222c225c7564383030223a317d",
+      "resolution": null,
+      "error": "unexpected end of hex escape at line 1 column 23"
+    },
+    {
+      "name": "surrogate_in_ignored_entry_name",
+      "bytes_hex": "7b227061796c6f6164223a2270222c2270656e64696e67223a5b7b225c7564383030223a312c226163636f756e745f6964223a22622e6e656172222c22617574686f72697a6174696f6e223a2278222c22657870656374223a2279227d5d7d",
+      "resolution": null,
+      "error": "unexpected end of hex escape at line 1 column 35"
+    }
+  ]
+}

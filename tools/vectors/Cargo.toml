@@ -8,7 +8,7 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
-# Declared explicitly rather than auto-discovered, so both binaries get names
+# Declared explicitly rather than auto-discovered, so the binaries get names
 # that say which fixture they write.
 [[bin]]
 name = "nep641-vectors"
@@ -17,6 +17,10 @@ path = "src/main.rs"
 [[bin]]
 name = "nep641-access-key-vectors"
 path = "src/bin/access_keys.rs"
+
+[[bin]]
+name = "nep641-resolution-vectors"
+path = "src/bin/resolution.rs"
 
 [dependencies]
 defuse-nep641 = { path = "../../reference/intents/crates/signatures/nep641", features = [

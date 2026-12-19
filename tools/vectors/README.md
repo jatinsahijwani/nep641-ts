@@ -7,8 +7,9 @@ against:
 | ------ | ------- | ----- |
 | `nep641-vectors` | `test/fixtures/offchain-message-vectors.json` | 1 |
 | `nep641-access-key-vectors` | `test/fixtures/access-key-vectors.json` | 2 |
+| `nep641-resolution-vectors` | `test/fixtures/resolution-vectors.json` | 3 |
 
-Both **link the reference implementation directly** (`defuse-nep641`) rather
+All **link the reference implementation directly** (`defuse-nep641`) rather
 than reimplementing anything. Every value they emit — Borsh encodings, the
 canonical hash, RFC-3339 rendering, NEP-413 recipients, prehashes, signature
 verdicts, JSON parse verdicts — is produced by the same code a deployed
@@ -36,6 +37,8 @@ cargo build --release --manifest-path tools/vectors/Cargo.toml
   > test/fixtures/offchain-message-vectors.json
 ./tools/vectors/target/release/nep641-access-key-vectors \
   > test/fixtures/access-key-vectors.json
+./tools/vectors/target/release/nep641-resolution-vectors \
+  > test/fixtures/resolution-vectors.json
 npm test
 ```
 
@@ -138,6 +141,13 @@ in `msg.signer_id` (or `msg.path[0]`) and the whole blob is run through the
 parser, so the verdict is the reference's own `AccountId` deserializer rather
 than a restatement of its rules. The identifier lists are copied from
 `near-account-id`'s private `test_data` module as *inputs* only.
+
+## Stage 3 — `resolution-vectors.json`
+
+44 return values of `w_resolve_auth`, each run through the reference's own
+`AuthorizationResolution` deserializer. `bytes_hex` is what the contract
+returned, in hex because some cases are not valid text. `resolution` is what the
+reference read, or null where it refused.
 
 ## See also
 

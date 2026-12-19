@@ -75,6 +75,64 @@ export function objectEntries(json: string): [key: string, value: string][] {
   return entries;
 }
 
+/**
+ * The elements of a JSON array, left as text.
+ *
+ * @param json the text of a valid JSON **array**.
+ */
+export function arrayElements(json: string): string[] {
+  const elements: string[] = [];
+  let i = skipWhitespace(json, skipWhitespace(json, 0) + 1);
+
+  while (json[i] !== "]") {
+    const end = endOfValue(json, i);
+    elements.push(json.slice(i, end));
+
+    i = skipWhitespace(json, end);
+    if (json[i] === ",") {
+      i = skipWhitespace(json, i + 1);
+    }
+  }
+
+  return elements;
+}
+
+/**
+ * Read one object's known fields as text, rejecting what serde's derived
+ * deserializers reject and `JSON.parse` lets through: a known field that
+ * repeats, and any field name with an unpaired surrogate.
+ *
+ * @param json the text of a valid JSON **object**.
+ * @param what names the object in error messages.
+ * @param fail throws the caller's own error.
+ */
+export function knownFields(
+  json: string,
+  known: readonly string[],
+  what: string,
+  fail: (message: string) => never,
+): Map<string, string> {
+  const fields = new Map<string, string>();
+
+  for (const [key, value] of objectEntries(json)) {
+    // Every key is decoded to find out whether it is known, so a bad escape
+    // fails even in a field that would have been ignored.
+    if (hasLoneSurrogate(key)) {
+      fail(`${what} has a field name with an unpaired surrogate`);
+    }
+    // Ignored fields may repeat, and their values are never looked at.
+    if (!known.includes(key)) {
+      continue;
+    }
+    if (fields.has(key)) {
+      fail(`duplicate field ${JSON.stringify(key)} in ${what}`);
+    }
+    fields.set(key, value);
+  }
+
+  return fields;
+}
+
 /** What {@link scan} finds in a JSON text. */
 export interface JsonTokens {
   /** Every string, decoded, keys included. */

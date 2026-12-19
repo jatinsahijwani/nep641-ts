@@ -28,7 +28,7 @@ import { Nep641Error } from "./errors.js";
 import {
   hasLoneSurrogate,
   isNumberInRange,
-  objectEntries,
+  knownFields,
   scan,
 } from "./json.js";
 import {
@@ -257,36 +257,6 @@ function parseSchema(value: unknown): AccessKeySchema {
 }
 
 /**
- * Read one object's known fields as text, rejecting what serde rejects and
- * `JSON.parse` lets through.
- */
-function checkFields(
-  json: string,
-  known: readonly string[],
-  what: string,
-): Map<string, string> {
-  const fields = new Map<string, string>();
-
-  for (const [key, value] of objectEntries(json)) {
-    // Every key is decoded to find out whether it is known, so a bad escape
-    // fails even in a field that would have been ignored.
-    if (hasLoneSurrogate(key)) {
-      fail(`${what} has a field name with an unpaired surrogate`);
-    }
-    // Ignored fields may repeat, and their values are never looked at.
-    if (!known.includes(key)) {
-      continue;
-    }
-    if (fields.has(key)) {
-      fail(`duplicate field ${JSON.stringify(key)} in ${what}`);
-    }
-    fields.set(key, value);
-  }
-
-  return fields;
-}
-
-/**
  * Reject the blobs `JSON.parse` accepts and serde does not.
  *
  * - **A repeated field.** serde's derived deserializers reject the second
@@ -313,11 +283,11 @@ function checkText(json: string): void {
     fail("authorization contains an unpaired surrogate");
   }
 
-  const top = checkFields(json, TOP_LEVEL_FIELDS, "authorization");
-  const msg = checkFields(top.get("msg")!, MESSAGE_FIELDS, "msg");
-  const via = checkFields(top.get("via")!, SCHEMA_FIELDS, "via");
+  const top = knownFields(json, TOP_LEVEL_FIELDS, "authorization", fail);
+  const msg = knownFields(top.get("msg")!, MESSAGE_FIELDS, "msg", fail);
+  const via = knownFields(top.get("via")!, SCHEMA_FIELDS, "via", fail);
   const extraJson = via.get("extra")!;
-  const extra = checkFields(extraJson, EXTRA_FIELDS, "via.extra");
+  const extra = knownFields(extraJson, EXTRA_FIELDS, "via.extra", fail);
 
   // The other fields have grammars that already exclude surrogates.
   const strings = [

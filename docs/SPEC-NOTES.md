@@ -630,6 +630,11 @@ this package does not:
 No client is known to write any of them, and refusing one is a failed parse, not
 an authorization the reference would have refused.
 
+The same rules decide what counts as an `AuthorizationResolution`, the value
+`w_resolve_auth` returns. They are measured by the `resolution_cases` vectors.
+There, too, what remains is on the strict side: an array in place of an object,
+and invalid UTF-8 inside a field that would have been ignored.
+
 ## The block check is skipped where it matters most
 
 **Status:** read from source, not yet exercised by code here.
