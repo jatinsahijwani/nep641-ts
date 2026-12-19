@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] — Unreleased
+
+### Changed
+
+- **Breaking:** `parseAccessKeyAuthorization` now throws only
+  `AuthorizationParseError`. A malformed key or signature used to throw
+  `ParseCurveError`, and a malformed timestamp `TimestampFormatError`; both are
+  now the `cause`. Code that catches either of those from this function must
+  catch `AuthorizationParseError` instead. `parsePublicKey`, `parseSignature`
+  and `rfc3339ToNanos` are unchanged.
+
 ## [0.2.1] — 2026-12-19
 
 Fixes a false accept in the blob parser. Everyone on 0.2.0 should upgrade.

@@ -9,7 +9,7 @@ import {
   parseAccessKeyAuthorization,
   verifyAccessKeyAuthorization,
 } from "../src/access-keys.js";
-import { Nep641Error } from "../src/errors.js";
+import { ParseCurveError, TimestampFormatError } from "../src/errors.js";
 import { formatPublicKey, formatSignature } from "../src/keys.js";
 import { nep413Recipient } from "../src/nep413.js";
 
@@ -57,9 +57,9 @@ describe("the parse boundary", () => {
     try {
       parseAccessKeyAuthorization(vector.blob);
     } catch (error) {
-      // Anything this package rejects must be rejected as a typed error, not
-      // as a stray TypeError from touching a missing field.
-      expect(error).toBeInstanceOf(Nep641Error);
+      // One class for every rejection, whatever the reason: "did it parse?" is
+      // a single question to a resolver.
+      expect(error).toBeInstanceOf(AuthorizationParseError);
       parsed = false;
     }
 
@@ -181,6 +181,24 @@ describe("the parse boundary", () => {
     );
   });
 
+  it.each([
+    ["unknown_curve", ParseCurveError],
+    ["signature_wrong_length", ParseCurveError],
+    ["timestamp_not_rfc3339", TimestampFormatError],
+  ])("keeps the specific error for %s as the cause", (name, expected) => {
+    const { blob } = vectors.parse_cases.find((c) => c.name === name)!;
+
+    let thrown: unknown;
+    try {
+      parseAccessKeyAuthorization(blob);
+    } catch (error) {
+      thrown = error;
+    }
+
+    expect(thrown).toBeInstanceOf(AuthorizationParseError);
+    expect((thrown as Error).cause).toBeInstanceOf(expected);
+  });
+
   it("rejects input that is not JSON at all", () => {
     expect(() => parseAccessKeyAuthorization("not json")).toThrow(
       AuthorizationParseError,
@@ -224,7 +242,7 @@ describe("account ID validation", () => {
     try {
       parseAccessKeyAuthorization(withAccountId(vector.account_id));
     } catch (error) {
-      expect(error).toBeInstanceOf(Nep641Error);
+      expect(error).toBeInstanceOf(AuthorizationParseError);
       accepted = false;
     }
 

@@ -41,8 +41,9 @@ disagreement is written down in [SPEC-NOTES](./docs/SPEC-NOTES.md).
 ## Status
 
 Stages 1 and 2 of four are complete and published as **0.2.1**. The API is
-still moving — expect additions rather than breakage, as stage 3 will add types
-alongside these rather than change them.
+still moving — mostly additions, as stage 3 adds types alongside these. 0.3.0
+will carry one small breaking change, listed in the
+[CHANGELOG](./CHANGELOG.md).
 
 | Stage | Scope | Status |
 | ----: | ----- | ------ |
@@ -145,9 +146,9 @@ if (verifyAccessKeyAuthorization(auth)) {
 
 `verifyAccessKeyAuthorization` returns a boolean and never throws for a
 cryptographic failure — a malformed key, a malformed signature and a good
-signature over the wrong bytes are all `false`. Malformed *blobs* throw a typed
-`Nep641Error` from `parseAccessKeyAuthorization` instead, so the two failures
-stay distinguishable.
+signature over the wrong bytes are all `false`. Malformed *blobs* throw an
+`AuthorizationParseError` from `parseAccessKeyAuthorization` instead, so the two
+failures stay distinguishable.
 
 > **A true result is not an authorization.** It means the signature is genuine.
 > It does not mean the key is still a full-access key on that account, that the

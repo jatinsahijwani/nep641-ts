@@ -107,7 +107,12 @@ export interface AccessKeyAuthorization {
   signature: Signature;
 }
 
-/** An authorization blob is not a well-formed `AccessKeyAuthorization`. */
+/**
+ * An authorization blob is not a well-formed `AccessKeyAuthorization`.
+ *
+ * The only error {@link parseAccessKeyAuthorization} throws. When a field's own
+ * parser rejected it, that error is the `cause`.
+ */
 export class AuthorizationParseError extends Nep641Error {}
 
 const TOP_LEVEL_FIELDS = ["msg", "via", "access_key", "signature"] as const;
@@ -131,6 +136,23 @@ const EXTRA_DEPTH = 2;
 
 function fail(message: string): never {
   throw new AuthorizationParseError(message);
+}
+
+/**
+ * Run a field's own parser, reporting a failure as a failure of the blob.
+ *
+ * The reference does the same: a bad key, signature or timestamp all come back
+ * as one `serde_json::Error` (`resolver/access_keys.rs:26`).
+ */
+function parseField<T>(what: string, parse: () => T): T {
+  try {
+    return parse();
+  } catch (cause) {
+    throw new AuthorizationParseError(
+      `${what} is invalid: ${(cause as Error).message}`,
+      { cause },
+    );
+  }
 }
 
 function asObject(value: unknown, what: string): Record<string, unknown> {
@@ -184,6 +206,8 @@ function parseMessage(value: unknown): OffchainMessage {
     fail("msg.path must be an array of account IDs");
   }
 
+  const timestamp = requiredString(object, "timestamp", "msg");
+
   return {
     chainId: requiredString(object, "chain_id", "msg"),
     signerId: accountId(object["signer_id"], "msg.signer_id"),
@@ -192,7 +216,7 @@ function parseMessage(value: unknown): OffchainMessage {
     path: (path ?? []).map((element: unknown, index: number) =>
       accountId(element, `msg.path[${index}]`),
     ),
-    timestamp: rfc3339ToNanos(requiredString(object, "timestamp", "msg")),
+    timestamp: parseField("msg.timestamp", () => rfc3339ToNanos(timestamp)),
     payload: requiredString(object, "payload", "msg"),
   };
 }
@@ -345,9 +369,9 @@ function checkText(json: string): void {
  * foreign blob is kept out by its top-level keys and by nothing else.
  *
  * @throws {AuthorizationParseError} if the blob is not a well-formed
- * authorization.
- * @throws {ParseCurveError} if the key or signature string is malformed.
- * @throws {TimestampFormatError} if the timestamp is not RFC-3339.
+ * authorization, and for no other reason. A malformed key or signature has a
+ * `ParseCurveError` as its `cause`; a malformed timestamp has a
+ * `TimestampFormatError`.
  */
 export function parseAccessKeyAuthorization(
   json: string,
@@ -383,15 +407,14 @@ export function parseAccessKeyAuthorization(
     fail('authorization is missing required field "via"');
   }
 
+  const accessKey = requiredString(object, "access_key", "authorization");
+  const signature = requiredString(object, "signature", "authorization");
+
   const auth: AccessKeyAuthorization = {
     msg: parseMessage(object["msg"]),
     via: parseSchema(object["via"]),
-    accessKey: parsePublicKey(
-      requiredString(object, "access_key", "authorization"),
-    ),
-    signature: parseSignature(
-      requiredString(object, "signature", "authorization"),
-    ),
+    accessKey: parseField("access_key", () => parsePublicKey(accessKey)),
+    signature: parseField("signature", () => parseSignature(signature)),
   };
 
   // Last, because it relies on the structure having been checked.
