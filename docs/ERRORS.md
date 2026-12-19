@@ -364,6 +364,17 @@ not finish.
 The opposite case stays with the reference: a failed key check is reported even
 if the contract attempt timed out, because there the spec is explicit.
 
+### Two cases the table does not cover
+
+- **No block could be fetched.** Neither attempt can finish, but the checks on
+  the message itself need no block. If one of them failed, it is reported, as a
+  failed key check is above. Otherwise the RPC failure is, with no node.
+- **The contract returned `pending`.** It did not fail, so there is one error
+  and not two. `pending-unsupported` is reported ahead of a failed key check, as
+  the reference reports its depth cap at default limits
+  (`resolver/mod.rs:203-207`). A key lookup that could not finish is still
+  reported first, for the reason just given.
+
 ### The other error is kept
 
 The reported error can still be the less useful one. A slightly malformed
