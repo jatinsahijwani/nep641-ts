@@ -89,3 +89,12 @@ export {
   rfc3339ToNanos,
   truncateSubseconds,
 } from "./timestamp.js";
+
+export type {
+  FetchLike,
+  HttpTransportOptions,
+  RpcRequest,
+  RpcResponse,
+  RpcTransport,
+} from "./resolver/transport.js";
+export { httpTransport } from "./resolver/transport.js";
