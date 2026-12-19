@@ -8,6 +8,7 @@ against:
 | `nep641-vectors` | `test/fixtures/offchain-message-vectors.json` | 1 |
 | `nep641-access-key-vectors` | `test/fixtures/access-key-vectors.json` | 2 |
 | `nep641-resolution-vectors` | `test/fixtures/resolution-vectors.json` | 3 |
+| `nep641-resolver-verdicts` | `test/fixtures/resolver-verdicts.json` | 3 |
 
 All **link the reference implementation directly** (`defuse-nep641`) rather
 than reimplementing anything. Every value they emit — Borsh encodings, the
@@ -39,6 +40,8 @@ cargo build --release --manifest-path tools/vectors/Cargo.toml
   > test/fixtures/access-key-vectors.json
 ./tools/vectors/target/release/nep641-resolution-vectors \
   > test/fixtures/resolution-vectors.json
+./tools/vectors/target/release/nep641-resolver-verdicts \
+  > test/fixtures/resolver-verdicts.json
 npm test
 ```
 
@@ -148,6 +151,22 @@ than a restatement of its rules. The identifier lists are copied from
 `AuthorizationResolution` deserializer. `bytes_hex` is what the contract
 returned, in hex because some cases are not valid text. `resolution` is what the
 reference read, or null where it refused.
+
+## Stage 3 — `resolver-verdicts.json`
+
+What the reference's own `RpcResolver` makes of the
+[recorded testnet responses](../fixtures/README.md). The binary serves them on
+localhost, so the reference judges the very bytes this package is tested on,
+through its real RPC client. It needs no network. The only change made to a
+response is its JSON-RPC `id`, because that client insists on a number.
+
+`recorded` has one verdict per recording. `derived` has two, for the two places
+where this package departs from the reference on purpose: a key lookup answered
+for another block, and one that failed.
+
+The reference is pinned to the recorded block with `at_block`. Left at its
+default it would ask for the final block by finality, and the recordings hold
+requests by hash.
 
 ## See also
 

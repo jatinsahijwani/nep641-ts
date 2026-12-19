@@ -29,7 +29,9 @@ Findings marked **verified against reference vectors** are checked on every
 `npm test` run, against output from binaries that link the reference crate
 directly — `test/vectors.test.ts` for the stage-1 envelope, and
 `test/access-keys.test.ts`, `test/verify.test.ts`, `test/nep413.test.ts` and
-`test/keys.test.ts` for stage 2. Findings marked **read from source** are not
+`test/keys.test.ts` for stage 2. For stage 3, `test/resolver/` replays responses
+recorded from testnet, and compares the outcome with what the reference's own
+resolver makes of the same responses. Findings marked **read from source** are not
 yet exercised by code here.
 
 ---
@@ -637,7 +639,9 @@ and invalid UTF-8 inside a field that would have been ignored.
 
 ## The block check is skipped where it matters most
 
-**Status:** read from source, not yet exercised by code here.
+**Status:** the key lookup is verified against the reference, which accepts a key
+read from another block (`derived.stale-key-lookup` in
+`resolver-verdicts.json`). The default top-level request is read from source.
 
 A resolver pins one block and reads everything at it, so that the whole graph is
 judged against a single chain state. The spec asks for the pin to be verified:
@@ -659,6 +663,9 @@ The reference has the check (`resolver/mod.rs:340-348`) and misses two cases:
 
 **Decision:** follow the spec. Fetch the final block first, request everything
 by its hash, and check every response against it, the key lookup included.
+Responses that carry an error are checked too. For an implicit account one of
+those is what makes the resolver accept: see
+[ERRORS](./ERRORS.md#an-error-that-accepts).
 
 Behaviour differs only for a response from a block other than the one requested,
 which means a buggy RPC or a race. Accepting one defeats the purpose of pinning:
@@ -799,7 +806,7 @@ message.
 
 An RPC error during the key lookup is not `::AccessKey` either, so the reference
 lets it fall through in the same way, and a timeout can be reported as "no
-contract". This package will report the RPC failure instead. That changes how a
+contract". This package reports the RPC failure instead. That changes how a
 rejection is explained, never whether the authorization is rejected. See
 [ERRORS](./ERRORS.md#where-this-departs-from-the-reference).
 
@@ -820,8 +827,8 @@ rejection is explained, never whether the authorization is rejected. See
 | 9 | ed25519 strictness | "curves MUST match" and no more (`:342`) | cofactorless, plus an explicit weak-key check | **Rust.** Ported by hand rather than delegated. | by vector |
 | 10 | secp256k1 recovery byte | unmentioned | range-checked though never used | **Rust.** | by vector |
 | 11 | Curve prefix case | unmentioned (`:300-303`) | case-sensitive here, case-insensitive one crate away | **Rust's strict parser.** | by vector |
-| 12 | Checking each response's block | SHOULD, for every response (`:371`) | skipped by default at the top level (`resolver/mod.rs:343`), and never applied to the key lookup (`resolver/access_keys.rs:112-116`) | **Spec.** | stage 3 |
-| 13 | RPC failure during the key lookup, contract attempt also failed | unmentioned (`:361`) | contract error reported (`resolver/mod.rs:331-336`) | **Neither.** The RPC failure is reported. Classification only; the verdict is the same. | stage 3 |
+| 12 | Checking each response's block | SHOULD, for every response (`:371`) | skipped by default at the top level (`resolver/mod.rs:343`), and never applied to the key lookup (`resolver/access_keys.rs:112-116`) | **Spec.** Errors included. | by recording |
+| 13 | RPC failure during the key lookup, contract attempt also failed | unmentioned (`:361`) | contract error reported (`resolver/mod.rs:331-336`) | **Neither.** The RPC failure is reported. Classification only; the verdict is the same. | by recording |
 
 None of these are errors in the NEP. Items 1 and 4 are implementation freedoms
 the spec grants or does not constrain, and 12 is a recommendation the reference

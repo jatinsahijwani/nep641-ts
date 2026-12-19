@@ -22,6 +22,10 @@ path = "src/bin/access_keys.rs"
 name = "nep641-resolution-vectors"
 path = "src/bin/resolution.rs"
 
+[[bin]]
+name = "nep641-resolver-verdicts"
+path = "src/bin/resolver.rs"
+
 [dependencies]
 defuse-nep641 = { path = "../../reference/intents/crates/signatures/nep641", features = [
   "access-keys",
@@ -29,6 +33,7 @@ defuse-nep641 = { path = "../../reference/intents/crates/signatures/nep641", fea
   "digest",
   "json",
   "nep413",
+  "resolver",
   "serde",
 ] }
 defuse-nep413 = { path = "../../reference/intents/crates/signatures/nep413", features = [
@@ -45,6 +50,10 @@ borsh = "1.8"
 hex = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+# The reference's own RPC client, at the version its Cargo.lock resolves.
+near-kit = { version = "=0.13.0", default-features = false }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 # Signing, for the access-key fixtures. Pinned to the same versions the
 # reference workspace resolves, so these are the very crates `defuse-crypto`

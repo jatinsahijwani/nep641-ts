@@ -1,0 +1,146 @@
+{
+  "derived": [
+    {
+      "error": null,
+      "name": "stale-key-lookup",
+      "payload": "Hello, Near!"
+    },
+    {
+      "error": "Contract::NoResolve",
+      "name": "key-lookup-unavailable",
+      "payload": null
+    }
+  ],
+  "recorded": [
+    {
+      "error": null,
+      "name": "full-access-key",
+      "payload": "Hello, Near!"
+    },
+    {
+      "error": null,
+      "name": "gas-key-full-access",
+      "payload": "Hello, Near!"
+    },
+    {
+      "error": "AccessKey::NoFullAccess",
+      "name": "function-call-key",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::NoFullAccess",
+      "name": "gas-key-function-call",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::NoFullAccess",
+      "name": "key-absent",
+      "payload": null
+    },
+    {
+      "error": null,
+      "name": "key-before-rotation",
+      "payload": "Hello, Near!"
+    },
+    {
+      "error": null,
+      "name": "implicit-account",
+      "payload": "Hello, Near!"
+    },
+    {
+      "error": "AccessKey::NoFullAccess",
+      "name": "implicit-account-of-another-key",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::NoFullAccess",
+      "name": "account-not-found",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::InvalidSignerId",
+      "name": "signer-id-mismatch",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::InvalidChainId",
+      "name": "chain-id-mismatch",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::InvalidPath",
+      "name": "path-mismatch",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::FromTheFuture",
+      "name": "timestamp-in-future",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::InvalidSignature",
+      "name": "invalid-signature",
+      "payload": null
+    },
+    {
+      "error": "Contract::NoResolve",
+      "name": "no-contract",
+      "payload": null
+    },
+    {
+      "error": "Contract::NoResolve",
+      "name": "no-account",
+      "payload": null
+    },
+    {
+      "error": "Contract::Panic",
+      "name": "no-method",
+      "payload": null
+    },
+    {
+      "error": null,
+      "name": "contract-leaf",
+      "payload": "Hello, \"Near\"!\n👋"
+    },
+    {
+      "error": "MaxDepthExceeded",
+      "name": "contract-pending",
+      "payload": null
+    },
+    {
+      "error": "Contract::Panic",
+      "name": "contract-panic",
+      "payload": null
+    },
+    {
+      "error": "JSON",
+      "name": "contract-malformed",
+      "payload": null
+    },
+    {
+      "error": "Contract::Panic",
+      "name": "contract-out-of-gas",
+      "payload": null
+    },
+    {
+      "error": "Contract::Panic",
+      "name": "contract-trap",
+      "payload": null
+    },
+    {
+      "error": null,
+      "name": "key-over-contract",
+      "payload": "Hello, Near!"
+    },
+    {
+      "error": "AccessKey::NoFullAccess",
+      "name": "both-fail",
+      "payload": null
+    },
+    {
+      "error": "AccessKey::NoFullAccess",
+      "name": "key-after-rotation",
+      "payload": null
+    }
+  ]
+}
