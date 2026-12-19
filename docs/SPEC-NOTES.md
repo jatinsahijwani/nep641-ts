@@ -51,6 +51,7 @@ yet exercised by code here.
 - [Two parsers for `"<curve>:<base58>"`](#two-parsers-for-curvebase58)
 - [Account IDs are validated on the way in only](#account-ids-are-validated-on-the-way-in-only)
 - [`JSON.parse` accepts blobs serde rejects](#jsonparse-accepts-blobs-serde-rejects)
+- [The block check is skipped where it matters most](#the-block-check-is-skipped-where-it-matters-most)
 - [Findings recorded for later stages](#findings-recorded-for-later-stages)
 - [Summary of disagreements](#summary-of-disagreements)
 
@@ -627,6 +628,35 @@ this package does not:
 No client is known to write any of them, and refusing one is a failed parse, not
 an authorization the reference would have refused.
 
+## The block check is skipped where it matters most
+
+**Status:** read from source, not yet exercised by code here.
+
+A resolver pins one block and reads everything at it, so that the whole graph is
+judged against a single chain state. The spec asks for the pin to be verified:
+the resolver "SHOULD check each RPC response refers to the requested block"
+(`nep-0641.md:371`), and the rationale describes the hash as "checked in every
+response" (`:123`).
+
+The reference has the check (`resolver/mod.rs:340-348`) and misses two cases:
+
+- **The default top-level request.** The comparison covers a block requested by
+  hash or by height. Anything else falls to `_ => false`
+  (`resolver/mod.rs:343`), and the default is to request by finality (`:45`). So
+  a top-level authorization, which is all the reference resolves at its default
+  limits, is not checked.
+- **The key lookup, always.** The node returns a `block_hash` with the access
+  key. The reference ignores it and reports the hash from its separate `block`
+  call (`resolver/access_keys.rs:112-116`), so the check that follows compares
+  the block with itself.
+
+**Decision:** follow the spec. Fetch the final block first, request everything
+by its hash, and check every response against it, the key lookup included.
+
+Behaviour differs only for a response from a block other than the one requested,
+which means a buggy RPC or a race. Accepting one defeats the purpose of pinning:
+the key could be read from a state in which it had not been revoked yet.
+
 ## Findings recorded for later stages
 
 **Status:** read from source, not yet exercised by code here. Recorded now so
@@ -697,6 +727,12 @@ This is the right behaviour and worth stating: a blob that was never meant to
 be an access-key authorization should not produce a confusing access-key error
 message.
 
+An RPC error during the key lookup is not `::AccessKey` either, so the reference
+lets it fall through in the same way, and a timeout can be reported as "no
+contract". This package will report the RPC failure instead. That changes how a
+rejection is explained, never whether the authorization is rejected. See
+[ERRORS](./ERRORS.md#where-this-departs-from-the-reference).
+
 ---
 
 ## Summary of disagreements
@@ -714,9 +750,12 @@ message.
 | 9 | ed25519 strictness | "curves MUST match" and no more (`:342`) | cofactorless, plus an explicit weak-key check | **Rust.** Ported by hand rather than delegated. | by vector |
 | 10 | secp256k1 recovery byte | unmentioned | range-checked though never used | **Rust.** | by vector |
 | 11 | Curve prefix case | unmentioned (`:300-303`) | case-sensitive here, case-insensitive one crate away | **Rust's strict parser.** | by vector |
+| 12 | Checking each response's block | SHOULD, for every response (`:371`) | skipped by default at the top level (`resolver/mod.rs:343`), and never applied to the key lookup (`resolver/access_keys.rs:112-116`) | **Spec.** | stage 3 |
+| 13 | RPC failure during the key lookup, contract attempt also failed | unmentioned (`:361`) | contract error reported (`resolver/mod.rs:331-336`) | **Neither.** The RPC failure is reported. Classification only; the verdict is the same. | stage 3 |
 
 None of these are errors in the NEP. Items 1 and 4 are implementation freedoms
-the spec grants or does not constrain; the rest are details that only become
+the spec grants or does not constrain, and 12 is a recommendation the reference
+follows only in part; the rest are details that only become
 visible at the byte level, which is precisely what a reference implementation
 is for.
 
