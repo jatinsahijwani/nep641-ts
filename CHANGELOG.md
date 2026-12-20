@@ -5,7 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.0] — Unreleased
+## [0.3.0] — 2026-12-20
+
+0.3.0 resolves top-level authorizations, which is everything the reference
+resolver handles at its default limits; recursive `pending` sub-authorizations
+return `pending-unsupported` and land in 0.4.0.
 
 ### Added
 
@@ -13,7 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   through a full-access key or the account's own `w_resolve_auth`. Everything is
   read at one final block, and every response is checked against it. The endpoint
   has to support `EXPERIMENTAL_view_access_key` and `EXPERIMENTAL_call_function`.
-  A contract that asks for sub-authorizations is refused for now.
 - `RpcTransport`, the interface to the caller's endpoint, and `httpTransport`,
   which makes one from a URL. There is no default endpoint.
 - `ResolveError`, whose `failure` says what went wrong and which of three
@@ -131,5 +134,6 @@ authorization and offline signature verification.
   identical bytes; see
   [SPEC-NOTES](./docs/SPEC-NOTES.md#path-orientation-the-rev_path-trap).
 
+[0.3.0]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.2.0
