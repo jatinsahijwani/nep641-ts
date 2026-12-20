@@ -12,7 +12,7 @@ vi.mock("../../src/access-keys.js", async (original) => ({
   },
 }));
 
-it("reports an encoder error as a failed check, not a crash", () => {
+it("reports an encoder error as a failed check", () => {
   const { accountId, authorization } = recording("full-access-key");
   const node = { accountId, path: [] };
   expect(checkOffline(authorization, "testnet", node)).toEqual({
