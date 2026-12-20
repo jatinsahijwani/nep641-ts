@@ -1,3 +1,5 @@
+//! **Test fixture. Authorizes any payload. Do not use.**
+//!
 //! The smallest contract that answers `w_resolve_auth` in every way a resolver
 //! has to handle. It exists to be recorded, and authorizes anything it is
 //! asked to: **never deploy it to an account that matters.**

@@ -14,6 +14,15 @@ touches the network. Nothing here runs as part of `npm test`.
 Blobs are signed the way the reference's own test signs them
 (`resolver/access_keys.rs:164-179`), through the reference's types.
 
+## Accounts
+
+### `contract.nep641-fixtures.testnet`
+
+**Test fixture. Authorizes any payload. Do not use.**
+
+It holds the contract in `contract/`, which accepts whatever it is asked to.
+Its parent, `nep641-fixtures.testnet`, has the keys and no contract.
+
 ## Keys
 
 Private keys are generated into `.keystore/`, which is gitignored. The setup
