@@ -38,7 +38,7 @@ src/
     borsh.ts          The only module that imports `borsh`.
     schema.ts         The OffchainMessage and NEP-413 schemas.
   resolver/
-    resolver.ts       RpcResolver: pinning, precedence.           [spec: Caller-side resolution algorithm]
+    resolver.ts       RpcResolver: pinning, precedence, the walk.  [spec: Caller-side resolution algorithm]
     access-key.ts     Resolution through a full-access key.       [spec: Verification procedure]
     contract.ts       Resolution through `w_resolve_auth`.        [spec: Method]
     resolution.ts     What `w_resolve_auth` returns.              [spec: Types]
@@ -154,13 +154,20 @@ resolveAuth(topAccountId, authorization)
   |     +-- if both failed: report A's error when the blob parsed as an
   |         AccessKeyAuthorization but failed a key check, else B's
   |
-  +-- for each entry in `pending`:
-        check depth and total sub-authorization caps
-        descend with path = [account, ...path]       (bottom-up)
-        require resolved payload === entry.expect    (per-edge invariant)
+  +-- if this node was a pending entry:
+  |     require resolved payload === entry.expect    (per-edge invariant)
+  |
+  +-- if `pending` is not empty:
+        refuse if path.length >= maxDepth            (charged to this node)
+        add its length to the running total; refuse if over maxSubAuthorizations
+        resolve every entry at once, each with
+          path = [account, ...path]                  (bottom-up)
+        the first failure anywhere ends the resolution
 ```
 
-Siblings resolve concurrently; a parent and its child cannot. The per-edge
+Siblings resolve concurrently; a parent and its child cannot. Once the result
+is known no new request starts, so a resolution makes at most
+`1 + 2 × (1 + maxSubAuthorizations)` requests. The per-edge
 `expect` equality check is the protocol's principal invariant — it is what
 stops a sub-contract authorizing something its signers never approved.
 

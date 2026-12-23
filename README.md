@@ -41,8 +41,10 @@ that wants to *produce* or *verify* a NEP-641 authorization needs this half,
 and until it exists the standard is only reachable from Rust.
 
 This package is ported from the [Rust reference implementation][rust-ref]
-rather than from the spec prose. Where the two disagree, the code wins and the
-disagreement is written down in [SPEC-NOTES](./docs/SPEC-NOTES.md).
+rather than from the spec prose. Where the two disagree, the code wins.
+[SPEC-NOTES](./docs/SPEC-NOTES.md) lists the questions the spec leaves open,
+and separately every place where this package's output differs from the
+reference's, each on purpose.
 
 ## Status
 
@@ -288,7 +290,7 @@ explain how that is kept true.
 | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Module map, resolution flow, dependency rationale, compatibility |
 | [docs/ROADMAP.md](./docs/ROADMAP.md) | The four stages, current progress, open questions |
 | [docs/ERRORS.md](./docs/ERRORS.md) | Every way a resolution can fail, what to tell the user, and why |
-| [docs/SPEC-NOTES.md](./docs/SPEC-NOTES.md) | Porting observations: ambiguities, spec/code disagreements, decisions and why |
+| [docs/SPEC-NOTES.md](./docs/SPEC-NOTES.md) | Porting observations: where this package diverges from the reference, and choices where the spec is silent |
 | [CHANGELOG.md](./CHANGELOG.md) | Release history |
 
 [SPEC-NOTES](./docs/SPEC-NOTES.md) is the one to read if you are implementing

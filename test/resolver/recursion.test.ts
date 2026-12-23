@@ -67,7 +67,7 @@ describe("limits", () => {
     throw new Error("no request should be made");
   };
 
-  /** SPEC-NOTES #4, asserted: the reference's builder is in `limits`. */
+  /** SPEC-NOTES S4, asserted: the reference's builder is in `limits`. */
   it.each(
     verdicts.limits.map((c) => ({
       ...c,

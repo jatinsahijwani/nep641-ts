@@ -42,7 +42,7 @@ describe("agreement with the reference", () => {
   });
 });
 
-/** Divergences 12 and 13 in SPEC-NOTES, measured on both sides. */
+/** Divergences R1 and R2 in SPEC-NOTES, measured on both sides. */
 describe("deliberate departures from the reference", () => {
   const LOOKUP = "EXPERIMENTAL_view_access_key";
   const { exchanges, blockHash } = recording("full-access-key");

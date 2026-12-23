@@ -12,6 +12,20 @@ If you are implementing NEP-641 in another language, this is the document to
 read. Everything below was verified against source; nothing is inferred from
 the prose alone.
 
+The findings are counted in two lists at the end, and the two are different
+kinds of thing:
+
+- **[Divergences from the reference](#divergences-from-the-reference)**: inputs
+  on which this package's output differs from the Rust reference's, whether in
+  the verdict or only in how a failure is reported.
+- **[Choices where the spec is silent](#choices-where-the-spec-is-silent)**:
+  questions the spec leaves open, or answers only ambiguously, and how they
+  were settled. In each of these this package does what the reference does,
+  or produces the same bytes.
+
+Until 0.4.0 both kinds were numbered together in one table. The
+[old numbers](#numbering-before-040) map onto the new ones.
+
 ## Citations
 
 Two reference trees, pinned at the commits these notes were written against:
@@ -31,8 +45,9 @@ directly — `test/vectors.test.ts` for the stage-1 envelope, and
 `test/access-keys.test.ts`, `test/verify.test.ts`, `test/nep413.test.ts` and
 `test/keys.test.ts` for stage 2. For stage 3, `test/resolver/` replays responses
 recorded from testnet, and compares the outcome with what the reference's own
-resolver makes of the same responses. Findings marked **read from source** are not
-yet exercised by code here.
+resolver makes of the same responses. Stage 4 does the same for graphs of
+sub-authorizations, in `test/resolver/nested.test.ts`. Findings marked **read
+from source** are not yet exercised by code here.
 
 ---
 
@@ -56,8 +71,14 @@ yet exercised by code here.
 - [The block check is skipped where it matters most](#the-block-check-is-skipped-where-it-matters-most)
 - [`JSON.parse` rounds the block timestamp](#jsonparse-rounds-the-block-timestamp)
 - [The resolver depends on `EXPERIMENTAL_*` RPC methods](#the-resolver-depends-on-experimental_-rpc-methods)
+- [The depth and count caps](#the-depth-and-count-caps)
+- [`expect` is compared as a decoded string](#expect-is-compared-as-a-decoded-string)
+- [The spec's algorithm and the reference reach the same verdicts](#the-specs-algorithm-and-the-reference-reach-the-same-verdicts)
+- [After the first failure](#after-the-first-failure)
+- [An unfinished key lookup, below the top level](#an-unfinished-key-lookup-below-the-top-level)
 - [Findings recorded for later stages](#findings-recorded-for-later-stages)
-- [Summary of disagreements](#summary-of-disagreements)
+- [Divergences from the reference](#divergences-from-the-reference)
+- [Choices where the spec is silent](#choices-where-the-spec-is-silent)
 
 ---
 
@@ -734,6 +755,198 @@ with `rpc-rejected` and the method's name as the message, from a node that
 answers `METHOD_NOT_FOUND`. An endpoint that does not offer them looks the same.
 Both names are in one file, `src/resolver/rpc.ts`.
 
+## The depth and count caps
+
+**Status:** verified against the reference, over recorded testnet responses and
+over its own builder.
+
+The spec says only that resolvers SHOULD cap "total sub-authorization count and
+recursion depth" (`nep-0641.md:375`). What each cap measures, and when it is
+checked, is the reference's (`resolver/mod.rs:201-216`), and its pseudo-code
+agrees (`nep-0641.md:405-408`):
+
+| | Depth | Count |
+| - | ----- | ----- |
+| Default | 0 (`resolver/mod.rs:48`) | 0 (`:47`) |
+| Measures | the length of the path of the node that **asks** | every pending entry in the whole graph, counted each time it appears |
+| Checked | when a node returns a non-empty `pending` (`:203`) | when a node's entries arrive, before any of them is resolved (`:209-211`) |
+| Refused when | `path.length >= maxDepth` | the running total `> maxSubAuthorizations` |
+| Charged to | the node that asked | the node that asked |
+| The error carries | the configured cap (`:205`) | the configured cap (`:213-214`) |
+
+So `maxDepth: N` lets a node whose path is `N` long resolve, as a leaf only.
+Depth is checked before count, so with both at zero any `pending` entry
+reports the depth cap. The `chain-3` recording is resolved at depth 3, where it
+is accepted, and at depth 2, where its node at depth 2 is refused; the reference
+agrees on both, and on the node.
+
+**The number in the error is the configured cap, never a count observed during
+the walk.** `MaxDepthExceeded(usize)` and `TooManySubAuthorizations(usize)` are
+built from `self.max_depth` and `self.max_sub_auths`. The recorded verdicts
+confirm it: the reference reports `2` for the fan-out refused at a count cap of
+2, and `3` for the cycle stopped at a depth cap of 3.
+
+**Repeats count, and are resolved again.** The spec does not say whether two
+identical entries are one sub-authorization or two. The reference counts both
+and resolves both, and so does this package: the `fan-3` recording asks the
+same account for the same blob twice. Reusing the first result would not be an
+optimization. It would accept wherever the reference re-resolves, a divergence
+in the verdict as soon as the two resolutions could differ. A cycle is
+permitted "while finite" (`nep-0641.md:128`), and it is the caps that make it
+finite: the `cycle` recording asks its own account forever and is stopped by
+the depth cap, as the reference stops it.
+
+**The builder's coupling is kept, without the order.** `with_max_depth` asserts
+`max_depth <= max_sub_auths` and panics otherwise (`resolver/mod.rs:109-113`),
+which makes the two setters order-dependent: calling `with_max_depth` first
+panics whatever the values. The constraint is sound — each level of depth takes
+at least one sub-authorization — but the ordering rule is an artefact of a Rust
+builder. This package takes both caps in one options object and throws a
+`RangeError` when depth exceeds count.
+
+That equivalence is measured, not argued. The vector generator calls the
+reference's setters, in the one order that can succeed, for every pair from 0 to
+4, and records where it panics: 10 of the 25. `test/resolver/recursion.test.ts`
+requires a `RangeError` at exactly those 10, and none at the other 15.
+Non-finite and non-integer caps are refused too, which a `usize` cannot be.
+
+**Bounded work.** Whatever the caps, one resolution visits at most
+`1 + maxSubAuthorizations` nodes, and makes at most a key lookup and a view
+call for each, plus one request for the block. That is checked on the cycle at
+caps up to 25. A single node can still ask for `maxSubAuthorizations` entries
+at once, and they are resolved at once, as in the reference: the README says
+so, and puts concurrency limits in the transport.
+
+## `expect` is compared as a decoded string
+
+**Status:** verified against recorded testnet responses and the reference.
+
+Each pending entry names the payload its sub-authorization must resolve to,
+and the caller checks `sub.payload == expect` (`nep-0641.md:94`, `:400`): the
+entry must return "exactly its `expect`" (`:366`). The spec does not say
+exactly *what* is compared: the bytes on the wire, the decoded text, or the
+JSON the text might contain.
+
+The reference compares two Rust `String`s (`resolver/mod.rs:351-352`). Each is
+what `serde_json` decoded from a JSON string: `expect` from the parent's
+resolution, and the payload from the child's resolution, or from the signed
+message if the child resolved through a key. `String` equality is byte
+equality of UTF-8. So the comparison is:
+
+- **insensitive to escaping**: `\u00e9` and a raw `é` decode to the same bytes;
+- **sensitive to Unicode normalization**: nothing is normalized;
+- **not JSON-aware**: a payload that contains JSON is compared as text.
+
+Five recordings pin it, each differing from its counterpart in one way only.
+The bytes are as the contracts returned them:
+
+| Recording | `expect` on the wire | payload on the wire | Decoded | Verdict |
+| --------- | -------------------- | ------------------- | ------- | ------- |
+| `expect-escaped` | `"caf\u00e9"`: `63 61 66 5c 75 30 30 65 39` | `"café"`: `63 61 66 c3 a9` | both `63 61 66 c3 a9` | accepted |
+| `expect-astral` | `"\ud83d\ude00"`: `5c 75 64 38 33 64 5c 75 64 65 30 30` | `"😀"`: `f0 9f 98 80` | both U+1F600, `f0 9f 98 80` | accepted |
+| `expect-key-leaf` | `"caf\u00e9"` | the signed message's `payload`, `café` | both `63 61 66 c3 a9` | accepted |
+| `expect-nfd` | `"café"`: `63 61 66 c3 a9` | `"café"`: `63 61 66 65 cc 81` | U+00E9 against U+0065 U+0301 | **refused** |
+| `expect-json-whitespace` | `"{\"a\":1}"` | `"{\"a\": 1}"` | differ by one byte, `20` | **refused** |
+
+The last two are the ones that will be hit in production. In `expect-nfd` the
+two payloads render identically, in any font, and are different strings:
+precomposed `é` is one code point, and `e` followed by a combining acute accent
+is two. Text that passes through an input method, a clipboard or a
+normalizing library can arrive in either form. In `expect-json-whitespace` the
+two payloads are the same JSON value. A contract that parses a payload and
+writes it out again with a different formatter produces this, and the
+reference's own recommended `JsonPayload` is pretty-printed
+(`nep641/src/message.rs:333-339`), so a compact re-serialization of it would
+never match.
+
+Both are refused by the reference, and by this package. Neither is wrong: the
+standard compares what was signed, and anything looser would accept a payload
+the signers never saw in that form. But they are refused with an error that, in
+the reference, prints both strings as they are
+(`resolver/error.rs:29`), which for `expect-nfd` shows the same word twice.
+This package's message escapes everything outside printable ASCII, so the same
+failure reads `resolved to "cafe\u0301", but its parent expects "caf\u00e9"`.
+
+**In JavaScript**, `===` on the decoded strings gives the same answer. It
+compares UTF-16 code units, and two strings have equal code units exactly when
+they have equal code points, provided neither holds an unpaired surrogate. A
+resolution with one is refused when it is parsed, as `serde_json` refuses it,
+so none reaches the comparison. Calling `normalize()` first, or comparing
+parsed JSON, would accept the last two rows, which the reference refuses, and
+the `expect-nfd` and `expect-json-whitespace` tests would fail.
+
+**For contract authors:** set `expect` to a copy of the bytes, never a rebuilt
+value. "Typical wallets set `expect` to their own payload" (`nep-0641.md:94`),
+and copying it is the only form that cannot drift.
+
+## The spec's algorithm and the reference reach the same verdicts
+
+**Status:** the verdicts are verified against the reference on 20 resolutions.
+That which error is reported can vary is read from source.
+
+The spec's caller-side algorithm is informative (`nep-0641.md:386`), and it is
+written as one loop over a stack (`:395-412`). The reference resolves siblings
+concurrently, taking each as it finishes (`resolver/mod.rs:199-238`). Beyond
+that they agree: the same checks, in the same order — `expect`, then depth,
+then count — with the same comparisons, and the spec permits the concurrency
+(`:429`).
+
+**No input was found on which the two reach different verdicts.** Without a
+failure, both visit every node, so both see the same depths and the same total.
+With a failure, both refuse. What can differ is *which* failure is reported,
+and only in a graph where more than one branch can fail. The spec's stack
+reports the same one every time, and the reference reports whichever finishes
+first.
+
+This package follows the spec's semantics with the reference's control flow:
+siblings at once, the first failure ends the resolution. Its tests compare the
+verdict and the payload on every recording. They compare the error, and the
+node it is charged to, only because no recorded graph admits two failures, and
+a test checks that by resolving each failing one ten times with every answer
+delayed at random.
+
+## After the first failure
+
+**Status:** verified by unit test.
+
+"Any failure or mismatch MUST fail the whole verification immediately"
+(`nep-0641.md:366`). The spec does not say what becomes of the work already
+started. The reference returns on the first error (`resolver/mod.rs:235`) and
+drops the pool of futures, cancelling the requests in flight with them.
+
+A JavaScript promise cannot be cancelled, and `RpcTransport` takes no signal:
+adding one would change its signature, and `AbortSignal.any` is missing from
+Node 18, which this package supports. So the resolution returns at once, the
+requests already in flight finish and are not read, and no new request starts.
+That last part is what bounds the work, and a test checks it: a branch that
+answers after the result is known, asking for more, gets nothing further sent.
+
+## An unfinished key lookup, below the top level
+
+**Status:** verified by unit test on a chain made of recorded responses. No
+recording covers it, and the reference cannot be compared here: it reports the
+contract's path.
+
+When a key lookup could not finish and the contract answered, the contract's
+answer is used, as in the reference and the spec (`nep-0641.md:424-425`). If
+that answer is a leaf, it is accepted. If it asks for sub-authorizations, the
+walk continues below it.
+
+But a key that had answered would have taken precedence and ended the branch
+(`:101-105`), with nothing below it and with its own signed payload. So any
+failure that follows — a mismatched `expect` at that node, a cap it runs into,
+or any failure in the branch below it — might not have happened. The reference
+reports that failure. This package reports the unfinished lookup, as
+`temporary`, with the failure attached as `otherAttempt`. Where several such
+nodes lie on the path, the highest is reported, since its key would have ended
+everything below it.
+
+This extends the top-level rule of
+[R2](#divergences-from-the-reference) to the whole graph: never report a
+permanent failure when a temporary one might have succeeded. It changes the
+reported failure and never the verdict, because it runs only once the
+resolution has already failed.
+
 ## Findings recorded for later stages
 
 **Status:** read from source, not yet exercised by code here. Recorded now so
@@ -776,23 +989,6 @@ signature is recoverable, so 65 bytes including the recovery id. Wire form for
 both is `"<curve>:<base58>"` with exact-length checking
 (`access_keys.rs:193-210`, `:253-270`).
 
-### The `max_depth` / `max_sub_auths` coupling
-
-`with_max_depth` asserts `max_depth <= max_sub_auths` and panics otherwise
-(`resolver/mod.rs:109-113`), making the two builder setters order-dependent:
-calling `with_max_depth` before `with_max_sub_authorizations` panics regardless
-of the values. The spec describes the two caps
-(`nep-0641.md:375`) with no coupling between them.
-
-The constraint is sound — depth cannot exceed the total count, since each level
-of depth consumes at least one sub-authorization — but expressing it as an
-order-dependent assertion is a Rust builder-pattern artefact, not part of the
-standard. This package takes a single validated options object instead, so the
-constraint holds without an ordering rule.
-
-Both caps default to **zero**, permitting top-level authorizations only
-(`resolver/mod.rs:47-48`), matching `nep-0641.md:128`. Recursion is opt-in.
-
 ### Error precedence when both interpretations fail
 
 The access-key error surfaces only when the blob parsed as an
@@ -812,42 +1008,97 @@ rejection is explained, never whether the authorization is rejected. See
 
 ---
 
-## Summary of disagreements
+## Divergences from the reference
 
-| # | Topic | Spec | Rust | Taken | Verified |
-| - | ----- | ---- | ---- | ----- | -------- |
-| 1 | Internal `path` orientation | bottom-up, prepend (`:410`) | top-level-first, reverse on serialize (`client.rs:22-24`) | **Spec.** Wire bytes identical; no reversal to misplace. | by vector |
-| 2 | Pre-epoch timestamps | unmentioned | unrepresentable (`u64`) | **Rust.** Reject with a typed error. | by source |
-| 3 | `extra` with no callback URL | populated form only (`:320`) | always emitted, and *required* on read | **Rust.** | by vector |
-| 4 | `max_depth` / `max_sub_auths` | independent (`:375`) | order-dependent assertion (`resolver/mod.rs:109-113`) | **Rust's constraint**, expressed as a validated options object. | stage 3 |
-| 5 | `nonce` JSON encoding | unstated (`:330`) | base64 (`nep413/src/lib.rs:74`) | **Rust.** | by vector |
-| 6 | `path` in Borsh | ambiguous (`:235`) | always encoded | **Rust.** | by vector |
-| 7 | Subsecond rendering | unmentioned | trailing zeros stripped | **Rust.** | by vector |
-| 8 | Unknown fields below the top level | "reduce collisions" (`:291`) | ignored in `msg`, `via` and `extra` | **Rust.** Collision avoidance is one level deep. | by vector |
-| 9 | ed25519 strictness | "curves MUST match" and no more (`:342`) | cofactorless, plus an explicit weak-key check | **Rust.** Ported by hand rather than delegated. | by vector |
-| 10 | secp256k1 recovery byte | unmentioned | range-checked though never used | **Rust.** | by vector |
-| 11 | Curve prefix case | unmentioned (`:300-303`) | case-sensitive here, case-insensitive one crate away | **Rust's strict parser.** | by vector |
-| 12 | Checking each response's block | SHOULD, for every response (`:371`) | skipped by default at the top level (`resolver/mod.rs:343`), and never applied to the key lookup (`resolver/access_keys.rs:112-116`) | **Spec.** Errors included. | by recording |
-| 13 | RPC failure during the key lookup, contract attempt also failed | unmentioned (`:361`) | contract error reported (`resolver/mod.rs:331-336`) | **Neither.** The RPC failure is reported. Classification only; the verdict is the same. | by recording |
+Every input known on which this package's output differs from the Rust
+reference's. **8 entries.** In 3 the verdict differs, and all 3 are in the
+strict direction: this package refuses something the reference accepts. No
+input is known on which this package accepts something the reference refuses.
+In the other 5 only the reported failure differs.
 
-None of these are errors in the NEP. Items 1 and 4 are implementation freedoms
-the spec grants or does not constrain, and 12 is a recommendation the reference
-follows only in part; the rest are details that only become
-visible at the byte level, which is precisely what a reference implementation
-is for.
+| # | What differs | Reference | This package | Kind | Verified |
+| - | ------------ | --------- | ------------ | ---- | -------- |
+| R1 | A response, error or not, naming a block other than the one requested | skipped by default at the top level (`resolver/mod.rs:343`), never checked for the key lookup (`resolver/access_keys.rs:112-116`) | refused as `block-mismatch`, following the spec's SHOULD (`nep-0641.md:371`) | verdict, strict | by recording, derived |
+| R2 | An RPC failure during the key lookup, when the contract attempt also failed | the contract's error (`resolver/mod.rs:331-336`) | the RPC failure | reported failure | by recording, derived |
+| R3 | A key lookup that could not finish, on a node whose contract answered, followed by a failure at or below that node | the later failure | the unfinished lookup, the later failure attached | reported failure | by unit test |
+| R4 | Access-key blobs with an array for an object, `{"nep413": null}` as a schema, or a timestamp with a leap second, more than nine fractional digits, or a separator such as `_` between date and time | read | refused | verdict, strict | read from source |
+| R5 | A resolution that is an array, or holds an array for an entry, or invalid UTF-8 in a value it ignores | read | refused as `malformed-resolution` | verdict, strict | by vector |
+| R6 | Account exists and the key is absent; key is not `FullAccess`; account does not exist and is not the key's | one error, `NoFullAccess` (`resolver/access_keys.rs:107-109`) | three kinds | reported failure | by recording |
+| R7 | A contract with no `w_resolve_auth` method | `ContractError::Panic` | `no-resolver`, from `vm_error` | reported failure | by recording |
+| R8 | The text of a contract's panic | `data`, as Rust debug output (`near-kit-0.13.0/src/client/rpc.rs:439-449`) | `vm_error.ExecutionError`, as the contract wrote it | reported failure | by recording |
 
-If the NEP were to be revised, the ones worth a sentence each are 6, 7 and 2 —
+R1 is the one that matters most, and the one where the spec and the reference
+disagree: the spec asks for the check, and the reference performs it only in
+part. R4 and R5 are refusals no known client can run into. R2, R3 and R6 to R8
+are about telling a user what happened: see [ERRORS](./ERRORS.md).
+
+## Choices where the spec is silent
+
+Questions the spec does not answer, or answers only ambiguously, and how they
+were settled. **15 entries.** In each of these this package does what the
+reference does, or produces the same bytes, so none is a divergence. They are
+listed because an implementer working from the prose alone would have to guess
+each one, and could guess wrong.
+
+| # | Question | Spec | Reference | Taken | Verified |
+| - | -------- | ---- | --------- | ----- | -------- |
+| S1 | Internal `path` orientation | bottom-up, and explicitly left open (`:87`, `:410`) | top-level first, reversed on serialization (`client.rs:22-24`) | **Spec's.** Same bytes on the wire; no reversal to misplace. | by vector, by recording at depth 2 |
+| S2 | Pre-epoch timestamps | unmentioned | unrepresentable (`u64`) | **Reference's.** A typed error. | by source |
+| S3 | `extra` with no callback URL | populated form only (`:320`) | always written, and required on read | **Reference's.** | by vector |
+| S4 | Depth cap above count cap | caps independent (`:375`) | an order-dependent panic (`resolver/mod.rs:109-113`) | **Reference's constraint**, as a `RangeError` from one options object | by vector, at every pair to 4 |
+| S5 | `nonce` JSON encoding | unstated (`:330`) | base64 (`nep413/src/lib.rs:74`) | **Reference's.** | by vector |
+| S6 | `path` in Borsh when empty | ambiguous (`:235`) | always encoded | **Reference's.** | by vector |
+| S7 | Subsecond rendering | unmentioned | trailing zeros stripped | **Reference's.** | by vector |
+| S8 | Unknown fields below the top level | "reduce collisions" (`:291`) | ignored in `msg`, `via` and `extra` | **Reference's.** One level deep. | by vector |
+| S9 | ed25519 equation | "curves MUST match" and no more (`:342`) | cofactorless, plus a weak-key check | **Reference's**, ported by hand | by vector |
+| S10 | secp256k1 recovery byte | unmentioned | range-checked though never used | **Reference's.** | by vector |
+| S11 | Curve prefix case | unmentioned (`:300-303`) | case-sensitive here, case-insensitive one crate away | **Reference's strict parser.** | by vector |
+| S12 | What the count cap counts, and when | "cap total sub-authorization count" (`:375`) | every entry, repeats included, as entries arrive (`resolver/mod.rs:209-216`) | **Reference's.** No result reused. | by recording |
+| S13 | What `expect` equality compares | "exactly its `expect`" (`:366`) | decoded strings: escapes ignored, no normalization, not JSON (`resolver/mod.rs:351-352`) | **Reference's.** | by recording |
+| S14 | Order of resolution, and which failure is reported | one loop over a stack, informative (`:386`, `:395-412`); siblings MAY run at once (`:429`) | siblings at once, first failure wins (`resolver/mod.rs:199-238`) | **Reference's.** Same verdicts either way. | by recording |
+| S15 | Work in flight after the first failure | "fail ... immediately" (`:366`) | dropped, which cancels it (`resolver/mod.rs:235`) | Left to finish unread; nothing new starts | by unit test |
+
+None of these is an error in the NEP. S1 and S14 are freedoms the spec grants
+outright; the rest are details that only become visible at the byte level,
+which is what a reference implementation is for.
+
+If the NEP were revised, the ones worth a sentence each are S6, S7 and S2 —
 whether `path` is encoded when empty, how subsecond digits are rendered, and
-what range a timestamp may take — together with 9 and 10, the two verification
-rules that decide whether a signature is accepted. All of them are decisions an
-implementer must get exactly right, and all of them are currently discoverable
-only by reading Rust.
+what range a timestamp may take — S9 and S10, the two verification rules that
+decide whether a signature is accepted, and S13, how `expect` is compared.
 
-Item 9 is the one that would be worth the most. "All native NEAR Protocol key
-types SHOULD be supported; `access_key` and `signature` curves MUST match"
-(`:342`) is the entire specification of signature verification, and it leaves
-the choice between the cofactored and cofactorless ed25519 equations to the
-implementer. The two disagree on real inputs, and an implementation that picks
-the more permissive one accepts authorizations that deployed contracts reject.
+S9 would be worth the most. "All native NEAR Protocol key types SHOULD be
+supported; `access_key` and `signature` curves MUST match" (`:342`) is the
+entire specification of signature verification, and it leaves the choice
+between the cofactored and cofactorless ed25519 equations to the implementer.
+The two disagree on real inputs, and an implementation that picks the more
+permissive one accepts authorizations that deployed contracts reject.
+
+S13 is the one integrators will hit. Two payloads a person reads as identical
+can fail the comparison, and the spec's "exactly" does not warn them.
+
+### Numbering before 0.4.0
+
+The two lists replace one table of 13, titled *Summary of disagreements*.
+Only two of its entries were divergences from the reference; the other eleven
+were choices the spec leaves open, in which this package already did what the
+reference does. R4 to R8 were described in this file or in
+[ERRORS](./ERRORS.md) without being counted in the table.
+
+| Before | Now |
+| -----: | --- |
+| 1 | S1 |
+| 2 | S2 |
+| 3 | S3 |
+| 4 | S4 |
+| 5 | S5 |
+| 6 | S6 |
+| 7 | S7 |
+| 8 | S8 |
+| 9 | S9 |
+| 10 | S10 |
+| 11 | S11 |
+| 12 | R1 |
+| 13 | R2 |
 
 [nep641]: https://github.com/near/NEPs/blob/master/neps/nep-0641.md

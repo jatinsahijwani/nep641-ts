@@ -196,9 +196,8 @@ is used instead.
 | ------- | ------ | -------- | ---- |
 | Response is for a different block | `resolver/mod.rs:340-348` | `temporary` | `block-mismatch` |
 | Payload does not equal `expect` | `resolver/mod.rs:351-358` | `invalid-request` | `expect-mismatch` |
-| Depth cap exceeded | `resolver/mod.rs:203-207` | `invalid-request` | `max-depth-exceeded` |
-| Count cap exceeded | `resolver/mod.rs:211-216` | `invalid-request` | `too-many-sub-authorizations` |
-| Non-empty `pending`, until stage 4 † | no counterpart | `invalid-request` | `pending-unsupported` |
+| Depth cap exceeded | `resolver/mod.rs:203-207` | `invalid-request`, a [default](#what-fits-none-of-the-three) | `max-depth-exceeded` |
+| Count cap exceeded | `resolver/mod.rs:209-216` | `invalid-request`, a [default](#what-fits-none-of-the-three) | `too-many-sub-authorizations` |
 
 Notes:
 
@@ -214,10 +213,17 @@ Notes:
 - **Depth is checked before count.** With both caps at their default of zero,
   any `pending` entry reports the depth cap. Both name the node that *returned*
   `pending`, not the child that would have been resolved.
+- **`expect-mismatch` is charged to the sub-authorization**, the node whose
+  payload differed, and carries both strings. They are compared as decoded
+  strings, so two payloads that look identical can differ; the message escapes
+  everything outside printable ASCII so the difference shows. See
+  [SPEC-NOTES](./SPEC-NOTES.md#expect-is-compared-as-a-decoded-string).
 - **A cap is the resolver's setting, not a fault in the authorization.** A
-  valid multisig fails a resolver left at the defaults. The category stands,
-  since "unsupported request" is what Gem Wallet's wording covers, and the
-  error carries the limit so an integrator can see which setting to raise.
+  valid multisig fails a resolver left at the defaults, and "sign a new one" is
+  the wrong advice for it. So the caps do not really fit `invalid-request`, and
+  are listed under [what fits none of the three](#what-fits-none-of-the-three).
+  The error carries `limit`, the configured cap and the number the reference's
+  error carries, so an integrator can see which setting to raise.
 - **Siblings race.** They resolve concurrently and the first failure ends the
   walk (`resolver/mod.rs:235`), so when several fail, which one is reported can
   vary between runs.
@@ -295,7 +301,7 @@ No failure changed category, and no new kind was needed.
 ## What fits none of the three
 
 A contract rejection fits none of them, and has its own
-[state](#three-categories-and-a-fourth-state). Two more failures do not fit
+[state](#three-categories-and-a-fourth-state). Three more failures do not fit
 either. The resolver does know what happened in these, so they are filed under
 the nearest category, and that category is a default rather than a finding:
 
@@ -305,6 +311,13 @@ the nearest category, and that category is a default rather than a finding:
 2. **A refused or unintelligible RPC response.** An expired API key is the
    integrator's problem. Retrying will not fix it, and the user cannot. Filed
    under `temporary`.
+3. **A cap exceeded**, `max-depth-exceeded` or `too-many-sub-authorizations`.
+   The authorization may be perfectly valid, and the verifier's setting is what
+   refuses it. Nothing the user can sign will help; the integrator can raise
+   the cap. Filed under `invalid-request`, because the published mapping put it
+   there and Gem Wallet's wording, "an invalid **or unsupported** request",
+   covers a request this verifier does not support. Against a graph built to
+   exhaust the resolver, a cycle for example, the category is exact.
 
 The reasons are under [Calls made](#calls-made).
 
@@ -369,11 +382,34 @@ if the contract attempt timed out, because there the spec is explicit.
 - **No block could be fetched.** Neither attempt can finish, but the checks on
   the message itself need no block. If one of them failed, it is reported, as a
   failed key check is above. Otherwise the RPC failure is, with no node.
-- **The contract returned `pending`.** It did not fail, so there is one error
-  and not two. `pending-unsupported` is reported ahead of a failed key check, as
+- **The contract answered, and something failed after.** A mismatched
+  `expect` at that node, a cap it runs into, or a failure anywhere below it.
+  The contract did not fail, so there is one error and not two. The failure is
+  reported, with the node's failed key check attached when there was one, as
   the reference reports its depth cap at default limits
-  (`resolver/mod.rs:203-207`). A key lookup that could not finish is still
-  reported first, for the reason just given.
+  (`resolver/mod.rs:203-207`). But a key lookup that could not finish is
+  reported first, for the reason just given, now applied to the whole graph: a
+  key that had answered would have taken precedence and ended the branch, so
+  the later failure might not have happened. If several nodes on the path had
+  one, the highest is reported. This, too, changes the explanation and never
+  the verdict. See
+  [SPEC-NOTES](./SPEC-NOTES.md#an-unfinished-key-lookup-below-the-top-level).
+
+### Below the top level
+
+Every node is resolved the same way, so all of the above applies to each
+sub-authorization unchanged, and the reported failure names the node it
+happened at. When both of a sub-authorization's attempts fail, precedence picks
+one exactly as at the top level, and the other is kept. That case needs no kind
+of its own: a "both failed" kind would replace a precise category with a vague
+one, while the reported failure keeps its own category and `otherAttempt` keeps
+the rest. The recordings check it on a sub-authorization whose key check fails
+on an account with no contract: the reference reports the access-key error, and
+so does this package.
+
+When more than one branch fails, the first to fail ends the resolution and is
+the one reported. Which one that is can change from one call to the next. Only
+the verdict is guaranteed.
 
 ### The other error is kept
 
@@ -408,8 +444,10 @@ must survive untouched:
 - **Forward the original blob.** Pass `w_resolve_auth` the string that arrived,
   not `formatAccessKeyAuthorization(parseAccessKeyAuthorization(blob))`.
   Sub-authorizations are opaque too (`nep-0641.md:367`).
-- **Compare `expect` as a string**, not as parsed JSON
-  (`resolver/mod.rs:351-352`).
+- **Compare `expect` as a string**, not as parsed JSON and not normalized
+  (`resolver/mod.rs:351-352`). And when writing a contract, set `expect` to a
+  copy of the payload's bytes, never a rebuilt value: see
+  [SPEC-NOTES](./SPEC-NOTES.md#expect-is-compared-as-a-decoded-string).
 
 ## Shape
 
@@ -424,10 +462,10 @@ type ResolveFailure = {
   node: { accountId: AccountId; path: readonly AccountId[] } | null;
   /** Text from the contract or the RPC node, untouched, when there is any. */
   message?: string; // required on "contract-rejected"
-  /** The attempt that precedence did not report, when both failed. */
+  /** What precedence did not report: the other attempt, or what an unfinished key lookup was put ahead of. */
   otherAttempt?: ResolveFailure | { kind: "not-access-key"; message: string };
   // ...and what is specific to the kind: `accessKey`, `expected` and
-  // `received`, `timestamp` and `blockTimestamp`
+  // `received`, `timestamp` and `blockTimestamp`, `limit`
 };
 
 class ResolveError extends Nep641Error {
@@ -441,9 +479,13 @@ Two things changed from the sketch this note first proposed:
 
 - **`block-mismatch.received` can be null.** A response may fail to name any
   block, and that is no better than naming the wrong one.
-- **`expect-mismatch`, `max-depth-exceeded` and `too-many-sub-authorizations`
-  are not in the union yet.** They arrive with recursive resolution. Until then
-  nothing can produce them.
+- **A cap error carries `limit`, the configured cap**, as the reference's
+  does. It is not a count observed during the walk, which would be partial,
+  and would vary when siblings race.
+
+`pending-unsupported`, which 0.3.0 reported for any sub-authorization, is gone.
+At the default caps the same authorization is refused with
+`max-depth-exceeded`, `limit: 0`, as the reference refuses it.
 
 A wallet that wants three messages, plus the contract's own words for the fourth
 state, switches on `category`. One that wants more switches on `kind`. New kinds

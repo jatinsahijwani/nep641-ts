@@ -97,17 +97,21 @@ Resolution of a *single* authorization against chain state.
 
 ## Stage 4 — Recursive resolution
 
-**Planned.**
+**Complete**, for 0.4.0.
 
 The full graph walk.
 
-- [ ] Recursive descent through `pending`, path extended bottom-up
-- [ ] Per-edge `expect` equality, failing the whole resolution immediately on
-      mismatch
-- [ ] Depth and total sub-authorization caps, both defaulting to zero
-      (top-level only) as the reference resolver does
-- [ ] Concurrent sibling resolution
-- [ ] Cycle safety via the depth cap
+- [x] Recursive descent through `pending`, path extended bottom-up
+- [x] Per-edge `expect` equality, compared as decoded strings, failing the
+      whole resolution immediately on mismatch
+- [x] Depth and total sub-authorization caps, both defaulting to zero
+      (top-level only) as the reference resolver does, refused together with a
+      `RangeError` wherever the reference's builder panics
+- [x] Concurrent sibling resolution; no request starts once the result is
+      known, so work is bounded by the count cap
+- [x] Cycle safety via the caps
+- [x] Tests that replay graphs recorded from testnet, and compare the outcome
+      with the reference's own resolver
 
 **Deliverable:** `resolveAuth(accountId, authorization)` end to end, covering
 multisigs and extension wallets.
