@@ -8,7 +8,7 @@ against:
 | `nep641-vectors` | `test/fixtures/offchain-message-vectors.json` | 1 |
 | `nep641-access-key-vectors` | `test/fixtures/access-key-vectors.json` | 2 |
 | `nep641-resolution-vectors` | `test/fixtures/resolution-vectors.json` | 3 |
-| `nep641-resolver-verdicts` | `test/fixtures/resolver-verdicts.json` | 3 |
+| `nep641-resolver-verdicts` | `test/fixtures/resolver-verdicts.json` | 3, 4 |
 
 All **link the reference implementation directly** (`defuse-nep641`) rather
 than reimplementing anything. Every value they emit — Borsh encodings, the
@@ -167,6 +167,33 @@ for another block, and one that failed.
 The reference is pinned to the recorded block with `at_block`. Left at its
 default it would ask for the final block by finality, and the recordings hold
 requests by hash.
+
+A request the reference makes that was not recorded fails the run. It is not
+answered with an error, because the reference would then report an RPC
+failure, and that would look like a verdict.
+
+## Stage 4 — `resolver-verdicts.json`, `nested`
+
+What the reference makes of each verdict defined in
+[`nested.json`](../fixtures/README.md#recursive-resolution), at the caps that
+verdict names. They are set with `with_max_sub_authorizations` first and
+`with_max_depth` second, the only order that does not panic.
+
+The section keeps the fixture's two numbers apart. `graphs_recorded` is how
+many graphs testnet answered for. `verdicts_compared` is how many resolutions
+the reference was run over, split into those over recorded answers only and
+those that are `derived`, where one answer was replaced with an HTTP 503
+testnet never gave. A verdict marked `derived` must never be described as
+recorded.
+
+Where the reference refused, `at` names the node it blamed: the account, then
+its path bottom-up, the orientation used throughout this package and the
+reverse of the reference's own `rev_path`. For a cap error `limit` is the
+number the reference's error carries.
+
+The reference resolves siblings concurrently, so in a graph where two
+branches can fail, which one it blames can change between runs. No graph here
+admits two failures, and five consecutive runs produced identical output.
 
 ## See also
 

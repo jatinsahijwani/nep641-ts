@@ -11,6 +11,287 @@
       "payload": null
     }
   ],
+  "nested": {
+    "graphs_recorded": 15,
+    "verdicts": [
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "depth-1-key",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "depth-1-key",
+        "payload": "Hello, Near!"
+      },
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "depth-2-path",
+        "max_depth": 2,
+        "max_sub_authorizations": 2,
+        "name": "depth-2-path",
+        "payload": "Hello, Near!"
+      },
+      {
+        "at": {
+          "account_id": "contract.nep641-fixtures.testnet",
+          "limit": 0,
+          "path": []
+        },
+        "derived": false,
+        "error": "MaxDepthExceeded",
+        "graph": "depth-2-path",
+        "max_depth": 0,
+        "max_sub_authorizations": 0,
+        "name": "depth-2-path-default-limits",
+        "payload": null
+      },
+      {
+        "at": {
+          "account_id": "nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "relay.nep641-fixtures.testnet",
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "AccessKey::InvalidPath",
+        "graph": "depth-2-reversed-path",
+        "max_depth": 2,
+        "max_sub_authorizations": 2,
+        "name": "depth-2-reversed-path",
+        "payload": null
+      },
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "chain-3",
+        "max_depth": 3,
+        "max_sub_authorizations": 3,
+        "name": "chain-3-at-depth-cap",
+        "payload": "Hello, Near!"
+      },
+      {
+        "at": {
+          "account_id": "relay.nep641-fixtures.testnet",
+          "limit": 2,
+          "path": [
+            "relay.nep641-fixtures.testnet",
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "MaxDepthExceeded",
+        "graph": "chain-3",
+        "max_depth": 2,
+        "max_sub_authorizations": 3,
+        "name": "chain-3-over-depth-cap",
+        "payload": null
+      },
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "fan-3",
+        "max_depth": 1,
+        "max_sub_authorizations": 3,
+        "name": "fan-3-at-count-cap",
+        "payload": "Hello, Near!"
+      },
+      {
+        "at": {
+          "account_id": "contract.nep641-fixtures.testnet",
+          "limit": 2,
+          "path": []
+        },
+        "derived": false,
+        "error": "TooManySubAuthorizations",
+        "graph": "fan-3",
+        "max_depth": 1,
+        "max_sub_authorizations": 2,
+        "name": "fan-3-over-count-cap",
+        "payload": null
+      },
+      {
+        "at": {
+          "account_id": "relay.nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "InvalidPayload",
+        "graph": "expect-mismatch",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "expect-mismatch",
+        "payload": null
+      },
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "expect-escaped",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "expect-escaped",
+        "payload": "café"
+      },
+      {
+        "at": {
+          "account_id": "relay.nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "InvalidPayload",
+        "graph": "expect-nfd",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "expect-nfd",
+        "payload": null
+      },
+      {
+        "at": {
+          "account_id": "relay.nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "InvalidPayload",
+        "graph": "expect-json-whitespace",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "expect-json-whitespace",
+        "payload": null
+      },
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "expect-astral",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "expect-astral",
+        "payload": "😀"
+      },
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "expect-key-leaf",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "expect-key-leaf",
+        "payload": "café"
+      },
+      {
+        "at": null,
+        "derived": false,
+        "error": null,
+        "graph": "siblings",
+        "max_depth": 1,
+        "max_sub_authorizations": 2,
+        "name": "siblings",
+        "payload": "Hello, Near!"
+      },
+      {
+        "at": {
+          "account_id": "relay.nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": true,
+        "error": "Rpc",
+        "graph": "siblings",
+        "max_depth": 1,
+        "max_sub_authorizations": 2,
+        "name": "siblings-relay-unavailable",
+        "payload": null
+      },
+      {
+        "at": {
+          "account_id": "nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": true,
+        "error": "Contract::NoResolve",
+        "graph": "siblings",
+        "max_depth": 1,
+        "max_sub_authorizations": 2,
+        "name": "siblings-key-lookup-unavailable",
+        "payload": null
+      },
+      {
+        "at": {
+          "account_id": "nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "AccessKey::InvalidSignature",
+        "graph": "sub-both-failed",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "sub-both-failed",
+        "payload": null
+      },
+      {
+        "at": {
+          "account_id": "relay.nep641-fixtures.testnet",
+          "limit": null,
+          "path": [
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "Contract::Panic",
+        "graph": "sub-contract-rejected",
+        "max_depth": 1,
+        "max_sub_authorizations": 1,
+        "name": "sub-contract-rejected",
+        "payload": null
+      },
+      {
+        "at": {
+          "account_id": "contract.nep641-fixtures.testnet",
+          "limit": 3,
+          "path": [
+            "contract.nep641-fixtures.testnet",
+            "contract.nep641-fixtures.testnet",
+            "contract.nep641-fixtures.testnet"
+          ]
+        },
+        "derived": false,
+        "error": "MaxDepthExceeded",
+        "graph": "cycle",
+        "max_depth": 3,
+        "max_sub_authorizations": 3,
+        "name": "cycle-stopped-by-depth-cap",
+        "payload": null
+      }
+    ],
+    "verdicts_compared": {
+      "derived": 2,
+      "over_recorded_answers": 18
+    }
+  },
   "recorded": [
     {
       "error": null,
