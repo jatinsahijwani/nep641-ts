@@ -97,7 +97,7 @@ Resolution of a *single* authorization against chain state.
 
 ## Stage 4 — Recursive resolution
 
-**Complete**, for 0.4.0.
+**Complete.** Released in 0.4.0.
 
 The full graph walk.
 

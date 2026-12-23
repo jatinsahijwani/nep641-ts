@@ -21,11 +21,11 @@ approvals — without the account needing a NEAR access key. It standardizes:
 This package is the client half of that standard: the message envelope, the
 canonical hash, the NEP-413 mapping, and an offchain resolver.
 
-> **Scope.** The resolver walks the whole graph: recursive `pending`
+> **Scope.** 0.4.0 resolves the whole graph: recursive `pending`
 > sub-authorizations, the `expect` check on every edge, and caps on depth and
 > on the total number of sub-authorizations. Both caps default to zero, as the
 > reference's do, so only top-level authorizations resolve until you raise
-> them. This ships in 0.4.0; 0.3.0 resolves top-level authorizations only.
+> them.
 
 ## Why it exists
 
@@ -48,8 +48,8 @@ reference's, each on purpose.
 
 ## Status
 
-Stages 1 and 2 of four are complete, and so is the resolver of stage 3. All of
-it is in **0.3.0**, along with one small breaking change listed in the
+Stages 1, 2 and 4 of four are complete, and so is the resolver of stage 3. All
+of it is in **0.4.0**, along with one breaking change listed in the
 [CHANGELOG](./CHANGELOG.md).
 
 | Stage | Scope | Status |
@@ -57,7 +57,7 @@ it is in **0.3.0**, along with one small breaking change listed in the
 | 1 | `OffchainMessage` and the canonical hash | **Complete** |
 | 2 | `AccessKeyAuthorization` and the NEP-413 mapping | **Complete** |
 | 3 | `RpcResolver`: block pinning, key/contract resolution | **Resolver complete**, payload formatting left |
-| 4 | Recursive pending resolution, `expect` checks, limits | **Complete**, for 0.4.0 |
+| 4 | Recursive pending resolution, `expect` checks, limits | **Complete** |
 
 What works today: you can build an `OffchainMessage`, compute the canonical
 hash that every NEP-641 signature commits to, map it onto the NEP-413 payload
