@@ -11,5 +11,8 @@ tools/vectors/target/
 # Throwaway testnet keys for the fixture recorder. Never commit these: the
 # fixtures carry only public keys and signed blobs.
 tools/fixtures/.keystore/
+# The relay account's key. Covered by the line above; named so that moving the
+# keystore cannot quietly expose it.
+tools/fixtures/.keystore/relay.json
 tools/fixtures/target/
 tools/fixtures/contract/target/

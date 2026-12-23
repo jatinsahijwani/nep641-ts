@@ -7,6 +7,7 @@
  *     npx tsx tools/fixtures/record.ts before-rotation
  *     npx tsx tools/fixtures/record.ts after-rotation
  *     npx tsx tools/fixtures/record.ts errors
+ *     npx tsx tools/fixtures/record.ts nested
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -17,6 +18,10 @@ import {
   parseAccessKeyAuthorization,
   verifyAccessKeyAuthorization,
 } from "../../src/index.js";
+import {
+  ResolutionParseError,
+  parseAuthorizationResolution,
+} from "../../src/resolver/resolution.js";
 
 const ENDPOINT = "https://rpc.testnet.fastnear.com";
 
@@ -59,11 +64,21 @@ async function record(method: string, params: unknown): Promise<Exchange> {
 
 /** The key a resolver looks up, or null if it never gets that far. */
 function keyToLookUp(scenario: Scenario): string | null {
+  return keyAt(scenario.account_id, scenario.authorization, []);
+}
+
+/** The same, for a node anywhere in the graph. `path` is bottom-up. */
+function keyAt(
+  accountId: string,
+  authorization: string,
+  path: readonly string[],
+): string | null {
   try {
-    const auth = parseAccessKeyAuthorization(scenario.authorization);
+    const auth = parseAccessKeyAuthorization(authorization);
     return auth.msg.chainId === "testnet" &&
-      auth.msg.signerId === scenario.account_id &&
-      auth.msg.path.length === 0 &&
+      auth.msg.signerId === accountId &&
+      auth.msg.path.length === path.length &&
+      auth.msg.path.every((id, i) => id === path[i]) &&
       verifyAccessKeyAuthorization(auth)
       ? formatPublicKey(auth.accessKey)
       : null;
@@ -83,8 +98,13 @@ function viewKey(accountId: string, publicKey: string, blockHash: string) {
   });
 }
 
-function resolveAuth(accountId: string, blob: string, blockHash: string) {
-  const args = JSON.stringify({ path: [], authorization: blob });
+function resolveAuth(
+  accountId: string,
+  blob: string,
+  blockHash: string,
+  path: readonly string[] = [],
+) {
+  const args = JSON.stringify({ path, authorization: blob });
   return record("EXPERIMENTAL_call_function", {
     account_id: accountId,
     method_name: "w_resolve_auth",
@@ -154,6 +174,103 @@ async function recordErrors(scenarios: Scenario[]) {
   return { errors };
 }
 
+interface NestedScenarios {
+  graphs: Scenario[];
+  verdicts: { name: string; graph: string; derived: object | null }[];
+}
+
+/**
+ * Deep enough for every finite graph, and one level past the depth cap the
+ * cycle is resolved with.
+ */
+const WALK_DEPTH = 4;
+
+/**
+ * Records every request a resolver could make for each graph.
+ *
+ * Walks the graph itself, one request at a time and with no caps, rather than
+ * running the resolver under test: what gets recorded must not depend on the
+ * code it is recorded to check. A request the reference makes and this walk
+ * did not is reported by the reference's replay as unrecorded.
+ */
+async function recordNested({ graphs, verdicts }: NestedScenarios) {
+  const status = await record("status", []);
+  const { block, hash } = await finalBlock();
+  const blockByHash = await record("block", { block_id: hash });
+
+  const recorded = [];
+  for (const graph of graphs) {
+    const exchanges: Exchange[] = [];
+    const seen = new Set<string>();
+    const once = async (send: () => Promise<Exchange>, key: string) => {
+      if (seen.has(key)) {
+        return null;
+      }
+      seen.add(key);
+      const exchange = await send();
+      exchanges.push(exchange);
+      return exchange;
+    };
+
+    const walk = async (
+      accountId: string,
+      authorization: string,
+      path: string[],
+    ): Promise<void> => {
+      const key = keyAt(accountId, authorization, path);
+      if (key !== null) {
+        await once(
+          () => viewKey(accountId, key, hash),
+          JSON.stringify(["key", accountId, key]),
+        );
+      }
+      const call = await once(
+        () => resolveAuth(accountId, authorization, hash, path),
+        JSON.stringify(["call", accountId, authorization, path]),
+      );
+      if (call === null || path.length >= WALK_DEPTH) {
+        return;
+      }
+      const result = JSON.parse(call.body).result?.result;
+      if (!Array.isArray(result)) {
+        return;
+      }
+      let pending;
+      try {
+        pending = parseAuthorizationResolution(Uint8Array.from(result)).pending;
+      } catch (error) {
+        if (error instanceof ResolutionParseError) {
+          return;
+        }
+        throw error;
+      }
+      for (const sub of pending) {
+        await walk(sub.accountId, sub.authorization, [accountId, ...path]);
+      }
+    };
+
+    await walk(graph.account_id, graph.authorization, []);
+    recorded.push({ ...graph, exchanges });
+    console.log(`${graph.name}: ${exchanges.length} requests`);
+  }
+
+  const derived = verdicts.filter((v) => v.derived !== null).length;
+  return {
+    // Two different numbers, never to be added together or confused: how many
+    // graphs testnet answered for, and how many verdicts are compared over
+    // them. Some verdicts share a graph under different caps, and the derived
+    // ones replace a recorded answer with one testnet never gave.
+    graphs_recorded: recorded.length,
+    verdicts_defined: {
+      over_recorded_answers: verdicts.length - derived,
+      derived,
+    },
+    shared: [status, block, blockByHash],
+    graphs: recorded,
+    verdicts,
+  };
+}
+
 const here = (path: string) => new URL(path, import.meta.url);
 const all: Scenario[] = JSON.parse(
   readFileSync(here("./scenarios.json"), "utf8"),
@@ -175,8 +292,15 @@ switch (session) {
   case "errors":
     result = await recordErrors(all);
     break;
+  case "nested":
+    result = await recordNested(
+      JSON.parse(readFileSync(here("./nested-scenarios.json"), "utf8")),
+    );
+    break;
   default:
-    throw new Error("usage: record.ts before-rotation|after-rotation|errors");
+    throw new Error(
+      "usage: record.ts before-rotation|after-rotation|errors|nested",
+    );
 }
 
 writeFileSync(

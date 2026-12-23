@@ -1,0 +1,894 @@
+{
+  "endpoint": "https://rpc.testnet.fastnear.com",
+  "recorded_at": "2026-12-23T19:52:14.457Z",
+  "graphs_recorded": 15,
+  "verdicts_defined": {
+    "over_recorded_answers": 18,
+    "derived": 2
+  },
+  "shared": [
+    {
+      "request": {
+        "method": "status",
+        "params": []
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"chain_id\":\"testnet\",\"genesis_hash\":\"FWJ9kR6KFWoyMoNjpLXXGHeuiy7tEY6GmoFeCA5yuc6b\",\"latest_protocol_version\":89,\"node_key\":null,\"node_public_key\":\"ed25519:vknQwA6gp5wvADawPZEX1TC1bgBvo1VAZhFLebThbsi\",\"protocol_version\":89,\"rpc_addr\":\"0.0.0.0:3030\",\"sync_info\":{\"earliest_block_hash\":\"12pNqPVXotF14Q7y15ox6CR86G5MyxrJULHXPk1qL5g4\",\"earliest_block_height\":283304455,\"earliest_block_time\":\"2026-12-22T13:37:15.151021709Z\",\"epoch_id\":\"Dcf3uXmDzmm4m3ZHRZF6urHuNfJcwSpytWxRceRWCSAZ\",\"epoch_start_height\":283477255,\"latest_block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"latest_block_height\":283489403,\"latest_block_time\":\"2026-12-23T19:51:40.273786970Z\",\"latest_state_root\":\"Cw9DgK3bRmCrJMX8iAnedg3ENcvyQbzbtCFNfZVLrjJU\",\"syncing\":false},\"uptime_sec\":366235,\"validator_account_id\":null,\"validator_public_key\":null,\"validators\":[{\"account_id\":\"node0\"},{\"account_id\":\"node1\"},{\"account_id\":\"kiln.pool.f863973.m0\"},{\"account_id\":\"node2\"},{\"account_id\":\"node3\"},{\"account_id\":\"aurora.pool.f863973.m0\"},{\"account_id\":\"01node.pool.f863973.m0\"},{\"account_id\":\"stakely_v2.pool.f863973.m0\"},{\"account_id\":\"legends.pool.f863973.m0\"},{\"account_id\":\"validator4.testnet\"},{\"account_id\":\"validator5.testnet\"},{\"account_id\":\"validator6.testnet\"},{\"account_id\":\"validator7.testnet\"},{\"account_id\":\"validator8.testnet\"},{\"account_id\":\"ni.pool.f863973.m0\"},{\"account_id\":\"syn.pool.f863973.m0\"},{\"account_id\":\"ts.pool.f863973.m0\"},{\"account_id\":\"lunanova2.pool.f863973.m0\"},{\"account_id\":\"validator9.testnet\"},{\"account_id\":\"validator10.testnet\"}],\"version\":{\"build\":\"2.15.2\",\"commit\":\"9f1d56366df7f77f2c3508336a602348ffda236a\",\"rustc_version\":\"1.95.0\",\"version\":\"2.15.2\"}},\"id\":\"nep641\"}"
+    },
+    {
+      "request": {
+        "method": "block",
+        "params": {
+          "finality": "final"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"author\":\"node3\",\"chunks\":[{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"3X7p3BD2XXASQLuod9wYNLCxfWf492UgVbGAuBT1b9Go\",\"congestion_info\":{\"allowed_shard\":1,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"52yKEBwobqiTHMs1wqPgxRFjSnbMvxFAQ54GVh6Spyiq\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":10,\"signature\":\"ed25519:4mTBpaKWvwHVsNMPgRFbs79hmxmzao6cxW2wxHfyXpGJ2MwfJ1n42SvMPUpgNaANyKUZYztuFwkZaY68q6RW781D\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"89KDifxyTbrzdgBJDHNKnnE1MvNQAnFUd7YwvVxazVVu\",\"congestion_info\":{\"allowed_shard\":12,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"6NdBn4znENwqc3eQnqRR3d5pvgkCqvu2XTcNpLGVBgWk\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":11,\"signature\":\"ed25519:3gUk2Xsf4Sw4PwxE9rx1eb8wpfvPEUKHFTidBmxj2mip1yWihZp1t4qKYPgf9UJmqnQVHzHV3ovyA5ZUWqbBNYJo\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"FAxrED8UuisxrwUsNnHYca6ffRzYWyKfc4cnjnxmuwX3\",\"congestion_info\":{\"allowed_shard\":13,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"5ZbCe1fcAtxRW576QZ9hiJU64ng2NA7J4wSjv3Ao9x3y\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":1,\"signature\":\"ed25519:VUEt7hJ7AWRyaJxTqFwit66kifYVuu1CzroRZYQYDoBGFqm4JJkr6xmFntpZX5XjasrWxwp2Vm1qkGnzMZUHW6i\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"9WygqD8Gf1mJK5YJeq6UDRuzTMeXoMoNWhYvsgyGYNcJ\",\"congestion_info\":{\"allowed_shard\":9,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"Ftxiy2T3Y8a8LF72FU6AsMgGHniRSLqv5KSoHesbTSmg\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":12,\"signature\":\"ed25519:dF1T6qYAQNmBNAkS6Cq9aHSRpnDfEMpANtWnp6epKvaEVyMZUMxwDAkXoix9hkcLLCQqMW4ms1exbQTiJBWsvTB\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"FBo8fenCrPPDJBs3j2mnpmmMPTbYpSbp5cpb4ZuA5V3i\",\"congestion_info\":{\"allowed_shard\":6,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"6VzR8zrJguvNmVp6jXVK4pcXc5ddkSFsgdZLi3FKe6V3\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":13,\"signature\":\"ed25519:44yRbabjN9S4C8zLgvZpnqHPbX1e1a3u1ZZpsdQd7Wb85bWZxncNDd4dLd4jTCiLE1Bqb7PUhjxE1mMf7jrzG89m\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"A7N9BoNYmn7BPSZFbhWgxNXFbBYRY2nNCD6yznowSqPW\",\"congestion_info\":{\"allowed_shard\":7,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"3XtgeSX7xdcZvyah46rGv3bXv7YMqnP6YTYNPMSU4v4c\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":9,\"signature\":\"ed25519:4GiQyEcYDTE4wAGFcUwePZBKeULhPZ21JAvFSGj9oYWX4Tqipz4gk2eHPDsY5iATMfAGvgFDcdfvyWNdYw83UPdA\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"4ECt5EaRhC9UTwZi8W4B7vyeV9gnX9rCRwcmD1hcm66t\",\"congestion_info\":{\"allowed_shard\":4,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"BZZ1w4raPzj1CFvDzKWwAWcsVEA5ZS7L4FgYEKkvPypo\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":6,\"signature\":\"ed25519:63xovqo1LJ3sMwQVoK9Sx8QgJJkcURTXuBKgNxH4jWTRVYJwrKAzvSa2xg8BrCxoxc6ryxSiNyWPixGeHrSMNeFy\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"BYjYjihDzvpZVdrGtofWz9q63LBHmgDVPpKZJdqaSJ8F\",\"congestion_info\":{\"allowed_shard\":5,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":385,\"encoded_merkle_root\":\"C1LjbknCm3yzfcKu7SudH8XiU5fmMAkAHFsjj1L5PGK9\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"Ah9fBwgQ9bMXrcrjbAj3vupmMAD4j9XYcYG6Bxkpex8i\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":7,\"signature\":\"ed25519:5xyPF7zLNxCHFGWbPsYCptugzRqQ1cQ9k8k9XQQZUpJBp7Kcfz2Cb68nSELydvuMfF53EhKPwbfXCSiDwV5yFiJy\",\"tx_root\":\"9WX43mEJZRqjXstigJBs7Aa2fGZeHe2XyEFXJDyAGfxp\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"EytmZGL28Sm7F7sw9Bpb1Uw9xm95awKhJQZiAgqcAyF\",\"congestion_info\":{\"allowed_shard\":10,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"BUu1oBCTKrpSrpDYi8v5Fcf4gcjyvn3mH6GJrNEvgw6W\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":4,\"signature\":\"ed25519:3YH1vReCVRKbjD21wL7DgKn6jGfTWz639Dy5MbeinbynTUHWhjSsjyCM9iNMQJS2ha8nXdKLuZp3SvPtmJ6E4MGc\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"FtMY3AohHKTBuN44r2dTZHZ555F6vRN8T6XLEjBUwa8A\",\"congestion_info\":{\"allowed_shard\":11,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"HZR6d5Xsi1axD84ujbVYEBwKzG52cSRLLhVB6ME5c6Jh\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":5,\"signature\":\"ed25519:5vBoecZuxuVaLvXNQ99MffR6xcLLjMNtjy5HAz3SpmrQfauBen5u8BqxLv1Z1i2oKgeDyqEHD8LEpo2DoqEBeKuo\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"}],\"header\":{\"approvals\":[\"ed25519:54XNBx6s36igpfbs4zLLwC3FfBbJdMN33DS5eQhuPu9ZgJUeTEgCoZ98yaqMwV9NbgUTijN7Qc4yHKSYMiRTFDQP\",\"ed25519:3eEt5g1U52sYkqNteyhJbxS767NZaEAh7jEDNMcbqYhHiWnQG8ddcH6UtpVXZ5nAezmu6LrYKhrEJ4ATZ8BbQFBP\",null,null,\"ed25519:4QDzLH8a2nsGjYdnmLtbPZTUYdLd5aSJxMKza56h183E47RG48zHuSJy6sYbpE3StSvBWsX4Yr2bwEUxDNFpCedB\",\"ed25519:37uw8EHfZ3eTsYdZbGPhws8diLPbSsCZPR7p8KA4FnRJYMkstBEB7NLXQdzMf4GUd84onVQ2PDyxKjDBYt8WjcEk\",\"ed25519:3xpk4g2CYXS4PeKCsMKQYBaiVNKDwpGmT1ZGTJkT37AwFuiYtgQSSCkM9PrH7yiTnV1kU7E2XTJUb9MRUu5qJNLP\",\"ed25519:SL4sNsc4T3xbDUEQMkjeewHepsCZATTB6XFWG5VxmAFraK1DjbR7ejHqjE9YHFcBzVi9eaRDitquY2oaL73rWPp\",\"ed25519:27FHgfhwnDt3jwRmy7JW13GdYKN9MHsPmSSNqycYoHzaapDFimSbc8HxkwGkzzX8k6qJCCQb74T3aV254tLP9jZR\",\"ed25519:2NiWWwQzGgQb9KPSosyyY7XV5fKivVw36dzyUvWo5rW5khCeqFdiCUo4z5bxk8p55jEYLXapcxAqTJvm87gcYfnV\",\"ed25519:4unW3xKZB9SmZjzL78MEw4j5KxTpESnRKcvFAQs8Txcr4myfbdupVCXpTywCQV3457Qs9sVLTb8zVehLeghaN3hL\",\"ed25519:56Cu9HUTeu1AfmFinaytr8k692d649c59rt9Pj7je2CefdZmLAksVCE7NUVCa7yarVndooLrPCdRZ5MWydPD6aTu\",\"ed25519:3F53xR585WmaZDuGwDS5x7NQQxBMYfB9rEZ4NkZgjRUThGkDdXjGRj2jxzdhL4PkCY1g6ZuuntEyS3fNVUXxKaxj\",\"ed25519:2oYkesCMRphQyT28shpt2C9SHtjoiEN1ELyJqnCeycRAE4CZy2R9Nhj5AFDNgiUn7Z9DVVbcAFm1h36ExgZni1Gb\",\"ed25519:365mfQ8X7tyBYAurqchLNLh9wW8qNHQiZqBzKJEX3y6RwxEWse45v8oA9uN4NSzGg4uhPNTB2Te6Qxb5CF3zdtsK\",null,\"ed25519:DwiM6ToZ7EFGdPsQyRsA4TfSV4LD5qtuxsZBBtE3tZj2LZhcDMwvnXt3i2zm7NLqbq5PSXHdBa1oNYNLipn29ph\",null,\"ed25519:h8gszxFJ1k9PsAN6YWirq8y6p46ijyEmoNhKS2pr59qGTwPASbRxSDCUgD3hKvU7yAHTu2zUmjEYYPvKnmC86fm\",\"ed25519:24hQQPJ81GGwdptFb4qdnCTRDbYpDCw5gUYWExwbQorH2wa14T8CfcGCyo4JtoxstugUVD7WiXM8M7RW8rAgrScd\"],\"block_body_hash\":\"FtSH77aKgExL9BHa45NwfE9CLmNCR4vomNd4bk5LTL8S\",\"block_merkle_root\":\"4PWBFvpXGpSh2TQZ6pA42LifvQcU7fvTgTP4zijm5d4d\",\"block_ordinal\":235478098,\"challenges_result\":[],\"challenges_root\":\"11111111111111111111111111111111\",\"chunk_endorsements\":[[255,255],[255,255],[255,255,7],[255,255,3],[255,255,7],[255,255,7],[255,127],[255,255,1],[255,255,1],[255,255]],\"chunk_headers_root\":\"HQXP6BGZc6K4MaHY5pCnMd2v9yQAeruyotdFYEXN5JSm\",\"chunk_mask\":[true,true,true,true,true,true,true,true,true,true],\"chunk_receipts_root\":\"BkV7RzRa5qDmUuo9ZVSTrh5qyYhjvnqL3XRCb5mJEggi\",\"chunk_tx_root\":\"6bJNrpNSsaHRrCLvrbT6oKKA1ZyuPqnWQXMXWjUhtK5J\",\"chunks_included\":10,\"epoch_id\":\"Dcf3uXmDzmm4m3ZHRZF6urHuNfJcwSpytWxRceRWCSAZ\",\"epoch_sync_data_hash\":null,\"gas_price\":\"100000000\",\"hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"height\":283489403,\"last_ds_final_block\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"last_final_block\":\"6brHgJDKCAqZwUFjADw9tdCt7KfgoJFdt9pmXMxJm8t2\",\"latest_protocol_version\":89,\"next_bp_hash\":\"DBrgx7cuePpHw3JgRfJNwW8eqUhaqvWQadYGXiKV7vcm\",\"next_epoch_id\":\"8xnubHSyru9hZieT8rHC6rQxSYZP1PZwu6EMfs9N3UU\",\"outcome_root\":\"GqkgLbvmkkTGmhxoZqUugTNAzHJyKrkue7mCG2o6JPEA\",\"prev_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_height\":283489402,\"prev_state_root\":\"Cw9DgK3bRmCrJMX8iAnedg3ENcvyQbzbtCFNfZVLrjJU\",\"random_value\":\"4XQsojbAPQiWcQKtb2dnTi3bLhavHGDrGZqQMeGKzFfZ\",\"rent_paid\":\"0\",\"shard_split\":null,\"signature\":\"ed25519:2YcN6Deyf7rdUk94bTMGvETXJd8Vs5JaviiJrQJ9UhRoaxdZMZibCi7XQkUqLeLfLzWFCiNYqMZWJqoRHZJXpX9n\",\"timestamp\":1798055500273786970,\"timestamp_nanosec\":\"1798055500273786970\",\"total_supply\":\"2687560769850024090671895387843501\",\"validator_proposals\":[],\"validator_reward\":\"0\"}},\"id\":\"nep641\"}"
+    },
+    {
+      "request": {
+        "method": "block",
+        "params": {
+          "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+        }
+      },
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"author\":\"node3\",\"chunks\":[{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"3X7p3BD2XXASQLuod9wYNLCxfWf492UgVbGAuBT1b9Go\",\"congestion_info\":{\"allowed_shard\":1,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"52yKEBwobqiTHMs1wqPgxRFjSnbMvxFAQ54GVh6Spyiq\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":10,\"signature\":\"ed25519:4mTBpaKWvwHVsNMPgRFbs79hmxmzao6cxW2wxHfyXpGJ2MwfJ1n42SvMPUpgNaANyKUZYztuFwkZaY68q6RW781D\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"89KDifxyTbrzdgBJDHNKnnE1MvNQAnFUd7YwvVxazVVu\",\"congestion_info\":{\"allowed_shard\":12,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"6NdBn4znENwqc3eQnqRR3d5pvgkCqvu2XTcNpLGVBgWk\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":11,\"signature\":\"ed25519:3gUk2Xsf4Sw4PwxE9rx1eb8wpfvPEUKHFTidBmxj2mip1yWihZp1t4qKYPgf9UJmqnQVHzHV3ovyA5ZUWqbBNYJo\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"FAxrED8UuisxrwUsNnHYca6ffRzYWyKfc4cnjnxmuwX3\",\"congestion_info\":{\"allowed_shard\":13,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"5ZbCe1fcAtxRW576QZ9hiJU64ng2NA7J4wSjv3Ao9x3y\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":1,\"signature\":\"ed25519:VUEt7hJ7AWRyaJxTqFwit66kifYVuu1CzroRZYQYDoBGFqm4JJkr6xmFntpZX5XjasrWxwp2Vm1qkGnzMZUHW6i\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"9WygqD8Gf1mJK5YJeq6UDRuzTMeXoMoNWhYvsgyGYNcJ\",\"congestion_info\":{\"allowed_shard\":9,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"Ftxiy2T3Y8a8LF72FU6AsMgGHniRSLqv5KSoHesbTSmg\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":12,\"signature\":\"ed25519:dF1T6qYAQNmBNAkS6Cq9aHSRpnDfEMpANtWnp6epKvaEVyMZUMxwDAkXoix9hkcLLCQqMW4ms1exbQTiJBWsvTB\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"FBo8fenCrPPDJBs3j2mnpmmMPTbYpSbp5cpb4ZuA5V3i\",\"congestion_info\":{\"allowed_shard\":6,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"6VzR8zrJguvNmVp6jXVK4pcXc5ddkSFsgdZLi3FKe6V3\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":13,\"signature\":\"ed25519:44yRbabjN9S4C8zLgvZpnqHPbX1e1a3u1ZZpsdQd7Wb85bWZxncNDd4dLd4jTCiLE1Bqb7PUhjxE1mMf7jrzG89m\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"A7N9BoNYmn7BPSZFbhWgxNXFbBYRY2nNCD6yznowSqPW\",\"congestion_info\":{\"allowed_shard\":7,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"3XtgeSX7xdcZvyah46rGv3bXv7YMqnP6YTYNPMSU4v4c\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":9,\"signature\":\"ed25519:4GiQyEcYDTE4wAGFcUwePZBKeULhPZ21JAvFSGj9oYWX4Tqipz4gk2eHPDsY5iATMfAGvgFDcdfvyWNdYw83UPdA\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"4ECt5EaRhC9UTwZi8W4B7vyeV9gnX9rCRwcmD1hcm66t\",\"congestion_info\":{\"allowed_shard\":4,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"BZZ1w4raPzj1CFvDzKWwAWcsVEA5ZS7L4FgYEKkvPypo\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":6,\"signature\":\"ed25519:63xovqo1LJ3sMwQVoK9Sx8QgJJkcURTXuBKgNxH4jWTRVYJwrKAzvSa2xg8BrCxoxc6ryxSiNyWPixGeHrSMNeFy\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"BYjYjihDzvpZVdrGtofWz9q63LBHmgDVPpKZJdqaSJ8F\",\"congestion_info\":{\"allowed_shard\":5,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":385,\"encoded_merkle_root\":\"C1LjbknCm3yzfcKu7SudH8XiU5fmMAkAHFsjj1L5PGK9\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"Ah9fBwgQ9bMXrcrjbAj3vupmMAD4j9XYcYG6Bxkpex8i\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":7,\"signature\":\"ed25519:5xyPF7zLNxCHFGWbPsYCptugzRqQ1cQ9k8k9XQQZUpJBp7Kcfz2Cb68nSELydvuMfF53EhKPwbfXCSiDwV5yFiJy\",\"tx_root\":\"9WX43mEJZRqjXstigJBs7Aa2fGZeHe2XyEFXJDyAGfxp\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"EytmZGL28Sm7F7sw9Bpb1Uw9xm95awKhJQZiAgqcAyF\",\"congestion_info\":{\"allowed_shard\":10,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"BUu1oBCTKrpSrpDYi8v5Fcf4gcjyvn3mH6GJrNEvgw6W\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":4,\"signature\":\"ed25519:3YH1vReCVRKbjD21wL7DgKn6jGfTWz639Dy5MbeinbynTUHWhjSsjyCM9iNMQJS2ha8nXdKLuZp3SvPtmJ6E4MGc\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"},{\"balance_burnt\":\"0\",\"bandwidth_requests\":{\"V1\":{\"requests\":[]}},\"chunk_hash\":\"FtMY3AohHKTBuN44r2dTZHZ555F6vRN8T6XLEjBUwa8A\",\"congestion_info\":{\"allowed_shard\":11,\"buffered_receipts_gas\":\"0\",\"delayed_receipts_gas\":\"0\",\"receipt_bytes\":0},\"encoded_length\":8,\"encoded_merkle_root\":\"5TxYudsfZd2FZoMyJEZAP19ASov2ZD43N8ZWv8mKzWgx\",\"gas_limit\":1000000000000000,\"gas_used\":0,\"height_created\":283489403,\"height_included\":283489403,\"outcome_root\":\"11111111111111111111111111111111\",\"outgoing_receipts_root\":\"3X9JMTCuQSnyxnoXbYxauz2mqS2FBJLzbB8zANq6fKA7\",\"prev_block_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_state_root\":\"HZR6d5Xsi1axD84ujbVYEBwKzG52cSRLLhVB6ME5c6Jh\",\"proposed_split\":null,\"rent_paid\":\"0\",\"shard_id\":5,\"signature\":\"ed25519:5vBoecZuxuVaLvXNQ99MffR6xcLLjMNtjy5HAz3SpmrQfauBen5u8BqxLv1Z1i2oKgeDyqEHD8LEpo2DoqEBeKuo\",\"tx_root\":\"11111111111111111111111111111111\",\"validator_proposals\":[],\"validator_reward\":\"0\"}],\"header\":{\"approvals\":[\"ed25519:54XNBx6s36igpfbs4zLLwC3FfBbJdMN33DS5eQhuPu9ZgJUeTEgCoZ98yaqMwV9NbgUTijN7Qc4yHKSYMiRTFDQP\",\"ed25519:3eEt5g1U52sYkqNteyhJbxS767NZaEAh7jEDNMcbqYhHiWnQG8ddcH6UtpVXZ5nAezmu6LrYKhrEJ4ATZ8BbQFBP\",null,null,\"ed25519:4QDzLH8a2nsGjYdnmLtbPZTUYdLd5aSJxMKza56h183E47RG48zHuSJy6sYbpE3StSvBWsX4Yr2bwEUxDNFpCedB\",\"ed25519:37uw8EHfZ3eTsYdZbGPhws8diLPbSsCZPR7p8KA4FnRJYMkstBEB7NLXQdzMf4GUd84onVQ2PDyxKjDBYt8WjcEk\",\"ed25519:3xpk4g2CYXS4PeKCsMKQYBaiVNKDwpGmT1ZGTJkT37AwFuiYtgQSSCkM9PrH7yiTnV1kU7E2XTJUb9MRUu5qJNLP\",\"ed25519:SL4sNsc4T3xbDUEQMkjeewHepsCZATTB6XFWG5VxmAFraK1DjbR7ejHqjE9YHFcBzVi9eaRDitquY2oaL73rWPp\",\"ed25519:27FHgfhwnDt3jwRmy7JW13GdYKN9MHsPmSSNqycYoHzaapDFimSbc8HxkwGkzzX8k6qJCCQb74T3aV254tLP9jZR\",\"ed25519:2NiWWwQzGgQb9KPSosyyY7XV5fKivVw36dzyUvWo5rW5khCeqFdiCUo4z5bxk8p55jEYLXapcxAqTJvm87gcYfnV\",\"ed25519:4unW3xKZB9SmZjzL78MEw4j5KxTpESnRKcvFAQs8Txcr4myfbdupVCXpTywCQV3457Qs9sVLTb8zVehLeghaN3hL\",\"ed25519:56Cu9HUTeu1AfmFinaytr8k692d649c59rt9Pj7je2CefdZmLAksVCE7NUVCa7yarVndooLrPCdRZ5MWydPD6aTu\",\"ed25519:3F53xR585WmaZDuGwDS5x7NQQxBMYfB9rEZ4NkZgjRUThGkDdXjGRj2jxzdhL4PkCY1g6ZuuntEyS3fNVUXxKaxj\",\"ed25519:2oYkesCMRphQyT28shpt2C9SHtjoiEN1ELyJqnCeycRAE4CZy2R9Nhj5AFDNgiUn7Z9DVVbcAFm1h36ExgZni1Gb\",\"ed25519:365mfQ8X7tyBYAurqchLNLh9wW8qNHQiZqBzKJEX3y6RwxEWse45v8oA9uN4NSzGg4uhPNTB2Te6Qxb5CF3zdtsK\",null,\"ed25519:DwiM6ToZ7EFGdPsQyRsA4TfSV4LD5qtuxsZBBtE3tZj2LZhcDMwvnXt3i2zm7NLqbq5PSXHdBa1oNYNLipn29ph\",null,\"ed25519:h8gszxFJ1k9PsAN6YWirq8y6p46ijyEmoNhKS2pr59qGTwPASbRxSDCUgD3hKvU7yAHTu2zUmjEYYPvKnmC86fm\",\"ed25519:24hQQPJ81GGwdptFb4qdnCTRDbYpDCw5gUYWExwbQorH2wa14T8CfcGCyo4JtoxstugUVD7WiXM8M7RW8rAgrScd\"],\"block_body_hash\":\"FtSH77aKgExL9BHa45NwfE9CLmNCR4vomNd4bk5LTL8S\",\"block_merkle_root\":\"4PWBFvpXGpSh2TQZ6pA42LifvQcU7fvTgTP4zijm5d4d\",\"block_ordinal\":235478098,\"challenges_result\":[],\"challenges_root\":\"11111111111111111111111111111111\",\"chunk_endorsements\":[[255,255],[255,255],[255,255,7],[255,255,3],[255,255,7],[255,255,7],[255,127],[255,255,1],[255,255,1],[255,255]],\"chunk_headers_root\":\"HQXP6BGZc6K4MaHY5pCnMd2v9yQAeruyotdFYEXN5JSm\",\"chunk_mask\":[true,true,true,true,true,true,true,true,true,true],\"chunk_receipts_root\":\"BkV7RzRa5qDmUuo9ZVSTrh5qyYhjvnqL3XRCb5mJEggi\",\"chunk_tx_root\":\"6bJNrpNSsaHRrCLvrbT6oKKA1ZyuPqnWQXMXWjUhtK5J\",\"chunks_included\":10,\"epoch_id\":\"Dcf3uXmDzmm4m3ZHRZF6urHuNfJcwSpytWxRceRWCSAZ\",\"epoch_sync_data_hash\":null,\"gas_price\":\"100000000\",\"hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"height\":283489403,\"last_ds_final_block\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"last_final_block\":\"6brHgJDKCAqZwUFjADw9tdCt7KfgoJFdt9pmXMxJm8t2\",\"latest_protocol_version\":89,\"next_bp_hash\":\"DBrgx7cuePpHw3JgRfJNwW8eqUhaqvWQadYGXiKV7vcm\",\"next_epoch_id\":\"8xnubHSyru9hZieT8rHC6rQxSYZP1PZwu6EMfs9N3UU\",\"outcome_root\":\"GqkgLbvmkkTGmhxoZqUugTNAzHJyKrkue7mCG2o6JPEA\",\"prev_hash\":\"DtP78LpkLvo5MxkFyKcSMgs6mdFiW8ZTARYFbv2H5Pvh\",\"prev_height\":283489402,\"prev_state_root\":\"Cw9DgK3bRmCrJMX8iAnedg3ENcvyQbzbtCFNfZVLrjJU\",\"random_value\":\"4XQsojbAPQiWcQKtb2dnTi3bLhavHGDrGZqQMeGKzFfZ\",\"rent_paid\":\"0\",\"shard_split\":null,\"signature\":\"ed25519:2YcN6Deyf7rdUk94bTMGvETXJd8Vs5JaviiJrQJ9UhRoaxdZMZibCi7XQkUqLeLfLzWFCiNYqMZWJqoRHZJXpX9n\",\"timestamp\":1798055500273786970,\"timestamp_nanosec\":\"1798055500273786970\",\"total_supply\":\"2687560769850024090671895387843501\",\"validator_proposals\":[],\"validator_reward\":\"0\"}},\"id\":\"nep641\"}"
+    }
+  ],
+  "graphs": [
+    {
+      "name": "depth-1-key",
+      "note": "R asks K, which signs with path [R]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Hello, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcIntcXFwibXNnXFxcIjp7XFxcImNoYWluX2lkXFxcIjpcXFwidGVzdG5ldFxcXCIsXFxcInNpZ25lcl9pZFxcXCI6XFxcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcIixcXFwicGF0aFxcXCI6W1xcXCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCJdLFxcXCJ0aW1lc3RhbXBcXFwiOlxcXCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcXFwiLFxcXCJwYXlsb2FkXFxcIjpcXFwiSGVsbG8sIE5lYXIhXFxcIn0sXFxcInZpYVxcXCI6e1xcXCJzY2hlbWFcXFwiOlxcXCJuZXA0MTNcXFwiLFxcXCJleHRyYVxcXCI6e319LFxcXCJhY2Nlc3Nfa2V5XFxcIjpcXFwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVxcXCIsXFxcInNpZ25hdHVyZVxcXCI6XFxcImVkMjU1MTk6NXljTkNBS2k4NmlvcXJiZlpRR2dYRXBHSkJqTHpvNmh0aXJxNDJFeUtGRVdmeXQ5MnRZQWVBYng3R040UmttenJUZHVxcUJENXF4VGE1M0VFWEFYdjNYclxcXCJ9XCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyIVwifV19In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,53,121,99,78,67,65,75,105,56,54,105,111,113,114,98,102,90,81,71,103,88,69,112,71,74,66,106,76,122,111,54,104,116,105,114,113,52,50,69,121,75,70,69,87,102,121,116,57,50,116,89,65,101,65,98,120,55,71,78,52,82,107,109,122,114,84,100,117,113,113,66,68,53,113,120,84,97,53,51,69,69,88,65,88,118,51,88,114,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJ7XCJtc2dcIjp7XCJjaGFpbl9pZFwiOlwidGVzdG5ldFwiLFwic2lnbmVyX2lkXCI6XCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwicGF0aFwiOltcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcIkhlbGxvLCBOZWFyIVwifSxcInZpYVwiOntcInNjaGVtYVwiOlwibmVwNDEzXCIsXCJleHRyYVwiOnt9fSxcImFjY2Vzc19rZXlcIjpcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcIixcInNpZ25hdHVyZVwiOlwiZWQyNTUxOTo1eWNOQ0FLaTg2aW9xcmJmWlFHZ1hFcEdKQmpMem82aHRpcnE0MkV5S0ZFV2Z5dDkydFlBZUFieDdHTjRSa216clRkdXFxQkQ1cXhUYTUzRUVYQVh2M1hyXCJ9In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "depth-2-path",
+      "note": "R asks S, S asks K, which signs with path [S, R]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"Hello, Near!\\\",\\\"pending\\\":[{\\\"account_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"authorization\\\":\\\"{\\\\\\\"msg\\\\\\\":{\\\\\\\"chain_id\\\\\\\":\\\\\\\"testnet\\\\\\\",\\\\\\\"signer_id\\\\\\\":\\\\\\\"nep641-fixtures.testnet\\\\\\\",\\\\\\\"path\\\\\\\":[\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\",\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\"],\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-12-23T19:50:01.501523Z\\\\\\\",\\\\\\\"payload\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\"},\\\\\\\"via\\\\\\\":{\\\\\\\"schema\\\\\\\":\\\\\\\"nep413\\\\\\\",\\\\\\\"extra\\\\\\\":{}},\\\\\\\"access_key\\\\\\\":\\\\\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\\\\\",\\\\\\\"signature\\\\\\\":\\\\\\\"ed25519:4hRyHbD7WG59Gjkz2fNU5sNNFLGafJQP9xcJ8kH6ZrGZnZgteb1Tm8kcxahea4Y1zMKDK92XBPc9suGN8WwgvxYD\\\\\\\"}\\\",\\\"expect\\\":\\\"Hello, Near!\\\"}]}\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcInJhdyB7XFxcInBheWxvYWRcXFwiOlxcXCJIZWxsbywgTmVhciFcXFwiLFxcXCJwZW5kaW5nXFxcIjpbe1xcXCJhY2NvdW50X2lkXFxcIjpcXFwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiLFxcXCJhdXRob3JpemF0aW9uXFxcIjpcXFwie1xcXFxcXFwibXNnXFxcXFxcXCI6e1xcXFxcXFwiY2hhaW5faWRcXFxcXFxcIjpcXFxcXFxcInRlc3RuZXRcXFxcXFxcIixcXFxcXFxcInNpZ25lcl9pZFxcXFxcXFwiOlxcXFxcXFwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFxcXFxcIixcXFxcXFxcInBhdGhcXFxcXFxcIjpbXFxcXFxcXCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXFxcXFwiLFxcXFxcXFwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFxcXFxcIl0sXFxcXFxcXCJ0aW1lc3RhbXBcXFxcXFxcIjpcXFxcXFxcIjIwMjYtMTItMjNUMTk6NTA6MDEuNTAxNTIzWlxcXFxcXFwiLFxcXFxcXFwicGF5bG9hZFxcXFxcXFwiOlxcXFxcXFwiSGVsbG8sIE5lYXIhXFxcXFxcXCJ9LFxcXFxcXFwidmlhXFxcXFxcXCI6e1xcXFxcXFwic2NoZW1hXFxcXFxcXCI6XFxcXFxcXCJuZXA0MTNcXFxcXFxcIixcXFxcXFxcImV4dHJhXFxcXFxcXCI6e319LFxcXFxcXFwiYWNjZXNzX2tleVxcXFxcXFwiOlxcXFxcXFwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVxcXFxcXFwiLFxcXFxcXFwic2lnbmF0dXJlXFxcXFxcXCI6XFxcXFxcXCJlZDI1NTE5OjRoUnlIYkQ3V0c1OUdqa3oyZk5VNXNOTkZMR2FmSlFQOXhjSjhrSDZackdablpndGViMVRtOGtjeGFoZWE0WTF6TUtESzkyWEJQYzlzdUdOOFd3Z3Z4WURcXFxcXFxcIn1cXFwiLFxcXCJleHBlY3RcXFwiOlxcXCJIZWxsbywgTmVhciFcXFwifV19XCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyIVwifV19In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,44,92,34,112,101,110,100,105,110,103,92,34,58,91,123,92,34,97,99,99,111,117,110,116,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,97,117,116,104,111,114,105,122,97,116,105,111,110,92,34,58,92,34,123,92,92,92,34,109,115,103,92,92,92,34,58,123,92,92,92,34,99,104,97,105,110,95,105,100,92,92,92,34,58,92,92,92,34,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,115,105,103,110,101,114,95,105,100,92,92,92,34,58,92,92,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,112,97,116,104,92,92,92,34,58,91,92,92,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,93,44,92,92,92,34,116,105,109,101,115,116,97,109,112,92,92,92,34,58,92,92,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,92,92,34,44,92,92,92,34,112,97,121,108,111,97,100,92,92,92,34,58,92,92,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,92,92,34,125,44,92,92,92,34,118,105,97,92,92,92,34,58,123,92,92,92,34,115,99,104,101,109,97,92,92,92,34,58,92,92,92,34,110,101,112,52,49,51,92,92,92,34,44,92,92,92,34,101,120,116,114,97,92,92,92,34,58,123,125,125,44,92,92,92,34,97,99,99,101,115,115,95,107,101,121,92,92,92,34,58,92,92,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,92,92,34,44,92,92,92,34,115,105,103,110,97,116,117,114,101,92,92,92,34,58,92,92,92,34,101,100,50,53,53,49,57,58,52,104,82,121,72,98,68,55,87,71,53,57,71,106,107,122,50,102,78,85,53,115,78,78,70,76,71,97,102,74,81,80,57,120,99,74,56,107,72,54,90,114,71,90,110,90,103,116,101,98,49,84,109,56,107,99,120,97,104,101,97,52,89,49,122,77,75,68,75,57,50,88,66,80,99,57,115,117,71,78,56,87,119,103,118,120,89,68,92,92,92,34,125,92,34,44,92,34,101,120,112,101,99,116,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,93,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyYXcge1wicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCIsXCJwZW5kaW5nXCI6W3tcImFjY291bnRfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJhdXRob3JpemF0aW9uXCI6XCJ7XFxcIm1zZ1xcXCI6e1xcXCJjaGFpbl9pZFxcXCI6XFxcInRlc3RuZXRcXFwiLFxcXCJzaWduZXJfaWRcXFwiOlxcXCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCIsXFxcInBhdGhcXFwiOltcXFwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiLFxcXCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCJdLFxcXCJ0aW1lc3RhbXBcXFwiOlxcXCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcXFwiLFxcXCJwYXlsb2FkXFxcIjpcXFwiSGVsbG8sIE5lYXIhXFxcIn0sXFxcInZpYVxcXCI6e1xcXCJzY2hlbWFcXFwiOlxcXCJuZXA0MTNcXFwiLFxcXCJleHRyYVxcXCI6e319LFxcXCJhY2Nlc3Nfa2V5XFxcIjpcXFwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVxcXCIsXFxcInNpZ25hdHVyZVxcXCI6XFxcImVkMjU1MTk6NGhSeUhiRDdXRzU5R2prejJmTlU1c05ORkxHYWZKUVA5eGNKOGtINlpyR1puWmd0ZWIxVG04a2N4YWhlYTRZMXpNS0RLOTJYQlBjOXN1R044V3dndnhZRFxcXCJ9XCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyIVwifV19In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,52,104,82,121,72,98,68,55,87,71,53,57,71,106,107,122,50,102,78,85,53,115,78,78,70,76,71,97,102,74,81,80,57,120,99,74,56,107,72,54,90,114,71,90,110,90,103,116,101,98,49,84,109,56,107,99,120,97,104,101,97,52,89,49,122,77,75,68,75,57,50,88,66,80,99,57,115,117,71,78,56,87,119,103,118,120,89,68,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0IiwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXQiXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJwYXRoXCI6W1wicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcIkhlbGxvLCBOZWFyIVwifSxcInZpYVwiOntcInNjaGVtYVwiOlwibmVwNDEzXCIsXCJleHRyYVwiOnt9fSxcImFjY2Vzc19rZXlcIjpcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcIixcInNpZ25hdHVyZVwiOlwiZWQyNTUxOTo0aFJ5SGJEN1dHNTlHamt6MmZOVTVzTk5GTEdhZkpRUDl4Y0o4a0g2WnJHWm5aZ3RlYjFUbThrY3hhaGVhNFkxek1LREs5MlhCUGM5c3VHTjhXd2d2eFlEXCJ9In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "depth-2-reversed-path",
+      "note": "as depth-2-path, but K signed the path top-level first, [R, S]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"Hello, Near!\\\",\\\"pending\\\":[{\\\"account_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"authorization\\\":\\\"{\\\\\\\"msg\\\\\\\":{\\\\\\\"chain_id\\\\\\\":\\\\\\\"testnet\\\\\\\",\\\\\\\"signer_id\\\\\\\":\\\\\\\"nep641-fixtures.testnet\\\\\\\",\\\\\\\"path\\\\\\\":[\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\",\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\"],\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-12-23T19:50:01.501523Z\\\\\\\",\\\\\\\"payload\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\"},\\\\\\\"via\\\\\\\":{\\\\\\\"schema\\\\\\\":\\\\\\\"nep413\\\\\\\",\\\\\\\"extra\\\\\\\":{}},\\\\\\\"access_key\\\\\\\":\\\\\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\\\\\",\\\\\\\"signature\\\\\\\":\\\\\\\"ed25519:225ZYghHqRaSWcHeVdFwXwboePy4NtKF5z6vbD6YPkuMvfqnheo2uSXUYJPdUV4aDipfT7vGyMdNATQx4CN91kTq\\\\\\\"}\\\",\\\"expect\\\":\\\"Hello, Near!\\\"}]}\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcInJhdyB7XFxcInBheWxvYWRcXFwiOlxcXCJIZWxsbywgTmVhciFcXFwiLFxcXCJwZW5kaW5nXFxcIjpbe1xcXCJhY2NvdW50X2lkXFxcIjpcXFwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiLFxcXCJhdXRob3JpemF0aW9uXFxcIjpcXFwie1xcXFxcXFwibXNnXFxcXFxcXCI6e1xcXFxcXFwiY2hhaW5faWRcXFxcXFxcIjpcXFxcXFxcInRlc3RuZXRcXFxcXFxcIixcXFxcXFxcInNpZ25lcl9pZFxcXFxcXFwiOlxcXFxcXFwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFxcXFxcIixcXFxcXFxcInBhdGhcXFxcXFxcIjpbXFxcXFxcXCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXFxcXFwiLFxcXFxcXFwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFxcXFxcIl0sXFxcXFxcXCJ0aW1lc3RhbXBcXFxcXFxcIjpcXFxcXFxcIjIwMjYtMTItMjNUMTk6NTA6MDEuNTAxNTIzWlxcXFxcXFwiLFxcXFxcXFwicGF5bG9hZFxcXFxcXFwiOlxcXFxcXFwiSGVsbG8sIE5lYXIhXFxcXFxcXCJ9LFxcXFxcXFwidmlhXFxcXFxcXCI6e1xcXFxcXFwic2NoZW1hXFxcXFxcXCI6XFxcXFxcXCJuZXA0MTNcXFxcXFxcIixcXFxcXFxcImV4dHJhXFxcXFxcXCI6e319LFxcXFxcXFwiYWNjZXNzX2tleVxcXFxcXFwiOlxcXFxcXFwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVxcXFxcXFwiLFxcXFxcXFwic2lnbmF0dXJlXFxcXFxcXCI6XFxcXFxcXCJlZDI1NTE5OjIyNVpZZ2hIcVJhU1djSGVWZEZ3WHdib2VQeTROdEtGNXo2dmJENllQa3VNdmZxbmhlbzJ1U1hVWUpQZFVWNGFEaXBmVDd2R3lNZE5BVFF4NENOOTFrVHFcXFxcXFxcIn1cXFwiLFxcXCJleHBlY3RcXFwiOlxcXCJIZWxsbywgTmVhciFcXFwifV19XCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyIVwifV19In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,44,92,34,112,101,110,100,105,110,103,92,34,58,91,123,92,34,97,99,99,111,117,110,116,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,97,117,116,104,111,114,105,122,97,116,105,111,110,92,34,58,92,34,123,92,92,92,34,109,115,103,92,92,92,34,58,123,92,92,92,34,99,104,97,105,110,95,105,100,92,92,92,34,58,92,92,92,34,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,115,105,103,110,101,114,95,105,100,92,92,92,34,58,92,92,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,112,97,116,104,92,92,92,34,58,91,92,92,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,93,44,92,92,92,34,116,105,109,101,115,116,97,109,112,92,92,92,34,58,92,92,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,92,92,34,44,92,92,92,34,112,97,121,108,111,97,100,92,92,92,34,58,92,92,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,92,92,34,125,44,92,92,92,34,118,105,97,92,92,92,34,58,123,92,92,92,34,115,99,104,101,109,97,92,92,92,34,58,92,92,92,34,110,101,112,52,49,51,92,92,92,34,44,92,92,92,34,101,120,116,114,97,92,92,92,34,58,123,125,125,44,92,92,92,34,97,99,99,101,115,115,95,107,101,121,92,92,92,34,58,92,92,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,92,92,34,44,92,92,92,34,115,105,103,110,97,116,117,114,101,92,92,92,34,58,92,92,92,34,101,100,50,53,53,49,57,58,50,50,53,90,89,103,104,72,113,82,97,83,87,99,72,101,86,100,70,119,88,119,98,111,101,80,121,52,78,116,75,70,53,122,54,118,98,68,54,89,80,107,117,77,118,102,113,110,104,101,111,50,117,83,88,85,89,74,80,100,85,86,52,97,68,105,112,102,84,55,118,71,121,77,100,78,65,84,81,120,52,67,78,57,49,107,84,113,92,92,92,34,125,92,34,44,92,34,101,120,112,101,99,116,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,93,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyYXcge1wicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCIsXCJwZW5kaW5nXCI6W3tcImFjY291bnRfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJhdXRob3JpemF0aW9uXCI6XCJ7XFxcIm1zZ1xcXCI6e1xcXCJjaGFpbl9pZFxcXCI6XFxcInRlc3RuZXRcXFwiLFxcXCJzaWduZXJfaWRcXFwiOlxcXCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCIsXFxcInBhdGhcXFwiOltcXFwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiLFxcXCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCJdLFxcXCJ0aW1lc3RhbXBcXFwiOlxcXCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcXFwiLFxcXCJwYXlsb2FkXFxcIjpcXFwiSGVsbG8sIE5lYXIhXFxcIn0sXFxcInZpYVxcXCI6e1xcXCJzY2hlbWFcXFwiOlxcXCJuZXA0MTNcXFwiLFxcXCJleHRyYVxcXCI6e319LFxcXCJhY2Nlc3Nfa2V5XFxcIjpcXFwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVxcXCIsXFxcInNpZ25hdHVyZVxcXCI6XFxcImVkMjU1MTk6MjI1WllnaEhxUmFTV2NIZVZkRndYd2JvZVB5NE50S0Y1ejZ2YkQ2WVBrdU12ZnFuaGVvMnVTWFVZSlBkVVY0YURpcGZUN3ZHeU1kTkFUUXg0Q045MWtUcVxcXCJ9XCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyIVwifV19In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,50,50,53,90,89,103,104,72,113,82,97,83,87,99,72,101,86,100,70,119,88,119,98,111,101,80,121,52,78,116,75,70,53,122,54,118,98,68,54,89,80,107,117,77,118,102,113,110,104,101,111,50,117,83,88,85,89,74,80,100,85,86,52,97,68,105,112,102,84,55,118,71,121,77,100,78,65,84,81,120,52,67,78,57,49,107,84,113,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0IiwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXQiXSwiYXV0aG9yaXphdGlvbiI6IntcIm1zZ1wiOntcImNoYWluX2lkXCI6XCJ0ZXN0bmV0XCIsXCJzaWduZXJfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJwYXRoXCI6W1wiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcIkhlbGxvLCBOZWFyIVwifSxcInZpYVwiOntcInNjaGVtYVwiOlwibmVwNDEzXCIsXCJleHRyYVwiOnt9fSxcImFjY2Vzc19rZXlcIjpcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcIixcInNpZ25hdHVyZVwiOlwiZWQyNTUxOToyMjVaWWdoSHFSYVNXY0hlVmRGd1h3Ym9lUHk0TnRLRjV6NnZiRDZZUGt1TXZmcW5oZW8ydVNYVVlKUGRVVjRhRGlwZlQ3dkd5TWROQVRReDRDTjkxa1RxXCJ9In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "chain-3",
+      "note": "R asks S, S asks S, S asks K, which signs with path [S, S, R]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"Hello, Near!\\\",\\\"pending\\\":[{\\\"account_id\\\":\\\"relay.nep641-fixtures.testnet\\\",\\\"authorization\\\":\\\"raw {\\\\\\\"payload\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\",\\\\\\\"pending\\\\\\\":[{\\\\\\\"account_id\\\\\\\":\\\\\\\"nep641-fixtures.testnet\\\\\\\",\\\\\\\"authorization\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"msg\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"chain_id\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"signer_id\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"nep641-fixtures.testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"path\\\\\\\\\\\\\\\":[\\\\\\\\\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\\\\\\\\\"],\\\\\\\\\\\\\\\"timestamp\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"2026-12-23T19:50:01.501523Z\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"payload\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"Hello, Near!\\\\\\\\\\\\\\\"},\\\\\\\\\\\\\\\"via\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"schema\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"nep413\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"extra\\\\\\\\\\\\\\\":{}},\\\\\\\\\\\\\\\"access_key\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"signature\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"ed25519:4764cGqn98rsP41HJkGXtF7iKXQdfKuq4d2w9DZjuTHf3vYNN4VR8boa2DinZy8ov1Nre1YEqZDpsbPSRUh2bimm\\\\\\\\\\\\\\\"}\\\\\\\",\\\\\\\"expect\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\"}]}\\\",\\\"expect\\\":\\\"Hello, Near!\\\"}]}\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcInJhdyB7XFxcInBheWxvYWRcXFwiOlxcXCJIZWxsbywgTmVhciFcXFwiLFxcXCJwZW5kaW5nXFxcIjpbe1xcXCJhY2NvdW50X2lkXFxcIjpcXFwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiLFxcXCJhdXRob3JpemF0aW9uXFxcIjpcXFwicmF3IHtcXFxcXFxcInBheWxvYWRcXFxcXFxcIjpcXFxcXFxcIkhlbGxvLCBOZWFyIVxcXFxcXFwiLFxcXFxcXFwicGVuZGluZ1xcXFxcXFwiOlt7XFxcXFxcXCJhY2NvdW50X2lkXFxcXFxcXCI6XFxcXFxcXCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXFxcXFwiLFxcXFxcXFwiYXV0aG9yaXphdGlvblxcXFxcXFwiOlxcXFxcXFwie1xcXFxcXFxcXFxcXFxcXCJtc2dcXFxcXFxcXFxcXFxcXFwiOntcXFxcXFxcXFxcXFxcXFwiY2hhaW5faWRcXFxcXFxcXFxcXFxcXFwiOlxcXFxcXFxcXFxcXFxcXCJ0ZXN0bmV0XFxcXFxcXFxcXFxcXFxcIixcXFxcXFxcXFxcXFxcXFwic2lnbmVyX2lkXFxcXFxcXFxcXFxcXFxcIjpcXFxcXFxcXFxcXFxcXFwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFxcXFxcXFxcXFxcXFwiLFxcXFxcXFxcXFxcXFxcXCJwYXRoXFxcXFxcXFxcXFxcXFxcIjpbXFxcXFxcXFxcXFxcXFxcInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcXFxcXFxcXFxcXFxcIixcXFxcXFxcXFxcXFxcXFwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFxcXFxcXFxcXFxcXFwiLFxcXFxcXFxcXFxcXFxcXCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXFxcXFxcXFxcXFxcXCJdLFxcXFxcXFxcXFxcXFxcXCJ0aW1lc3RhbXBcXFxcXFxcXFxcXFxcXFwiOlxcXFxcXFxcXFxcXFxcXCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcXFxcXFxcXFxcXFxcXFwiLFxcXFxcXFxcXFxcXFxcXCJwYXlsb2FkXFxcXFxcXFxcXFxcXFxcIjpcXFxcXFxcXFxcXFxcXFwiSGVsbG8sIE5lYXIhXFxcXFxcXFxcXFxcXFxcIn0sXFxcXFxcXFxcXFxcXFxcInZpYVxcXFxcXFxcXFxcXFxcXCI6e1xcXFxcXFxcXFxcXFxcXCJzY2hlbWFcXFxcXFxcXFxcXFxcXFwiOlxcXFxcXFxcXFxcXFxcXCJuZXA0MTNcXFxcXFxcXFxcXFxcXFwiLFxcXFxcXFxcXFxcXFxcXCJleHRyYVxcXFxcXFxcXFxcXFxcXCI6e319LFxcXFxcXFxcXFxcXFxcXCJhY2Nlc3Nfa2V5XFxcXFxcXFxcXFxcXFxcIjpcXFxcXFxcXFxcXFxcXFwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVxcXFxcXFxcXFxcXFxcXCIsXFxcXFxcXFxcXFxcXFxcInNpZ25hdHVyZVxcXFxcXFxcXFxcXFxcXCI6XFxcXFxcXFxcXFxcXFxcImVkMjU1MTk6NDc2NGNHcW45OHJzUDQxSEprR1h0RjdpS1hRZGZLdXE0ZDJ3OURaanVUSGYzdllOTjRWUjhib2EyRGluWnk4b3YxTnJlMVlFcVpEcHNiUFNSVWgyYmltbVxcXFxcXFxcXFxcXFxcXCJ9XFxcXFxcXCIsXFxcXFxcXCJleHBlY3RcXFxcXFxcIjpcXFxcXFxcIkhlbGxvLCBOZWFyIVxcXFxcXFwifV19XFxcIixcXFwiZXhwZWN0XFxcIjpcXFwiSGVsbG8sIE5lYXIhXFxcIn1dfVwiLFwiZXhwZWN0XCI6XCJIZWxsbywgTmVhciFcIn1dfSJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,44,92,34,112,101,110,100,105,110,103,92,34,58,91,123,92,34,97,99,99,111,117,110,116,95,105,100,92,34,58,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,97,117,116,104,111,114,105,122,97,116,105,111,110,92,34,58,92,34,114,97,119,32,123,92,92,92,34,112,97,121,108,111,97,100,92,92,92,34,58,92,92,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,92,92,34,44,92,92,92,34,112,101,110,100,105,110,103,92,92,92,34,58,91,123,92,92,92,34,97,99,99,111,117,110,116,95,105,100,92,92,92,34,58,92,92,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,97,117,116,104,111,114,105,122,97,116,105,111,110,92,92,92,34,58,92,92,92,34,123,92,92,92,92,92,92,92,34,109,115,103,92,92,92,92,92,92,92,34,58,123,92,92,92,92,92,92,92,34,99,104,97,105,110,95,105,100,92,92,92,92,92,92,92,34,58,92,92,92,92,92,92,92,34,116,101,115,116,110,101,116,92,92,92,92,92,92,92,34,44,92,92,92,92,92,92,92,34,115,105,103,110,101,114,95,105,100,92,92,92,92,92,92,92,34,58,92,92,92,92,92,92,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,92,92,92,92,34,44,92,92,92,92,92,92,92,34,112,97,116,104,92,92,92,92,92,92,92,34,58,91,92,92,92,92,92,92,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,92,92,92,92,34,44,92,92,92,92,92,92,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,92,92,92,92,34,44,92,92,92,92,92,92,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,92,92,92,92,34,93,44,92,92,92,92,92,92,92,34,116,105,109,101,115,116,97,109,112,92,92,92,92,92,92,92,34,58,92,92,92,92,92,92,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,92,92,92,92,92,92,34,44,92,92,92,92,92,92,92,34,112,97,121,108,111,97,100,92,92,92,92,92,92,92,34,58,92,92,92,92,92,92,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,92,92,92,92,92,92,34,125,44,92,92,92,92,92,92,92,34,118,105,97,92,92,92,92,92,92,92,34,58,123,92,92,92,92,92,92,92,34,115,99,104,101,109,97,92,92,92,92,92,92,92,34,58,92,92,92,92,92,92,92,34,110,101,112,52,49,51,92,92,92,92,92,92,92,34,44,92,92,92,92,92,92,92,34,101,120,116,114,97,92,92,92,92,92,92,92,34,58,123,125,125,44,92,92,92,92,92,92,92,34,97,99,99,101,115,115,95,107,101,121,92,92,92,92,92,92,92,34,58,92,92,92,92,92,92,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,92,92,92,92,92,92,34,44,92,92,92,92,92,92,92,34,115,105,103,110,97,116,117,114,101,92,92,92,92,92,92,92,34,58,92,92,92,92,92,92,92,34,101,100,50,53,53,49,57,58,52,55,54,52,99,71,113,110,57,56,114,115,80,52,49,72,74,107,71,88,116,70,55,105,75,88,81,100,102,75,117,113,52,100,50,119,57,68,90,106,117,84,72,102,51,118,89,78,78,52,86,82,56,98,111,97,50,68,105,110,90,121,56,111,118,49,78,114,101,49,89,69,113,90,68,112,115,98,80,83,82,85,104,50,98,105,109,109,92,92,92,92,92,92,92,34,125,92,92,92,34,44,92,92,92,34,101,120,112,101,99,116,92,92,92,34,58,92,92,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,92,92,34,125,93,125,92,34,44,92,34,101,120,112,101,99,116,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,93,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyYXcge1wicGF5bG9hZFwiOlwiSGVsbG8sIE5lYXIhXCIsXCJwZW5kaW5nXCI6W3tcImFjY291bnRfaWRcIjpcInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJhdXRob3JpemF0aW9uXCI6XCJyYXcge1xcXCJwYXlsb2FkXFxcIjpcXFwiSGVsbG8sIE5lYXIhXFxcIixcXFwicGVuZGluZ1xcXCI6W3tcXFwiYWNjb3VudF9pZFxcXCI6XFxcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcIixcXFwiYXV0aG9yaXphdGlvblxcXCI6XFxcIntcXFxcXFxcIm1zZ1xcXFxcXFwiOntcXFxcXFxcImNoYWluX2lkXFxcXFxcXCI6XFxcXFxcXCJ0ZXN0bmV0XFxcXFxcXCIsXFxcXFxcXCJzaWduZXJfaWRcXFxcXFxcIjpcXFxcXFxcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcXFxcXCIsXFxcXFxcXCJwYXRoXFxcXFxcXCI6W1xcXFxcXFwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFxcXFxcIixcXFxcXFxcInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcXFxcXCIsXFxcXFxcXCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXFxcXFwiXSxcXFxcXFxcInRpbWVzdGFtcFxcXFxcXFwiOlxcXFxcXFwiMjAyNi0xMi0yM1QxOTo1MDowMS41MDE1MjNaXFxcXFxcXCIsXFxcXFxcXCJwYXlsb2FkXFxcXFxcXCI6XFxcXFxcXCJIZWxsbywgTmVhciFcXFxcXFxcIn0sXFxcXFxcXCJ2aWFcXFxcXFxcIjp7XFxcXFxcXCJzY2hlbWFcXFxcXFxcIjpcXFxcXFxcIm5lcDQxM1xcXFxcXFwiLFxcXFxcXFwiZXh0cmFcXFxcXFxcIjp7fX0sXFxcXFxcXCJhY2Nlc3Nfa2V5XFxcXFxcXCI6XFxcXFxcXCJlZDI1NTE5OjhGdnVQUWFoaFJwRGhiMnlubXFMV3Zxd1ppN0NVa1NuYzFNVzdxZWo4SmM1XFxcXFxcXCIsXFxcXFxcXCJzaWduYXR1cmVcXFxcXFxcIjpcXFxcXFxcImVkMjU1MTk6NDc2NGNHcW45OHJzUDQxSEprR1h0RjdpS1hRZGZLdXE0ZDJ3OURaanVUSGYzdllOTjRWUjhib2EyRGluWnk4b3YxTnJlMVlFcVpEcHNiUFNSVWgyYmltbVxcXFxcXFwifVxcXCIsXFxcImV4cGVjdFxcXCI6XFxcIkhlbGxvLCBOZWFyIVxcXCJ9XX1cIixcImV4cGVjdFwiOlwiSGVsbG8sIE5lYXIhXCJ9XX0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,44,92,34,112,101,110,100,105,110,103,92,34,58,91,123,92,34,97,99,99,111,117,110,116,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,97,117,116,104,111,114,105,122,97,116,105,111,110,92,34,58,92,34,123,92,92,92,34,109,115,103,92,92,92,34,58,123,92,92,92,34,99,104,97,105,110,95,105,100,92,92,92,34,58,92,92,92,34,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,115,105,103,110,101,114,95,105,100,92,92,92,34,58,92,92,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,112,97,116,104,92,92,92,34,58,91,92,92,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,44,92,92,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,92,92,34,93,44,92,92,92,34,116,105,109,101,115,116,97,109,112,92,92,92,34,58,92,92,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,92,92,34,44,92,92,92,34,112,97,121,108,111,97,100,92,92,92,34,58,92,92,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,92,92,34,125,44,92,92,92,34,118,105,97,92,92,92,34,58,123,92,92,92,34,115,99,104,101,109,97,92,92,92,34,58,92,92,92,34,110,101,112,52,49,51,92,92,92,34,44,92,92,92,34,101,120,116,114,97,92,92,92,34,58,123,125,125,44,92,92,92,34,97,99,99,101,115,115,95,107,101,121,92,92,92,34,58,92,92,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,92,92,34,44,92,92,92,34,115,105,103,110,97,116,117,114,101,92,92,92,34,58,92,92,92,34,101,100,50,53,53,49,57,58,52,55,54,52,99,71,113,110,57,56,114,115,80,52,49,72,74,107,71,88,116,70,55,105,75,88,81,100,102,75,117,113,52,100,50,119,57,68,90,106,117,84,72,102,51,118,89,78,78,52,86,82,56,98,111,97,50,68,105,110,90,121,56,111,118,49,78,114,101,49,89,69,113,90,68,112,115,98,80,83,82,85,104,50,98,105,109,109,92,92,92,34,125,92,34,44,92,34,101,120,112,101,99,116,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,93,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0IiwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXQiXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcIntcXFwibXNnXFxcIjp7XFxcImNoYWluX2lkXFxcIjpcXFwidGVzdG5ldFxcXCIsXFxcInNpZ25lcl9pZFxcXCI6XFxcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcIixcXFwicGF0aFxcXCI6W1xcXCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCIsXFxcInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcIixcXFwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiXSxcXFwidGltZXN0YW1wXFxcIjpcXFwiMjAyNi0xMi0yM1QxOTo1MDowMS41MDE1MjNaXFxcIixcXFwicGF5bG9hZFxcXCI6XFxcIkhlbGxvLCBOZWFyIVxcXCJ9LFxcXCJ2aWFcXFwiOntcXFwic2NoZW1hXFxcIjpcXFwibmVwNDEzXFxcIixcXFwiZXh0cmFcXFwiOnt9fSxcXFwiYWNjZXNzX2tleVxcXCI6XFxcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcXFwiLFxcXCJzaWduYXR1cmVcXFwiOlxcXCJlZDI1NTE5OjQ3NjRjR3FuOThyc1A0MUhKa0dYdEY3aUtYUWRmS3VxNGQydzlEWmp1VEhmM3ZZTk40VlI4Ym9hMkRpblp5OG92MU5yZTFZRXFaRHBzYlBTUlVoMmJpbW1cXFwifVwiLFwiZXhwZWN0XCI6XCJIZWxsbywgTmVhciFcIn1dfSJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,52,55,54,52,99,71,113,110,57,56,114,115,80,52,49,72,74,107,71,88,116,70,55,105,75,88,81,100,102,75,117,113,52,100,50,119,57,68,90,106,117,84,72,102,51,118,89,78,78,52,86,82,56,98,111,97,50,68,105,110,90,121,56,111,118,49,78,114,101,49,89,69,113,90,68,112,115,98,80,83,82,85,104,50,98,105,109,109,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0IiwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXQiLCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldCJdLCJhdXRob3JpemF0aW9uIjoie1wibXNnXCI6e1wiY2hhaW5faWRcIjpcInRlc3RuZXRcIixcInNpZ25lcl9pZFwiOlwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcInBhdGhcIjpbXCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcIkhlbGxvLCBOZWFyIVwifSxcInZpYVwiOntcInNjaGVtYVwiOlwibmVwNDEzXCIsXCJleHRyYVwiOnt9fSxcImFjY2Vzc19rZXlcIjpcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcIixcInNpZ25hdHVyZVwiOlwiZWQyNTUxOTo0NzY0Y0dxbjk4cnNQNDFISmtHWHRGN2lLWFFkZkt1cTRkMnc5RFpqdVRIZjN2WU5ONFZSOGJvYTJEaW5aeThvdjFOcmUxWUVxWkRwc2JQU1JVaDJiaW1tXCJ9In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "fan-3",
+      "note": "R asks three at once: S, S again with the same blob, and K",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near!\"},{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near!\"},{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Hello, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcImxlYWYgSGVsbG8sIE5lYXIhXCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyIVwifSx7XCJhY2NvdW50X2lkXCI6XCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwiYXV0aG9yaXphdGlvblwiOlwibGVhZiBIZWxsbywgTmVhciFcIixcImV4cGVjdFwiOlwiSGVsbG8sIE5lYXIhXCJ9LHtcImFjY291bnRfaWRcIjpcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJhdXRob3JpemF0aW9uXCI6XCJ7XFxcIm1zZ1xcXCI6e1xcXCJjaGFpbl9pZFxcXCI6XFxcInRlc3RuZXRcXFwiLFxcXCJzaWduZXJfaWRcXFwiOlxcXCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCIsXFxcInBhdGhcXFwiOltcXFwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiXSxcXFwidGltZXN0YW1wXFxcIjpcXFwiMjAyNi0xMi0yM1QxOTo1MDowMS41MDE1MjNaXFxcIixcXFwicGF5bG9hZFxcXCI6XFxcIkhlbGxvLCBOZWFyIVxcXCJ9LFxcXCJ2aWFcXFwiOntcXFwic2NoZW1hXFxcIjpcXFwibmVwNDEzXFxcIixcXFwiZXh0cmFcXFwiOnt9fSxcXFwiYWNjZXNzX2tleVxcXCI6XFxcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcXFwiLFxcXCJzaWduYXR1cmVcXFwiOlxcXCJlZDI1NTE5OjV5Y05DQUtpODZpb3FyYmZaUUdnWEVwR0pCakx6bzZodGlycTQyRXlLRkVXZnl0OTJ0WUFlQWJ4N0dONFJrbXpyVGR1cXFCRDVxeFRhNTNFRVhBWHYzWHJcXFwifVwiLFwiZXhwZWN0XCI6XCJIZWxsbywgTmVhciFcIn1dfSJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,108,101,97,102,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,44,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,108,101,97,102,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,44,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,53,121,99,78,67,65,75,105,56,54,105,111,113,114,98,102,90,81,71,103,88,69,112,71,74,66,106,76,122,111,54,104,116,105,114,113,52,50,69,121,75,70,69,87,102,121,116,57,50,116,89,65,101,65,98,120,55,71,78,52,82,107,109,122,114,84,100,117,113,113,66,68,53,113,120,84,97,53,51,69,69,88,65,88,118,51,88,114,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJsZWFmIEhlbGxvLCBOZWFyISJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJ7XCJtc2dcIjp7XCJjaGFpbl9pZFwiOlwidGVzdG5ldFwiLFwic2lnbmVyX2lkXCI6XCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwicGF0aFwiOltcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcIkhlbGxvLCBOZWFyIVwifSxcInZpYVwiOntcInNjaGVtYVwiOlwibmVwNDEzXCIsXCJleHRyYVwiOnt9fSxcImFjY2Vzc19rZXlcIjpcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcIixcInNpZ25hdHVyZVwiOlwiZWQyNTUxOTo1eWNOQ0FLaTg2aW9xcmJmWlFHZ1hFcEdKQmpMem82aHRpcnE0MkV5S0ZFV2Z5dDkydFlBZUFieDdHTjRSa216clRkdXFxQkQ1cXhUYTUzRUVYQVh2M1hyXCJ9In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "expect-mismatch",
+      "note": "R expects a different payload from the one S authorizes",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near?\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcImxlYWYgSGVsbG8sIE5lYXIhXCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyP1wifV19In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,108,101,97,102,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,63,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJsZWFmIEhlbGxvLCBOZWFyISJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "expect-escaped",
+      "note": "expect is written with a \\u escape, S returns the same character as raw UTF-8",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"café\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"café\\\"}\",\"expect\":\"caf\\u00e9\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJjYWbDqVwiLFwicGVuZGluZ1wiOlt7XCJhY2NvdW50X2lkXCI6XCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwiYXV0aG9yaXphdGlvblwiOlwicmF3IHtcXFwicGF5bG9hZFxcXCI6XFxcImNhZsOpXFxcIn1cIixcImV4cGVjdFwiOlwiY2FmXFx1MDBlOVwifV19In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,99,97,102,195,169,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,99,97,102,195,169,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,99,97,102,92,117,48,48,101,57,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyYXcge1wicGF5bG9hZFwiOlwiY2Fmw6lcIn0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,99,97,102,195,169,34,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "expect-nfd",
+      "note": "expect is precomposed U+00E9, S returns e followed by combining U+0301, both raw UTF-8",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"café\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"café\\\"}\",\"expect\":\"café\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJjYWbDqVwiLFwicGVuZGluZ1wiOlt7XCJhY2NvdW50X2lkXCI6XCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwiYXV0aG9yaXphdGlvblwiOlwicmF3IHtcXFwicGF5bG9hZFxcXCI6XFxcImNhZmXMgVxcXCJ9XCIsXCJleHBlY3RcIjpcImNhZsOpXCJ9XX0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,99,97,102,195,169,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,99,97,102,101,204,129,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,99,97,102,195,169,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyYXcge1wicGF5bG9hZFwiOlwiY2FmZcyBXCJ9In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,99,97,102,101,204,129,34,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "expect-json-whitespace",
+      "note": "expect is {\"a\":1}, S returns {\"a\": 1}: the same JSON value, different text",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"{\\\"a\\\":1}\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"{\\\\\\\"a\\\\\\\": 1}\\\"}\",\"expect\":\"{\\\"a\\\":1}\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJ7XFxcImFcXFwiOjF9XCIsXCJwZW5kaW5nXCI6W3tcImFjY291bnRfaWRcIjpcInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJhdXRob3JpemF0aW9uXCI6XCJyYXcge1xcXCJwYXlsb2FkXFxcIjpcXFwie1xcXFxcXFwiYVxcXFxcXFwiOiAxfVxcXCJ9XCIsXCJleHBlY3RcIjpcIntcXFwiYVxcXCI6MX1cIn1dfSJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,123,92,34,97,92,34,58,49,125,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,123,92,92,92,34,97,92,92,92,34,58,32,49,125,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,123,92,34,97,92,34,58,49,125,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyYXcge1wicGF5bG9hZFwiOlwie1xcXCJhXFxcIjogMX1cIn0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,123,92,34,97,92,34,58,32,49,125,34,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "expect-astral",
+      "note": "expect is an escaped surrogate pair, S returns the same character as raw UTF-8",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"😀\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"😀\\\"}\",\"expect\":\"\\ud83d\\ude00\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCLwn5iAXCIsXCJwZW5kaW5nXCI6W3tcImFjY291bnRfaWRcIjpcInJlbGF5Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCIsXCJhdXRob3JpemF0aW9uXCI6XCJyYXcge1xcXCJwYXlsb2FkXFxcIjpcXFwi8J+YgFxcXCJ9XCIsXCJleHBlY3RcIjpcIlxcdWQ4M2RcXHVkZTAwXCJ9XX0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,240,159,152,128,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,97,119,32,123,92,34,112,97,121,108,111,97,100,92,34,58,92,34,240,159,152,128,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,92,117,100,56,51,100,92,117,100,101,48,48,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyYXcge1wicGF5bG9hZFwiOlwi8J+YgFwifSJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,240,159,152,128,34,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "expect-key-leaf",
+      "note": "expect is written with a \\u escape, K's signed payload has the raw character",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"café\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"café\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5Ed4X5K9E6yRMJNj63d2vcHfNNxth83muSDt2o4T817wTNmYT5b3LcjcuiDngbwo4XkyBg32eKbtFPfhqn4CCjCP\\\"}\",\"expect\":\"caf\\u00e9\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJjYWbDqVwiLFwicGVuZGluZ1wiOlt7XCJhY2NvdW50X2lkXCI6XCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwiYXV0aG9yaXphdGlvblwiOlwie1xcXCJtc2dcXFwiOntcXFwiY2hhaW5faWRcXFwiOlxcXCJ0ZXN0bmV0XFxcIixcXFwic2lnbmVyX2lkXFxcIjpcXFwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcXFwiLFxcXCJwYXRoXFxcIjpbXFxcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcIl0sXFxcInRpbWVzdGFtcFxcXCI6XFxcIjIwMjYtMTItMjNUMTk6NTA6MDEuNTAxNTIzWlxcXCIsXFxcInBheWxvYWRcXFwiOlxcXCJjYWbDqVxcXCJ9LFxcXCJ2aWFcXFwiOntcXFwic2NoZW1hXFxcIjpcXFwibmVwNDEzXFxcIixcXFwiZXh0cmFcXFwiOnt9fSxcXFwiYWNjZXNzX2tleVxcXCI6XFxcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcXFwiLFxcXCJzaWduYXR1cmVcXFwiOlxcXCJlZDI1NTE5OjVFZDRYNUs5RTZ5Uk1KTmo2M2QydmNIZk5OeHRoODNtdVNEdDJvNFQ4MTd3VE5tWVQ1YjNMY2pjdWlEbmdid280WGt5QmczMmVLYnRGUGZocW40Q0NqQ1BcXFwifVwiLFwiZXhwZWN0XCI6XCJjYWZcXHUwMGU5XCJ9XX0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,99,97,102,195,169,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,99,97,102,195,169,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,53,69,100,52,88,53,75,57,69,54,121,82,77,74,78,106,54,51,100,50,118,99,72,102,78,78,120,116,104,56,51,109,117,83,68,116,50,111,52,84,56,49,55,119,84,78,109,89,84,53,98,51,76,99,106,99,117,105,68,110,103,98,119,111,52,88,107,121,66,103,51,50,101,75,98,116,70,80,102,104,113,110,52,67,67,106,67,80,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,99,97,102,92,117,48,48,101,57,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJ7XCJtc2dcIjp7XCJjaGFpbl9pZFwiOlwidGVzdG5ldFwiLFwic2lnbmVyX2lkXCI6XCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwicGF0aFwiOltcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcImNhZsOpXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjVFZDRYNUs5RTZ5Uk1KTmo2M2QydmNIZk5OeHRoODNtdVNEdDJvNFQ4MTd3VE5tWVQ1YjNMY2pjdWlEbmdid280WGt5QmczMmVLYnRGUGZocW40Q0NqQ1BcIn0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "siblings",
+      "note": "R asks K and S at once, and both authorize",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Hello, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"},{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcIntcXFwibXNnXFxcIjp7XFxcImNoYWluX2lkXFxcIjpcXFwidGVzdG5ldFxcXCIsXFxcInNpZ25lcl9pZFxcXCI6XFxcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcIixcXFwicGF0aFxcXCI6W1xcXCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCJdLFxcXCJ0aW1lc3RhbXBcXFwiOlxcXCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcXFwiLFxcXCJwYXlsb2FkXFxcIjpcXFwiSGVsbG8sIE5lYXIhXFxcIn0sXFxcInZpYVxcXCI6e1xcXCJzY2hlbWFcXFwiOlxcXCJuZXA0MTNcXFwiLFxcXCJleHRyYVxcXCI6e319LFxcXCJhY2Nlc3Nfa2V5XFxcIjpcXFwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVxcXCIsXFxcInNpZ25hdHVyZVxcXCI6XFxcImVkMjU1MTk6NXljTkNBS2k4NmlvcXJiZlpRR2dYRXBHSkJqTHpvNmh0aXJxNDJFeUtGRVdmeXQ5MnRZQWVBYng3R040UmttenJUZHVxcUJENXF4VGE1M0VFWEFYdjNYclxcXCJ9XCIsXCJleHBlY3RcIjpcIkhlbGxvLCBOZWFyIVwifSx7XCJhY2NvdW50X2lkXCI6XCJyZWxheS5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwiYXV0aG9yaXphdGlvblwiOlwibGVhZiBIZWxsbywgTmVhciFcIixcImV4cGVjdFwiOlwiSGVsbG8sIE5lYXIhXCJ9XX0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,72,101,108,108,111,44,32,78,101,97,114,33,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,53,121,99,78,67,65,75,105,56,54,105,111,113,114,98,102,90,81,71,103,88,69,112,71,74,66,106,76,122,111,54,104,116,105,114,113,52,50,69,121,75,70,69,87,102,121,116,57,50,116,89,65,101,65,98,120,55,71,78,52,82,107,109,122,114,84,100,117,113,113,66,68,53,113,120,84,97,53,51,69,69,88,65,88,118,51,88,114,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,44,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,108,101,97,102,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_view_access_key",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "public_key": "ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"nonce\":282838879999999,\"permission\":\"FullAccess\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJ7XCJtc2dcIjp7XCJjaGFpbl9pZFwiOlwidGVzdG5ldFwiLFwic2lnbmVyX2lkXCI6XCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwicGF0aFwiOltcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcIkhlbGxvLCBOZWFyIVwifSxcInZpYVwiOntcInNjaGVtYVwiOlwibmVwNDEzXCIsXCJleHRyYVwiOnt9fSxcImFjY2Vzc19rZXlcIjpcImVkMjU1MTk6OEZ2dVBRYWhoUnBEaGIyeW5tcUxXdnF3Wmk3Q1VrU25jMU1XN3FlajhKYzVcIixcInNpZ25hdHVyZVwiOlwiZWQyNTUxOTo1eWNOQ0FLaTg2aW9xcmJmWlFHZ1hFcEdKQmpMem82aHRpcnE0MkV5S0ZFV2Z5dDkydFlBZUFieDdHTjRSa216clRkdXFxQkQ1cXhUYTUzRUVYQVh2M1hyXCJ9In0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJsZWFmIEhlbGxvLCBOZWFyISJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "sub-both-failed",
+      "note": "R asks K with a blob changed after signing, and K has no contract",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Goodbye, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwibmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcIntcXFwibXNnXFxcIjp7XFxcImNoYWluX2lkXFxcIjpcXFwidGVzdG5ldFxcXCIsXFxcInNpZ25lcl9pZFxcXCI6XFxcIm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XFxcIixcXFwicGF0aFxcXCI6W1xcXCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldFxcXCJdLFxcXCJ0aW1lc3RhbXBcXFwiOlxcXCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcXFwiLFxcXCJwYXlsb2FkXFxcIjpcXFwiR29vZGJ5ZSwgTmVhciFcXFwifSxcXFwidmlhXFxcIjp7XFxcInNjaGVtYVxcXCI6XFxcIm5lcDQxM1xcXCIsXFxcImV4dHJhXFxcIjp7fX0sXFxcImFjY2Vzc19rZXlcXFwiOlxcXCJlZDI1NTE5OjhGdnVQUWFoaFJwRGhiMnlubXFMV3Zxd1ppN0NVa1NuYzFNVzdxZWo4SmM1XFxcIixcXFwic2lnbmF0dXJlXFxcIjpcXFwiZWQyNTUxOTo1eWNOQ0FLaTg2aW9xcmJmWlFHZ1hFcEdKQmpMem82aHRpcnE0MkV5S0ZFV2Z5dDkydFlBZUFieDdHTjRSa216clRkdXFxQkQ1cXhUYTUzRUVYQVh2M1hyXFxcIn1cIixcImV4cGVjdFwiOlwiSGVsbG8sIE5lYXIhXCJ9XX0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,123,92,34,109,115,103,92,34,58,123,92,34,99,104,97,105,110,95,105,100,92,34,58,92,34,116,101,115,116,110,101,116,92,34,44,92,34,115,105,103,110,101,114,95,105,100,92,34,58,92,34,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,44,92,34,112,97,116,104,92,34,58,91,92,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,92,34,93,44,92,34,116,105,109,101,115,116,97,109,112,92,34,58,92,34,50,48,50,54,45,49,50,45,50,51,84,49,57,58,53,48,58,48,49,46,53,48,49,53,50,51,90,92,34,44,92,34,112,97,121,108,111,97,100,92,34,58,92,34,71,111,111,100,98,121,101,44,32,78,101,97,114,33,92,34,125,44,92,34,118,105,97,92,34,58,123,92,34,115,99,104,101,109,97,92,34,58,92,34,110,101,112,52,49,51,92,34,44,92,34,101,120,116,114,97,92,34,58,123,125,125,44,92,34,97,99,99,101,115,115,95,107,101,121,92,34,58,92,34,101,100,50,53,53,49,57,58,56,70,118,117,80,81,97,104,104,82,112,68,104,98,50,121,110,109,113,76,87,118,113,119,90,105,55,67,85,107,83,110,99,49,77,87,55,113,101,106,56,74,99,53,92,34,44,92,34,115,105,103,110,97,116,117,114,101,92,34,58,92,34,101,100,50,53,53,49,57,58,53,121,99,78,67,65,75,105,56,54,105,111,113,114,98,102,90,81,71,103,88,69,112,71,74,66,106,76,122,111,54,104,116,105,114,113,52,50,69,121,75,70,69,87,102,121,116,57,50,116,89,65,101,65,98,120,55,71,78,52,82,107,109,122,114,84,100,117,113,113,66,68,53,113,120,84,97,53,51,69,69,88,65,88,118,51,88,114,92,34,125,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJ7XCJtc2dcIjp7XCJjaGFpbl9pZFwiOlwidGVzdG5ldFwiLFwic2lnbmVyX2lkXCI6XCJuZXA2NDEtZml4dHVyZXMudGVzdG5ldFwiLFwicGF0aFwiOltcImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0XCJdLFwidGltZXN0YW1wXCI6XCIyMDI2LTEyLTIzVDE5OjUwOjAxLjUwMTUyM1pcIixcInBheWxvYWRcIjpcIkdvb2RieWUsIE5lYXIhXCJ9LFwidmlhXCI6e1wic2NoZW1hXCI6XCJuZXA0MTNcIixcImV4dHJhXCI6e319LFwiYWNjZXNzX2tleVwiOlwiZWQyNTUxOTo4RnZ1UFFhaGhScERoYjJ5bm1xTFd2cXdaaTdDVWtTbmMxTVc3cWVqOEpjNVwiLFwic2lnbmF0dXJlXCI6XCJlZDI1NTE5OjV5Y05DQUtpODZpb3FyYmZaUUdnWEVwR0pCakx6bzZodGlycTQyRXlLRkVXZnl0OTJ0WUFlQWJ4N0dONFJrbXpyVGR1cXFCRDVxeFRhNTNFRVhBWHYzWHJcIn0ifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"CompilationError\":{\"CodeDoesNotExist\":{\"account_id\":\"nep641-fixtures.testnet\"}}}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: CompilationError(CodeDoesNotExist { account_id: AccountId(\\\"nep641-fixtures.testnet\\\") })\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "sub-contract-rejected",
+      "note": "R asks S, which panics",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"reject\",\"expect\":\"Hello, Near!\"}]}",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6InJhdyB7XCJwYXlsb2FkXCI6XCJIZWxsbywgTmVhciFcIixcInBlbmRpbmdcIjpbe1wiYWNjb3VudF9pZFwiOlwicmVsYXkubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXRcIixcImF1dGhvcml6YXRpb25cIjpcInJlamVjdFwiLFwiZXhwZWN0XCI6XCJIZWxsbywgTmVhciFcIn1dfSJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,114,101,108,97,121,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,114,101,106,101,99,116,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "relay.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJyZWplY3QifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"name\":\"HANDLER_ERROR\",\"cause\":{\"info\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"vm_error\":{\"ExecutionError\":\"Smart contract panicked: unknown command \\\"reject\\\"\\nnothing authorized\"}},\"name\":\"CONTRACT_EXECUTION_ERROR\"},\"code\":-32000,\"message\":\"Server error\",\"data\":\"Function call returned an error: ExecutionError(\\\"Smart contract panicked: unknown command \\\\\\\"reject\\\\\\\"\\\\nnothing authorized\\\")\"},\"id\":\"nep641\"}"
+        }
+      ]
+    },
+    {
+      "name": "cycle",
+      "note": "R asks R, forever",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "cycle Hello, Near!",
+      "exchanges": [
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbXSwiYXV0aG9yaXphdGlvbiI6ImN5Y2xlIEhlbGxvLCBOZWFyISJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,99,121,99,108,101,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJjeWNsZSBIZWxsbywgTmVhciEifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,99,121,99,108,101,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0IiwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXQiXSwiYXV0aG9yaXphdGlvbiI6ImN5Y2xlIEhlbGxvLCBOZWFyISJ9",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,99,121,99,108,101,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0IiwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXQiLCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldCJdLCJhdXRob3JpemF0aW9uIjoiY3ljbGUgSGVsbG8sIE5lYXIhIn0=",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,99,121,99,108,101,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        },
+        {
+          "request": {
+            "method": "EXPERIMENTAL_call_function",
+            "params": {
+              "account_id": "contract.nep641-fixtures.testnet",
+              "method_name": "w_resolve_auth",
+              "args_base64": "eyJwYXRoIjpbImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0IiwiY29udHJhY3QubmVwNjQxLWZpeHR1cmVzLnRlc3RuZXQiLCJjb250cmFjdC5uZXA2NDEtZml4dHVyZXMudGVzdG5ldCIsImNvbnRyYWN0Lm5lcDY0MS1maXh0dXJlcy50ZXN0bmV0Il0sImF1dGhvcml6YXRpb24iOiJjeWNsZSBIZWxsbywgTmVhciEifQ==",
+              "block_id": "EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB"
+            }
+          },
+          "status": 200,
+          "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"block_hash\":\"EARrYGXJRxo2VAj6Nxc7VPSPHtcdnsvkC5JneT8n3HRB\",\"block_height\":283489403,\"logs\":[],\"result\":[123,34,112,97,121,108,111,97,100,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,112,101,110,100,105,110,103,34,58,91,123,34,97,99,99,111,117,110,116,95,105,100,34,58,34,99,111,110,116,114,97,99,116,46,110,101,112,54,52,49,45,102,105,120,116,117,114,101,115,46,116,101,115,116,110,101,116,34,44,34,97,117,116,104,111,114,105,122,97,116,105,111,110,34,58,34,99,121,99,108,101,32,72,101,108,108,111,44,32,78,101,97,114,33,34,44,34,101,120,112,101,99,116,34,58,34,72,101,108,108,111,44,32,78,101,97,114,33,34,125,93,125]},\"id\":\"nep641\"}"
+        }
+      ]
+    }
+  ],
+  "verdicts": [
+    {
+      "name": "depth-1-key",
+      "graph": "depth-1-key",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "depth-2-path",
+      "graph": "depth-2-path",
+      "max_depth": 2,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "depth-2-path-default-limits",
+      "graph": "depth-2-path",
+      "max_depth": 0,
+      "max_sub_authorizations": 0,
+      "derived": null
+    },
+    {
+      "name": "depth-2-reversed-path",
+      "graph": "depth-2-reversed-path",
+      "max_depth": 2,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "chain-3-at-depth-cap",
+      "graph": "chain-3",
+      "max_depth": 3,
+      "max_sub_authorizations": 3,
+      "derived": null
+    },
+    {
+      "name": "chain-3-over-depth-cap",
+      "graph": "chain-3",
+      "max_depth": 2,
+      "max_sub_authorizations": 3,
+      "derived": null
+    },
+    {
+      "name": "fan-3-at-count-cap",
+      "graph": "fan-3",
+      "max_depth": 1,
+      "max_sub_authorizations": 3,
+      "derived": null
+    },
+    {
+      "name": "fan-3-over-count-cap",
+      "graph": "fan-3",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "expect-mismatch",
+      "graph": "expect-mismatch",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-escaped",
+      "graph": "expect-escaped",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-nfd",
+      "graph": "expect-nfd",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-json-whitespace",
+      "graph": "expect-json-whitespace",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-astral",
+      "graph": "expect-astral",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-key-leaf",
+      "graph": "expect-key-leaf",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "siblings",
+      "graph": "siblings",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "siblings-relay-unavailable",
+      "graph": "siblings",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": {
+        "note": "S's view call answers HTTP 503, K's key still authorizes",
+        "method": "EXPERIMENTAL_call_function",
+        "account_id": "relay.nep641-fixtures.testnet",
+        "status": 503,
+        "body": "Service Unavailable"
+      }
+    },
+    {
+      "name": "siblings-key-lookup-unavailable",
+      "graph": "siblings",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": {
+        "note": "K's key lookup answers HTTP 503, S still authorizes",
+        "method": "EXPERIMENTAL_view_access_key",
+        "account_id": "nep641-fixtures.testnet",
+        "status": 503,
+        "body": "Service Unavailable"
+      }
+    },
+    {
+      "name": "sub-both-failed",
+      "graph": "sub-both-failed",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "sub-contract-rejected",
+      "graph": "sub-contract-rejected",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "cycle-stopped-by-depth-cap",
+      "graph": "cycle",
+      "max_depth": 3,
+      "max_sub_authorizations": 3,
+      "derived": null
+    }
+  ]
+}

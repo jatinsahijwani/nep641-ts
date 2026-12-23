@@ -75,6 +75,10 @@ impl Keystore {
         self.keys[role].parse().expect("corrupt keystore")
     }
 
+    fn relay_id(&self) -> AccountId {
+        format!("relay.{}", self.account_id).parse().unwrap()
+    }
+
     fn contract_id(&self) -> AccountId {
         format!("contract.{}", self.account_id).parse().unwrap()
     }
@@ -105,10 +109,11 @@ async fn main() -> Result<()> {
         [cmd, wasm] if cmd == "redeploy" => redeploy(fs::read(wasm)?).await,
         [cmd] if cmd == "sign" => sign().await,
         [cmd] if cmd == "rotate" => rotate().await,
-        _ => Err(
-            "usage: faucet <account_id> | keys | deploy <wasm> | redeploy <wasm> | sign | rotate"
-                .into(),
-        ),
+        [cmd, wasm] if cmd == "relay" => relay(fs::read(wasm)?).await,
+        [cmd] if cmd == "sign-nested" => sign_nested().await,
+        _ => Err("usage: faucet <account_id> | keys | deploy <wasm> | redeploy <wasm> | \
+             sign | rotate | relay <wasm> | sign-nested"
+            .into()),
     }
 }
 
@@ -200,6 +205,50 @@ async fn redeploy(wasm: Vec<u8>) -> Result<()> {
         .await?
         .result()?;
     println!("redeployed to {}", keystore.contract_id());
+    Ok(())
+}
+
+/// The second contract account's own key, kept apart from `keys.json` so that
+/// file never changes after it is created.
+#[derive(Serialize, Deserialize)]
+struct RelayKey {
+    account_id: AccountId,
+    key: String,
+}
+
+impl RelayKey {
+    fn path() -> PathBuf {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(".keystore/relay.json")
+    }
+}
+
+/// A second account running the same contract. Recursion needs two: a path
+/// made of one account repeated reads the same in both orientations.
+async fn relay(wasm: Vec<u8>) -> Result<()> {
+    let keystore = Keystore::load()?;
+    let path = RelayKey::path();
+    if path.exists() {
+        return Err(format!("{} already exists", path.display()).into());
+    }
+    let key = SecretKey::generate_ed25519();
+    let relay = RelayKey {
+        account_id: keystore.relay_id(),
+        key: key.to_string(),
+    };
+    // Written before the account exists, so the key is never lost.
+    fs::write(&path, serde_json::to_vec_pretty(&relay)?)?;
+
+    keystore
+        .client(&keystore.account_id)?
+        .transaction(keystore.relay_id())
+        .create_account()
+        .transfer(NearToken::from_near(3))
+        .add_full_access_key(key.public_key())
+        .deploy(wasm)
+        .wait_until::<Final>()
+        .await?
+        .result()?;
+    println!("deployed to {}", keystore.relay_id());
     Ok(())
 }
 
@@ -495,4 +544,307 @@ async fn sign_blob(keystore: &Keystore, Blob { role, msg }: Blob<'_>) -> Result<
     };
     assert!(auth.verify());
     Ok(auth.into())
+}
+
+/// One graph to record: the top-level request a resolver is given.
+#[derive(Serialize)]
+struct Graph {
+    name: &'static str,
+    note: &'static str,
+    account_id: AccountId,
+    authorization: String,
+}
+
+/// One resolution to compare: a graph, the caps it is resolved with, and, for
+/// a derived verdict, the one recorded answer that is replaced.
+#[derive(Serialize)]
+struct Verdict {
+    name: &'static str,
+    graph: &'static str,
+    max_depth: usize,
+    max_sub_authorizations: usize,
+    /// Null for a verdict over recorded answers only.
+    derived: Option<Derived>,
+}
+
+/// Replaces the answer to `method` for `account_id`. Never recorded: testnet
+/// cannot be made to fail on demand.
+#[derive(Serialize)]
+struct Derived {
+    note: &'static str,
+    method: &'static str,
+    account_id: AccountId,
+    status: u16,
+    body: &'static str,
+}
+
+#[derive(Serialize)]
+struct NestedScenarios {
+    graphs: Vec<Graph>,
+    verdicts: Vec<Verdict>,
+}
+
+/// `raw` with the reply built by serde.
+fn raw(value: serde_json::Value) -> String {
+    format!("raw {value}")
+}
+
+fn entry(account_id: &AccountId, authorization: &str, expect: &str) -> serde_json::Value {
+    serde_json::json!({
+        "account_id": account_id,
+        "authorization": authorization,
+        "expect": expect,
+    })
+}
+
+fn asks(payload: &str, pending: Vec<serde_json::Value>) -> String {
+    raw(serde_json::json!({ "payload": payload, "pending": pending }))
+}
+
+/// `raw` with one pending entry whose `payload` and `expect` are given as JSON
+/// text, so their exact bytes are chosen here and not by a serializer.
+fn asks_verbatim(payload: &str, account_id: &AccountId, authorization: &str, expect: &str) -> String {
+    format!(
+        r#"raw {{"payload":{payload},"pending":[{{"account_id":{},"authorization":{},"expect":{expect}}}]}}"#,
+        serde_json::to_string(account_id).unwrap(),
+        serde_json::to_string(authorization).unwrap(),
+    )
+}
+
+/// Graphs for recursive resolution. R is `contract.*`, S is `relay.*`, both
+/// running the fixture contract; K is the account itself, with a full-access
+/// key and no contract.
+async fn sign_nested() -> Result<()> {
+    let keystore = Keystore::load()?;
+    let k = keystore.account_id.clone();
+    let r = keystore.contract_id();
+    let s = keystore.relay_id();
+    let now = Timestamp::now() - Duration::from_secs(60);
+
+    // The `full` key, signing for K at the given bottom-up path.
+    let key_blob = async |path: Vec<AccountId>, payload: &str| {
+        sign_blob(
+            &keystore,
+            Blob {
+                role: "full",
+                msg: OffchainMessage {
+                    chain_id: "testnet".to_string(),
+                    signer_id: k.clone(),
+                    path,
+                    timestamp: now,
+                    payload: payload.to_string(),
+                },
+            },
+        )
+        .await
+    };
+    let p = PAYLOAD;
+    let leaf = format!("leaf {p}");
+    let mut graphs = Vec::new();
+    let mut add = |name, note, account_id: &AccountId, authorization: String| {
+        graphs.push(Graph {
+            name,
+            note,
+            account_id: account_id.clone(),
+            authorization,
+        });
+    };
+
+    // Depth and path orientation.
+    add(
+        "depth-1-key",
+        "R asks K, which signs with path [R]",
+        &r,
+        asks(p, vec![entry(&k, &key_blob(vec![r.clone()], p).await?, p)]),
+    );
+    let to_k = key_blob(vec![s.clone(), r.clone()], p).await?;
+    add(
+        "depth-2-path",
+        "R asks S, S asks K, which signs with path [S, R]",
+        &r,
+        asks(p, vec![entry(&s, &asks(p, vec![entry(&k, &to_k, p)]), p)]),
+    );
+    let reversed = key_blob(vec![r.clone(), s.clone()], p).await?;
+    add(
+        "depth-2-reversed-path",
+        "as depth-2-path, but K signed the path top-level first, [R, S]",
+        &r,
+        asks(p, vec![entry(&s, &asks(p, vec![entry(&k, &reversed, p)]), p)]),
+    );
+    let to_k = key_blob(vec![s.clone(), s.clone(), r.clone()], p).await?;
+    let s2 = asks(p, vec![entry(&k, &to_k, p)]);
+    let s1 = asks(p, vec![entry(&s, &s2, p)]);
+    add(
+        "chain-3",
+        "R asks S, S asks S, S asks K, which signs with path [S, S, R]",
+        &r,
+        asks(p, vec![entry(&s, &s1, p)]),
+    );
+
+    // Count.
+    add(
+        "fan-3",
+        "R asks three at once: S, S again with the same blob, and K",
+        &r,
+        asks(
+            p,
+            vec![
+                entry(&s, &leaf, p),
+                entry(&s, &leaf, p),
+                entry(&k, &key_blob(vec![r.clone()], p).await?, p),
+            ],
+        ),
+    );
+
+    // `expect`.
+    add(
+        "expect-mismatch",
+        "R expects a different payload from the one S authorizes",
+        &r,
+        asks(p, vec![entry(&s, &leaf, "Hello, Near?")]),
+    );
+    add(
+        "expect-escaped",
+        "expect is written with a \\u escape, S returns the same character as raw UTF-8",
+        &r,
+        asks_verbatim(r#""café""#, &s, r#"raw {"payload":"café"}"#, r#""caf\u00e9""#),
+    );
+    add(
+        "expect-nfd",
+        "expect is precomposed U+00E9, S returns e followed by combining U+0301, both raw UTF-8",
+        &r,
+        asks_verbatim(
+            "\"caf\u{e9}\"",
+            &s,
+            "raw {\"payload\":\"cafe\u{301}\"}",
+            "\"caf\u{e9}\"",
+        ),
+    );
+    add(
+        "expect-json-whitespace",
+        "expect is {\"a\":1}, S returns {\"a\": 1}: the same JSON value, different text",
+        &r,
+        asks(
+            "{\"a\":1}",
+            vec![entry(&s, &raw(serde_json::json!({ "payload": "{\"a\": 1}" })), "{\"a\":1}")],
+        ),
+    );
+    add(
+        "expect-astral",
+        "expect is an escaped surrogate pair, S returns the same character as raw UTF-8",
+        &r,
+        asks_verbatim(
+            "\"\u{1F600}\"",
+            &s,
+            "raw {\"payload\":\"\u{1F600}\"}",
+            r#""\ud83d\ude00""#,
+        ),
+    );
+    add(
+        "expect-key-leaf",
+        "expect is written with a \\u escape, K's signed payload has the raw character",
+        &r,
+        asks_verbatim(
+            r#""café""#,
+            &k,
+            &key_blob(vec![r.clone()], "café").await?,
+            r#""caf\u00e9""#,
+        ),
+    );
+
+    // Siblings, and failures below the top level.
+    add(
+        "siblings",
+        "R asks K and S at once, and both authorize",
+        &r,
+        asks(
+            p,
+            vec![
+                entry(&k, &key_blob(vec![r.clone()], p).await?, p),
+                entry(&s, &leaf, p),
+            ],
+        ),
+    );
+    let tampered = key_blob(vec![r.clone()], p)
+        .await?
+        .replace(PAYLOAD, "Goodbye, Near!");
+    add(
+        "sub-both-failed",
+        "R asks K with a blob changed after signing, and K has no contract",
+        &r,
+        asks(p, vec![entry(&k, &tampered, p)]),
+    );
+    add(
+        "sub-contract-rejected",
+        "R asks S, which panics",
+        &r,
+        asks(p, vec![entry(&s, "reject", p)]),
+    );
+    add(
+        "cycle",
+        "R asks R, forever",
+        &r,
+        format!("cycle {p}"),
+    );
+
+    let verdict = |name, graph, max_depth, max_sub_authorizations| Verdict {
+        name,
+        graph,
+        max_depth,
+        max_sub_authorizations,
+        derived: None,
+    };
+    let unavailable = |note, method, account_id: &AccountId| Derived {
+        note,
+        method,
+        account_id: account_id.clone(),
+        status: 503,
+        body: "Service Unavailable",
+    };
+    let verdicts = vec![
+        verdict("depth-1-key", "depth-1-key", 1, 1),
+        verdict("depth-2-path", "depth-2-path", 2, 2),
+        verdict("depth-2-path-default-limits", "depth-2-path", 0, 0),
+        verdict("depth-2-reversed-path", "depth-2-reversed-path", 2, 2),
+        verdict("chain-3-at-depth-cap", "chain-3", 3, 3),
+        verdict("chain-3-over-depth-cap", "chain-3", 2, 3),
+        verdict("fan-3-at-count-cap", "fan-3", 1, 3),
+        verdict("fan-3-over-count-cap", "fan-3", 1, 2),
+        verdict("expect-mismatch", "expect-mismatch", 1, 1),
+        verdict("expect-escaped", "expect-escaped", 1, 1),
+        verdict("expect-nfd", "expect-nfd", 1, 1),
+        verdict("expect-json-whitespace", "expect-json-whitespace", 1, 1),
+        verdict("expect-astral", "expect-astral", 1, 1),
+        verdict("expect-key-leaf", "expect-key-leaf", 1, 1),
+        verdict("siblings", "siblings", 1, 2),
+        Verdict {
+            derived: Some(unavailable(
+                "S's view call answers HTTP 503, K's key still authorizes",
+                "EXPERIMENTAL_call_function",
+                &s,
+            )),
+            ..verdict("siblings-relay-unavailable", "siblings", 1, 2)
+        },
+        Verdict {
+            derived: Some(unavailable(
+                "K's key lookup answers HTTP 503, S still authorizes",
+                "EXPERIMENTAL_view_access_key",
+                &k,
+            )),
+            ..verdict("siblings-key-lookup-unavailable", "siblings", 1, 2)
+        },
+        verdict("sub-both-failed", "sub-both-failed", 1, 1),
+        verdict("sub-contract-rejected", "sub-contract-rejected", 1, 1),
+        verdict("cycle-stopped-by-depth-cap", "cycle", 3, 3),
+    ];
+
+    let scenarios = NestedScenarios { graphs, verdicts };
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("nested-scenarios.json");
+    fs::write(path, serde_json::to_string_pretty(&scenarios)? + "\n")?;
+    println!(
+        "signed {} graphs, {} verdicts",
+        scenarios.graphs.len(),
+        scenarios.verdicts.len()
+    );
+    Ok(())
 }

@@ -1,0 +1,248 @@
+{
+  "graphs": [
+    {
+      "name": "depth-1-key",
+      "note": "R asks K, which signs with path [R]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Hello, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "depth-2-path",
+      "note": "R asks S, S asks K, which signs with path [S, R]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"Hello, Near!\\\",\\\"pending\\\":[{\\\"account_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"authorization\\\":\\\"{\\\\\\\"msg\\\\\\\":{\\\\\\\"chain_id\\\\\\\":\\\\\\\"testnet\\\\\\\",\\\\\\\"signer_id\\\\\\\":\\\\\\\"nep641-fixtures.testnet\\\\\\\",\\\\\\\"path\\\\\\\":[\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\",\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\"],\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-12-23T19:50:01.501523Z\\\\\\\",\\\\\\\"payload\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\"},\\\\\\\"via\\\\\\\":{\\\\\\\"schema\\\\\\\":\\\\\\\"nep413\\\\\\\",\\\\\\\"extra\\\\\\\":{}},\\\\\\\"access_key\\\\\\\":\\\\\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\\\\\",\\\\\\\"signature\\\\\\\":\\\\\\\"ed25519:4hRyHbD7WG59Gjkz2fNU5sNNFLGafJQP9xcJ8kH6ZrGZnZgteb1Tm8kcxahea4Y1zMKDK92XBPc9suGN8WwgvxYD\\\\\\\"}\\\",\\\"expect\\\":\\\"Hello, Near!\\\"}]}\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "depth-2-reversed-path",
+      "note": "as depth-2-path, but K signed the path top-level first, [R, S]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"Hello, Near!\\\",\\\"pending\\\":[{\\\"account_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"authorization\\\":\\\"{\\\\\\\"msg\\\\\\\":{\\\\\\\"chain_id\\\\\\\":\\\\\\\"testnet\\\\\\\",\\\\\\\"signer_id\\\\\\\":\\\\\\\"nep641-fixtures.testnet\\\\\\\",\\\\\\\"path\\\\\\\":[\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\",\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\"],\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-12-23T19:50:01.501523Z\\\\\\\",\\\\\\\"payload\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\"},\\\\\\\"via\\\\\\\":{\\\\\\\"schema\\\\\\\":\\\\\\\"nep413\\\\\\\",\\\\\\\"extra\\\\\\\":{}},\\\\\\\"access_key\\\\\\\":\\\\\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\\\\\",\\\\\\\"signature\\\\\\\":\\\\\\\"ed25519:225ZYghHqRaSWcHeVdFwXwboePy4NtKF5z6vbD6YPkuMvfqnheo2uSXUYJPdUV4aDipfT7vGyMdNATQx4CN91kTq\\\\\\\"}\\\",\\\"expect\\\":\\\"Hello, Near!\\\"}]}\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "chain-3",
+      "note": "R asks S, S asks S, S asks K, which signs with path [S, S, R]",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"Hello, Near!\\\",\\\"pending\\\":[{\\\"account_id\\\":\\\"relay.nep641-fixtures.testnet\\\",\\\"authorization\\\":\\\"raw {\\\\\\\"payload\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\",\\\\\\\"pending\\\\\\\":[{\\\\\\\"account_id\\\\\\\":\\\\\\\"nep641-fixtures.testnet\\\\\\\",\\\\\\\"authorization\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"msg\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"chain_id\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"signer_id\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"nep641-fixtures.testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"path\\\\\\\\\\\\\\\":[\\\\\\\\\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"relay.nep641-fixtures.testnet\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"contract.nep641-fixtures.testnet\\\\\\\\\\\\\\\"],\\\\\\\\\\\\\\\"timestamp\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"2026-12-23T19:50:01.501523Z\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"payload\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"Hello, Near!\\\\\\\\\\\\\\\"},\\\\\\\\\\\\\\\"via\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"schema\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"nep413\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"extra\\\\\\\\\\\\\\\":{}},\\\\\\\\\\\\\\\"access_key\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"signature\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"ed25519:4764cGqn98rsP41HJkGXtF7iKXQdfKuq4d2w9DZjuTHf3vYNN4VR8boa2DinZy8ov1Nre1YEqZDpsbPSRUh2bimm\\\\\\\\\\\\\\\"}\\\\\\\",\\\\\\\"expect\\\\\\\":\\\\\\\"Hello, Near!\\\\\\\"}]}\\\",\\\"expect\\\":\\\"Hello, Near!\\\"}]}\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "fan-3",
+      "note": "R asks three at once: S, S again with the same blob, and K",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near!\"},{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near!\"},{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Hello, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "expect-mismatch",
+      "note": "R expects a different payload from the one S authorizes",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near?\"}]}"
+    },
+    {
+      "name": "expect-escaped",
+      "note": "expect is written with a \\u escape, S returns the same character as raw UTF-8",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"café\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"café\\\"}\",\"expect\":\"caf\\u00e9\"}]}"
+    },
+    {
+      "name": "expect-nfd",
+      "note": "expect is precomposed U+00E9, S returns e followed by combining U+0301, both raw UTF-8",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"café\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"café\\\"}\",\"expect\":\"café\"}]}"
+    },
+    {
+      "name": "expect-json-whitespace",
+      "note": "expect is {\"a\":1}, S returns {\"a\": 1}: the same JSON value, different text",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"{\\\"a\\\":1}\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"{\\\\\\\"a\\\\\\\": 1}\\\"}\",\"expect\":\"{\\\"a\\\":1}\"}]}"
+    },
+    {
+      "name": "expect-astral",
+      "note": "expect is an escaped surrogate pair, S returns the same character as raw UTF-8",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"😀\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"raw {\\\"payload\\\":\\\"😀\\\"}\",\"expect\":\"\\ud83d\\ude00\"}]}"
+    },
+    {
+      "name": "expect-key-leaf",
+      "note": "expect is written with a \\u escape, K's signed payload has the raw character",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"café\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"café\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5Ed4X5K9E6yRMJNj63d2vcHfNNxth83muSDt2o4T817wTNmYT5b3LcjcuiDngbwo4XkyBg32eKbtFPfhqn4CCjCP\\\"}\",\"expect\":\"caf\\u00e9\"}]}"
+    },
+    {
+      "name": "siblings",
+      "note": "R asks K and S at once, and both authorize",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Hello, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"},{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"leaf Hello, Near!\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "sub-both-failed",
+      "note": "R asks K with a blob changed after signing, and K has no contract",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"nep641-fixtures.testnet\",\"authorization\":\"{\\\"msg\\\":{\\\"chain_id\\\":\\\"testnet\\\",\\\"signer_id\\\":\\\"nep641-fixtures.testnet\\\",\\\"path\\\":[\\\"contract.nep641-fixtures.testnet\\\"],\\\"timestamp\\\":\\\"2026-12-23T19:50:01.501523Z\\\",\\\"payload\\\":\\\"Goodbye, Near!\\\"},\\\"via\\\":{\\\"schema\\\":\\\"nep413\\\",\\\"extra\\\":{}},\\\"access_key\\\":\\\"ed25519:8FvuPQahhRpDhb2ynmqLWvqwZi7CUkSnc1MW7qej8Jc5\\\",\\\"signature\\\":\\\"ed25519:5ycNCAKi86ioqrbfZQGgXEpGJBjLzo6htirq42EyKFEWfyt92tYAeAbx7GN4RkmzrTduqqBD5qxTa53EEXAXv3Xr\\\"}\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "sub-contract-rejected",
+      "note": "R asks S, which panics",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "raw {\"payload\":\"Hello, Near!\",\"pending\":[{\"account_id\":\"relay.nep641-fixtures.testnet\",\"authorization\":\"reject\",\"expect\":\"Hello, Near!\"}]}"
+    },
+    {
+      "name": "cycle",
+      "note": "R asks R, forever",
+      "account_id": "contract.nep641-fixtures.testnet",
+      "authorization": "cycle Hello, Near!"
+    }
+  ],
+  "verdicts": [
+    {
+      "name": "depth-1-key",
+      "graph": "depth-1-key",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "depth-2-path",
+      "graph": "depth-2-path",
+      "max_depth": 2,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "depth-2-path-default-limits",
+      "graph": "depth-2-path",
+      "max_depth": 0,
+      "max_sub_authorizations": 0,
+      "derived": null
+    },
+    {
+      "name": "depth-2-reversed-path",
+      "graph": "depth-2-reversed-path",
+      "max_depth": 2,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "chain-3-at-depth-cap",
+      "graph": "chain-3",
+      "max_depth": 3,
+      "max_sub_authorizations": 3,
+      "derived": null
+    },
+    {
+      "name": "chain-3-over-depth-cap",
+      "graph": "chain-3",
+      "max_depth": 2,
+      "max_sub_authorizations": 3,
+      "derived": null
+    },
+    {
+      "name": "fan-3-at-count-cap",
+      "graph": "fan-3",
+      "max_depth": 1,
+      "max_sub_authorizations": 3,
+      "derived": null
+    },
+    {
+      "name": "fan-3-over-count-cap",
+      "graph": "fan-3",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "expect-mismatch",
+      "graph": "expect-mismatch",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-escaped",
+      "graph": "expect-escaped",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-nfd",
+      "graph": "expect-nfd",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-json-whitespace",
+      "graph": "expect-json-whitespace",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-astral",
+      "graph": "expect-astral",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "expect-key-leaf",
+      "graph": "expect-key-leaf",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "siblings",
+      "graph": "siblings",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": null
+    },
+    {
+      "name": "siblings-relay-unavailable",
+      "graph": "siblings",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": {
+        "note": "S's view call answers HTTP 503, K's key still authorizes",
+        "method": "EXPERIMENTAL_call_function",
+        "account_id": "relay.nep641-fixtures.testnet",
+        "status": 503,
+        "body": "Service Unavailable"
+      }
+    },
+    {
+      "name": "siblings-key-lookup-unavailable",
+      "graph": "siblings",
+      "max_depth": 1,
+      "max_sub_authorizations": 2,
+      "derived": {
+        "note": "K's key lookup answers HTTP 503, S still authorizes",
+        "method": "EXPERIMENTAL_view_access_key",
+        "account_id": "nep641-fixtures.testnet",
+        "status": 503,
+        "body": "Service Unavailable"
+      }
+    },
+    {
+      "name": "sub-both-failed",
+      "graph": "sub-both-failed",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "sub-contract-rejected",
+      "graph": "sub-contract-rejected",
+      "max_depth": 1,
+      "max_sub_authorizations": 1,
+      "derived": null
+    },
+    {
+      "name": "cycle-stopped-by-depth-cap",
+      "graph": "cycle",
+      "max_depth": 3,
+      "max_sub_authorizations": 3,
+      "derived": null
+    }
+  ]
+}
