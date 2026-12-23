@@ -24,6 +24,10 @@ sub-authorizations, both defaulting to zero as the reference's do.
   configured `limit`.
 - 15 graphs of sub-authorizations recorded from testnet, and the reference
   resolver's verdict on 20 resolutions over them, 2 of them derived.
+- `npm run live`, which runs the recorded scenarios again against testnet,
+  compares each with the reference's verdict, and prints what it ran. It needs
+  only Node. Running the reference live too is a documented manual step in
+  `tools/live`.
 
 ### Changed
 

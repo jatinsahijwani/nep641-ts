@@ -260,6 +260,18 @@ The resolver is tested on **responses recorded from NEAR testnet**, replayed
 offline. The reference's own `RpcResolver` is run over the same recordings, and
 the two have to agree. See the [recorder README](./tools/fixtures/README.md).
 
+The same scenarios can be run **live against testnet** with one command, which
+needs nothing but Node:
+
+```sh
+npm run live
+```
+
+It compares every live outcome with the reference's verdict on that scenario,
+and ends with a line that states exactly what it ran and what agreed, to be
+quoted as printed. See [tools/live](./tools/live/README.md), which also
+describes running the reference live alongside it.
+
 Signatures in the stage-2 fixtures are produced from fixed seeds with the same
 crates the reference verifies against, and every one is asserted to verify — or
 for the negative cases, not to — inside the generator before it is written out.

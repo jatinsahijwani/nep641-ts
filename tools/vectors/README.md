@@ -10,6 +10,10 @@ against:
 | `nep641-resolution-vectors` | `test/fixtures/resolution-vectors.json` | 3 |
 | `nep641-resolver-verdicts` | `test/fixtures/resolver-verdicts.json` | 3, 4 |
 
+One more binary, `nep641-resolver-live`, generates nothing. It runs the
+reference's resolver live against testnet, by hand, for the comparison
+described in [tools/live](../live/README.md).
+
 All **link the reference implementation directly** (`defuse-nep641`) rather
 than reimplementing anything. Every value they emit — Borsh encodings, the
 canonical hash, RFC-3339 rendering, NEP-413 recipients, prehashes, signature

@@ -26,6 +26,11 @@ path = "src/bin/resolution.rs"
 name = "nep641-resolver-verdicts"
 path = "src/bin/resolver.rs"
 
+# Not a vector generator: runs the reference live, by hand. See tools/live.
+[[bin]]
+name = "nep641-resolver-live"
+path = "src/bin/live.rs"
+
 [dependencies]
 defuse-nep641 = { path = "../../reference/intents/crates/signatures/nep641", features = [
   "access-keys",
@@ -54,6 +59,8 @@ serde_json = "1"
 # The reference's own RPC client, at the version its Cargo.lock resolves.
 near-kit = { version = "=0.13.0", default-features = false }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# The rate-limit proxy in the live binary. Already in the tree through near-kit.
+reqwest = { version = "0.13", features = ["blocking"] }
 
 # Signing, for the access-key fixtures. Pinned to the same versions the
 # reference workspace resolves, so these are the very crates `defuse-crypto`

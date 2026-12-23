@@ -27,6 +27,7 @@
     "src/**/*.ts",
     "test/**/*.ts",
     "tools/fixtures/*.ts",
+    "tools/live/*.ts",
     "vitest.config.ts"
   ]
 }
