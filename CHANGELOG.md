@@ -5,6 +5,32 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+The resolver walks the whole graph: recursive `pending` sub-authorizations,
+the `expect` check on every edge, and caps on depth and on the total number of
+sub-authorizations, both defaulting to zero as the reference's do.
+
+### Added
+
+- Recursive resolution of `pending` sub-authorizations. Siblings are resolved
+  concurrently, at the same block, and the first failure ends the resolution.
+- `RpcResolver.create(transport, { maxDepth, maxSubAuthorizations })`. Both
+  default to 0, so only top-level authorizations resolve until they are raised.
+  An invalid pair, including a depth cap above the count cap, throws a
+  `RangeError` before any request.
+- Failure kinds `expect-mismatch`, `max-depth-exceeded` and
+  `too-many-sub-authorizations`, all `invalid-request`. A cap error carries the
+  configured `limit`.
+- 15 graphs of sub-authorizations recorded from testnet, and the reference
+  resolver's verdict on 20 resolutions over them, 2 of them derived.
+
+### Changed
+
+- **Breaking:** the failure kind `pending-unsupported` is removed. A contract
+  that asks for sub-authorizations, at the default limits, is now refused with
+  `max-depth-exceeded` and `limit: 0`, as the reference refuses it.
+
 ## [0.3.0] — 2026-12-20
 
 0.3.0 resolves top-level authorizations, which is everything the reference
@@ -134,6 +160,7 @@ authorization and offline signature verification.
   identical bytes; see
   [SPEC-NOTES](./docs/SPEC-NOTES.md#path-orientation-the-rev_path-trap).
 
+[unreleased]: https://github.com/jatinsahijwani/nep641-ts/compare/v0.3.0...HEAD
 [0.3.0]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jatinsahijwani/nep641-ts/releases/tag/v0.2.0

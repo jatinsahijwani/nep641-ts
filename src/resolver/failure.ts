@@ -26,7 +26,11 @@ interface FailureBase {
   node: ResolutionNode | null;
   /** Text from the contract or the RPC node, untouched, when there is any. */
   message?: string;
-  /** The attempt that precedence did not report, when both failed. */
+  /**
+   * The failure precedence did not report: the other attempt, when both
+   * failed, or the failure a key lookup that could not finish was reported
+   * ahead of. See `docs/ERRORS.md#error-precedence`.
+   */
   otherAttempt?: ResolveFailure | NotAccessKey;
 }
 
@@ -86,8 +90,6 @@ export type InvalidRequestFailure = FailureBase & {
      * `TooManySubAuthorizations` (`resolver/mod.rs:213`).
      */
     | { kind: "too-many-sub-authorizations"; limit: number }
-    /** The contract asked for sub-authorizations. Not supported yet. */
-    | { kind: "pending-unsupported" }
   );
 
 /**
@@ -176,8 +178,6 @@ function describe(failure: ResolveFailure): string {
       return `asks for sub-authorizations at the depth cap, ${failure.limit}`;
     case "too-many-sub-authorizations":
       return `asks for more sub-authorizations than the cap allows, ${failure.limit}`;
-    case "pending-unsupported":
-      return "the contract requires sub-authorizations, which are not supported yet";
     case "contract-rejected":
       return "the contract rejected the authorization";
   }

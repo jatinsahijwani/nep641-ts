@@ -11,26 +11,7 @@ import {
   replay,
 } from "./replay.js";
 
-/** Which of our kinds may stand for each error of the reference. */
-const KINDS: Record<string, string[]> = {
-  "AccessKey::FromTheFuture": ["timestamp-in-future"],
-  "AccessKey::InvalidChainId": ["chain-id-mismatch"],
-  "AccessKey::InvalidPath": ["path-mismatch"],
-  "AccessKey::InvalidSignerId": ["signer-id-mismatch"],
-  "AccessKey::InvalidSignature": ["invalid-signature"],
-  // Kept apart here. `access-key.test.ts` checks which is which.
-  "AccessKey::NoFullAccess": [
-    "key-absent",
-    "key-not-full-access",
-    "account-not-found",
-  ],
-  "Contract::NoResolve": ["no-resolver"],
-  // Includes a missing method, which the reference does not recognise.
-  "Contract::Panic": ["contract-rejected", "no-resolver"],
-  JSON: ["malformed-resolution"],
-  // Its default limit is zero, so this is how it refuses any pending entry.
-  MaxDepthExceeded: ["pending-unsupported"],
-};
+import { KINDS } from "./kinds.js";
 
 async function resolve(name: string, exchanges: Exchange[]) {
   const { accountId, authorization } = recording(name);

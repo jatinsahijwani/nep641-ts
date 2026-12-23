@@ -111,4 +111,5 @@ export type {
 } from "./resolver/failure.js";
 export { ResolveError } from "./resolver/failure.js";
 
+export type { ResolverLimits } from "./resolver/resolver.js";
 export { RpcResolver } from "./resolver/resolver.js";

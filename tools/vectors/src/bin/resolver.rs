@@ -106,7 +106,10 @@ fn answer(mut stream: std::net::TcpStream, exchanges: &[Exchange]) -> Result<()>
         .find(|e| e.request.method == request["method"] && e.request.params == request["params"])
     else {
         UNRECORDED.lock().unwrap().push(request.to_string());
-        write!(stream, "HTTP/1.1 599 Not Recorded\r\nconnection: close\r\ncontent-length: 0\r\n\r\n")?;
+        write!(
+            stream,
+            "HTTP/1.1 599 Not Recorded\r\nconnection: close\r\ncontent-length: 0\r\n\r\n"
+        )?;
         return Ok(());
     };
     // The client insists on numeric ids. Nothing else is changed.
@@ -281,12 +284,14 @@ async fn main() -> Result<()> {
     }
 
     let nested = nested(testnet).await?;
+    let limits = limits(testnet).await?;
     println!(
         "{}",
         serde_json::to_string_pretty(&json!({
             "recorded": recorded,
             "derived": derived,
             "nested": nested,
+            "limits": limits,
         }))?
     );
     Ok(())
@@ -384,4 +389,37 @@ async fn nested(testnet: &str) -> Result<Value> {
         },
         "verdicts": verdicts,
     }))
+}
+
+/// Where the reference's builder refuses a pair of caps. It panics
+/// (`resolver/mod.rs:109-113`); this package throws a `RangeError` instead,
+/// and the test checks the two agree on every pair here. The setters are
+/// called in the one order that can succeed.
+async fn limits(testnet: &str) -> Result<Value> {
+    let session: NestedSession =
+        serde_json::from_str(&fs::read_to_string(format!("{testnet}/nested.json"))?)?;
+    let resolver = RpcResolver::new(RpcClient::new(serve(session.shared)?)).await?;
+
+    let quiet = std::panic::take_hook();
+    std::panic::set_hook(Box::new(|_| {}));
+    let mut cases = Vec::new();
+    for max_sub_authorizations in 0..=4 {
+        for max_depth in 0..=4 {
+            let attempt = resolver.clone();
+            // Nothing from inside the closure is used after a panic.
+            let panics = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+                attempt
+                    .with_max_sub_authorizations(max_sub_authorizations)
+                    .with_max_depth(max_depth)
+            }))
+            .is_err();
+            cases.push(json!({
+                "max_depth": max_depth,
+                "max_sub_authorizations": max_sub_authorizations,
+                "panics": panics,
+            }));
+        }
+    }
+    std::panic::set_hook(quiet);
+    Ok(Value::Array(cases))
 }

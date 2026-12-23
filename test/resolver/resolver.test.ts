@@ -70,10 +70,11 @@ describe("resolving recorded authorizations", () => {
     });
   });
 
-  it("refuses a contract that needs sub-authorizations", async () => {
+  it("refuses sub-authorizations at the default limits", async () => {
     expect(await failureOf("contract-pending")).toMatchObject({
       category: "invalid-request",
-      kind: "pending-unsupported",
+      kind: "max-depth-exceeded",
+      limit: 0,
       otherAttempt: { kind: "not-access-key" },
     });
   });
@@ -195,7 +196,7 @@ describe("which failure is reported", () => {
   });
 
   /** Derived: a key blob, on a contract that answers with pending entries. */
-  it("pending entries rank below an unfinished lookup only", async () => {
+  it("a cap ranks below an unfinished lookup only", async () => {
     const pending = recording("contract-pending").exchanges.at(-1)!;
     const answer = ({ status, body }: Exchange) => ({ status, body });
 
@@ -203,7 +204,7 @@ describe("which failure is reported", () => {
       answer(pending),
     );
     expect(await failureOf("both-fail", refused)).toMatchObject({
-      kind: "pending-unsupported",
+      kind: "max-depth-exceeded",
       otherAttempt: { kind: "key-absent" },
     });
 
@@ -213,7 +214,7 @@ describe("which failure is reported", () => {
     }));
     expect(await failureOf("both-fail", unfinished)).toMatchObject({
       kind: "rpc-unavailable",
-      otherAttempt: { kind: "pending-unsupported" },
+      otherAttempt: { kind: "max-depth-exceeded" },
     });
   });
 
