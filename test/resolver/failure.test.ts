@@ -26,4 +26,53 @@ describe("ResolveError", () => {
     });
     expect(error.message).toBe("the RPC endpoint is unavailable");
   });
+
+  it("shows the difference between payloads that render alike", () => {
+    const error = new ResolveError({
+      category: "invalid-request",
+      kind: "expect-mismatch",
+      node: { accountId: "b.near", path: ["a.near"] },
+      expected: "caf\u00e9",
+      received: "cafe\u0301",
+    });
+    expect(error.message).toBe(
+      'a.near -> b.near: resolved to "cafe\\u0301", ' +
+        'but its parent expects "caf\\u00e9"',
+    );
+  });
+
+  it("escapes astral characters as surrogate pairs and keeps ASCII", () => {
+    const error = new ResolveError({
+      category: "invalid-request",
+      kind: "expect-mismatch",
+      node: { accountId: "b.near", path: ["a.near"] },
+      expected: '{"a":1}',
+      received: "\u{1F600}",
+    });
+    expect(error.message).toBe(
+      'a.near -> b.near: resolved to "\\ud83d\\ude00", ' +
+        'but its parent expects "{\\"a\\":1}"',
+    );
+  });
+
+  it("names the cap a node ran into", () => {
+    const depth = new ResolveError({
+      category: "invalid-request",
+      kind: "max-depth-exceeded",
+      node: { accountId: "a.near", path: [] },
+      limit: 0,
+    });
+    expect(depth.message).toBe(
+      "a.near: asks for sub-authorizations at the depth cap, 0",
+    );
+    const count = new ResolveError({
+      category: "invalid-request",
+      kind: "too-many-sub-authorizations",
+      node: { accountId: "a.near", path: [] },
+      limit: 2,
+    });
+    expect(count.message).toBe(
+      "a.near: asks for more sub-authorizations than the cap allows, 2",
+    );
+  });
 });

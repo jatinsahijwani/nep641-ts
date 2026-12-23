@@ -67,6 +67,25 @@ export type InvalidRequestFailure = FailureBase & {
     | { kind: "invalid-signature" }
     | { kind: "encoding-failure" }
     | { kind: "timestamp-in-future"; timestamp: bigint; blockTimestamp: bigint }
+    /**
+     * A sub-authorization resolved to a payload other than the one its parent
+     * named in `expect`. Charged to the sub-authorization. Compared as
+     * strings, so two texts that look the same can differ: see
+     * `docs/SPEC-NOTES.md`.
+     */
+    | { kind: "expect-mismatch"; expected: string; received: string }
+    /**
+     * A node at the depth cap asked for sub-authorizations. Charged to that
+     * node. `limit` is the configured cap, as in the reference's
+     * `MaxDepthExceeded` (`resolver/mod.rs:205`).
+     */
+    | { kind: "max-depth-exceeded"; limit: number }
+    /**
+     * A node's sub-authorizations would take the total past the cap. Charged
+     * to that node. `limit` is the configured cap, as in the reference's
+     * `TooManySubAuthorizations` (`resolver/mod.rs:213`).
+     */
+    | { kind: "too-many-sub-authorizations"; limit: number }
     /** The contract asked for sub-authorizations. Not supported yet. */
     | { kind: "pending-unsupported" }
   );
@@ -92,6 +111,18 @@ export type ResolveFailure =
   | AccountFailure
   | InvalidRequestFailure
   | UnclassifiedFailure;
+
+/**
+ * A string as JSON, with everything outside printable ASCII escaped, so that
+ * two texts that render alike, such as a precomposed and a decomposed
+ * accent, do not print alike.
+ */
+function visible(text: string): string {
+  return JSON.stringify(text).replace(
+    /[^\x20-\x7e]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
+}
 
 function describe(failure: ResolveFailure): string {
   switch (failure.kind) {
@@ -136,6 +167,15 @@ function describe(failure: ResolveFailure): string {
       return "the message cannot be encoded";
     case "timestamp-in-future":
       return "the message is from the future";
+    case "expect-mismatch":
+      return (
+        `resolved to ${visible(failure.received)}, ` +
+        `but its parent expects ${visible(failure.expected)}`
+      );
+    case "max-depth-exceeded":
+      return `asks for sub-authorizations at the depth cap, ${failure.limit}`;
+    case "too-many-sub-authorizations":
+      return `asks for more sub-authorizations than the cap allows, ${failure.limit}`;
     case "pending-unsupported":
       return "the contract requires sub-authorizations, which are not supported yet";
     case "contract-rejected":
