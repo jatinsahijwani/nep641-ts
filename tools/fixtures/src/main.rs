@@ -111,9 +111,11 @@ async fn main() -> Result<()> {
         [cmd] if cmd == "rotate" => rotate().await,
         [cmd, wasm] if cmd == "relay" => relay(fs::read(wasm)?).await,
         [cmd] if cmd == "sign-nested" => sign_nested().await,
-        _ => Err("usage: faucet <account_id> | keys | deploy <wasm> | redeploy <wasm> | \
+        _ => Err(
+            "usage: faucet <account_id> | keys | deploy <wasm> | redeploy <wasm> | \
              sign | rotate | relay <wasm> | sign-nested"
-            .into()),
+                .into(),
+        ),
     }
 }
 
@@ -603,7 +605,12 @@ fn asks(payload: &str, pending: Vec<serde_json::Value>) -> String {
 
 /// `raw` with one pending entry whose `payload` and `expect` are given as JSON
 /// text, so their exact bytes are chosen here and not by a serializer.
-fn asks_verbatim(payload: &str, account_id: &AccountId, authorization: &str, expect: &str) -> String {
+fn asks_verbatim(
+    payload: &str,
+    account_id: &AccountId,
+    authorization: &str,
+    expect: &str,
+) -> String {
     format!(
         r#"raw {{"payload":{payload},"pending":[{{"account_id":{},"authorization":{},"expect":{expect}}}]}}"#,
         serde_json::to_string(account_id).unwrap(),
@@ -669,7 +676,10 @@ async fn sign_nested() -> Result<()> {
         "depth-2-reversed-path",
         "as depth-2-path, but K signed the path top-level first, [R, S]",
         &r,
-        asks(p, vec![entry(&s, &asks(p, vec![entry(&k, &reversed, p)]), p)]),
+        asks(
+            p,
+            vec![entry(&s, &asks(p, vec![entry(&k, &reversed, p)]), p)],
+        ),
     );
     let to_k = key_blob(vec![s.clone(), s.clone(), r.clone()], p).await?;
     let s2 = asks(p, vec![entry(&k, &to_k, p)]);
@@ -707,7 +717,12 @@ async fn sign_nested() -> Result<()> {
         "expect-escaped",
         "expect is written with a \\u escape, S returns the same character as raw UTF-8",
         &r,
-        asks_verbatim(r#""café""#, &s, r#"raw {"payload":"café"}"#, r#""caf\u00e9""#),
+        asks_verbatim(
+            r#""café""#,
+            &s,
+            r#"raw {"payload":"café"}"#,
+            r#""caf\u00e9""#,
+        ),
     );
     add(
         "expect-nfd",
@@ -726,7 +741,11 @@ async fn sign_nested() -> Result<()> {
         &r,
         asks(
             "{\"a\":1}",
-            vec![entry(&s, &raw(serde_json::json!({ "payload": "{\"a\": 1}" })), "{\"a\":1}")],
+            vec![entry(
+                &s,
+                &raw(serde_json::json!({ "payload": "{\"a\": 1}" })),
+                "{\"a\":1}",
+            )],
         ),
     );
     add(
@@ -780,12 +799,7 @@ async fn sign_nested() -> Result<()> {
         &r,
         asks(p, vec![entry(&s, "reject", p)]),
     );
-    add(
-        "cycle",
-        "R asks R, forever",
-        &r,
-        format!("cycle {p}"),
-    );
+    add("cycle", "R asks R, forever", &r, format!("cycle {p}"));
 
     let verdict = |name, graph, max_depth, max_sub_authorizations| Verdict {
         name,
