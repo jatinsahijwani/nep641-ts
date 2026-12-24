@@ -23,8 +23,10 @@ kinds of thing:
   were settled. In each of these this package does what the reference does,
   or produces the same bytes.
 
-Until 0.4.0 both kinds were numbered together in one table. The
-[old numbers](#numbering-before-040) map onto the new ones.
+Until 0.4.0 both kinds were counted together in one table of 13, and 11 of
+those entries were not divergences. The
+[correction](#correction-to-the-count-before-040) gives their old and new
+numbers.
 
 ## Citations
 
@@ -1010,6 +1012,39 @@ rejection is explained, never whether the authorization is rejected. See
 
 ## Divergences from the reference
 
+### Correction to the count before 0.4.0
+
+Before 0.4.0 this file counted **13** entries in one table, *Summary of
+disagreements*, and that number was quoted as 13 divergences from the
+reference. It overstated them. **11 of the 13 were not divergences**: they are
+choices where the spec is silent, and in each this package already did what the
+reference does. They have moved to
+[Choices where the spec is silent](#choices-where-the-spec-is-silent). Only 2
+of the 13 were divergences, and they stay in this list.
+
+| Before | Now | Entry |
+| -----: | --- | ----- |
+| 1 | S1 | Internal `path` orientation |
+| 2 | S2 | Pre-epoch timestamps |
+| 3 | S3 | `extra` with no callback URL |
+| 4 | S4 | Depth cap above count cap |
+| 5 | S5 | `nonce` JSON encoding |
+| 6 | S6 | `path` in Borsh when empty |
+| 7 | S7 | Subsecond rendering |
+| 8 | S8 | Unknown fields below the top level |
+| 9 | S9 | ed25519 equation |
+| 10 | S10 | secp256k1 recovery byte |
+| 11 | S11 | Curve prefix case |
+| 12 | R1 | A response naming a block other than the one requested |
+| 13 | R2 | An RPC failure during the key lookup |
+
+The list below has 8 entries, not 2, because the recount also went the other
+way. R4 to R8 were already true of the code, and were described in this file
+or in [ERRORS](./ERRORS.md) without being counted in the table. R3 is new in
+0.4.0.
+
+### The list
+
 Every input known on which this package's output differs from the Rust
 reference's. **8 entries.** In 3 the verdict differs, and all 3 are in the
 strict direction: this package refuses something the reference accepts. No
@@ -1076,29 +1111,5 @@ permissive one accepts authorizations that deployed contracts reject.
 
 S13 is the one integrators will hit. Two payloads a person reads as identical
 can fail the comparison, and the spec's "exactly" does not warn them.
-
-### Numbering before 0.4.0
-
-The two lists replace one table of 13, titled *Summary of disagreements*.
-Only two of its entries were divergences from the reference; the other eleven
-were choices the spec leaves open, in which this package already did what the
-reference does. R4 to R8 were described in this file or in
-[ERRORS](./ERRORS.md) without being counted in the table.
-
-| Before | Now |
-| -----: | --- |
-| 1 | S1 |
-| 2 | S2 |
-| 3 | S3 |
-| 4 | S4 |
-| 5 | S5 |
-| 6 | S6 |
-| 7 | S7 |
-| 8 | S8 |
-| 9 | S9 |
-| 10 | S10 |
-| 11 | S11 |
-| 12 | R1 |
-| 13 | R2 |
 
 [nep641]: https://github.com/near/NEPs/blob/master/neps/nep-0641.md
