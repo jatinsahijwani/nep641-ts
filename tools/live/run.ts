@@ -293,7 +293,8 @@ const graphs = new Set(
     .filter((v) => list.some((s) => s.name === v.name))
     .map((v) => v.graph),
 ).size;
-const date = startedAt.slice(0, 10);
+// The date the run started, in UTC, and the line says so.
+const date = `${startedAt.slice(0, 10)} UTC`;
 const comparedWith = against
   ? "agreed with the Rust reference run live alongside"
   : "agreed with the verdicts the Rust reference gave on the recorded answers";

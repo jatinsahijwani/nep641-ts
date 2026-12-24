@@ -15,9 +15,10 @@ at and the block it was pinned to, and the verdicts it skipped and why. It ends
 with one line meant to be quoted as it stands:
 
 ```text
-nep641-ts 0.4.0 (abc1234), live on testnet 2026-12-24: 43 resolutions run, 43 agreed with the verdicts the Rust reference gave on the recorded answers, 0 disagreed. 25 top-level, 18 nested over 15 recorded graphs; 5 verdicts not reproducible live were skipped. Reproduce: npm run live
+nep641-ts 0.4.0 (abc1234), live on testnet 2026-12-24 UTC: 43 resolutions run, 43 agreed with the verdicts the Rust reference gave on the recorded answers, 0 disagreed. 25 top-level, 18 nested over 15 recorded graphs; 5 verdicts not reproducible live were skipped. Reproduce: npm run live
 ```
 
+The date is the day the run started, in UTC, whatever the local time zone.
 That line is an example of the format, not a result. **Quote the line your own
 run printed, not this one.** The exit status is non-zero if anything
 disagreed.
